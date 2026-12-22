@@ -1,0 +1,293 @@
+name: Preview PR
+
+on:
+  pull_request:
+    types: [labeled]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: "PR number to preview (for fork PRs: checks out trusted main and overlays ONLY packs/)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-pr-${{ github.event_name == 'pull_request' && github.event.pull_request.number || inputs.pr_number }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    name: Isolated Cloudflare Pages PR Preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    if: >-
+      (github.event_name == 'pull_request' &&
+       github.event.label.name == 'safe-to-preview' &&
+       github.actor == 'neiljrld') ||
+      (github.event_name == 'workflow_dispatch' &&
+       github.actor == 'neiljrld')
+    permissions:
+      contents: read
+      pull-requests: write
+
+    steps:
+      - name: Validate trigger context and PR number
+        id: meta
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_NUMBER_EVENT: ${{ github.event.pull_request.number }}
+          PR_NUMBER_INPUT: ${{ inputs.pr_number }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          BASE_REPO: ${{ github.repository }}
+        run: |
+          node --input-type=commonjs <<'EOF'
+          const { appendFileSync } = require('node:fs');
+
+          const eventName = process.env.EVENT_NAME ?? '';
+          const rawPrNumber =
+            eventName === 'pull_request'
+              ? (process.env.PR_NUMBER_EVENT ?? '')
+              : (process.env.PR_NUMBER_INPUT ?? '').trim();
+
+          if (!/^[0-9]+$/.test(rawPrNumber) || Number(rawPrNumber) <= 0) {
+            console.error('Preview PR: pr_number must be a positive integer.');
+            process.exit(1);
+          }
+
+          if (eventName === 'pull_request') {
+            const headRepo = process.env.HEAD_REPO ?? '';
+            const baseRepo = process.env.BASE_REPO ?? '';
+            if (headRepo !== baseRepo) {
+              const msg = [
+                '### Fork PR Preview Requires Manual `workflow_dispatch`',
+                '',
+                "By security design, AgyThemes runs PR workflows strictly on `pull_request`, so GitHub withholds deployment secrets on fork PRs.",
+                `To preview PR #${rawPrNumber} safely, run **Actions -> Preview PR -> Run workflow** with \`pr_number=${rawPrNumber}\` (checks out trusted \`main\` and overlays only regular files under \`packs/\`).`,
+                '',
+              ].join('\n');
+              if (process.env.GITHUB_STEP_SUMMARY) {
+                appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${msg}\n`, 'utf8');
+              }
+              console.error(msg);
+              process.exit(1);
+            }
+          }
+
+          if (process.env.GITHUB_OUTPUT) {
+            appendFileSync(process.env.GITHUB_OUTPUT, `pr_number=${rawPrNumber}\n`, 'utf8');
+          }
+          EOF
+
+      - name: Checkout same-repo PR
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Checkout trusted main for fork PR packs overlay
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Overlay verified packs/ files from PR onto trusted main
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          PR_NUMBER: ${{ steps.meta.outputs.pr_number }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=commonjs <<'EOF'
+          const { execFileSync } = require('node:child_process');
+          const { mkdirSync, rmSync, writeFileSync } = require('node:fs');
+          const { dirname, resolve, sep } = require('node:path');
+
+          const prNumber = process.env.PR_NUMBER ?? '';
+          if (!/^[0-9]+$/.test(prNumber)) {
+            console.error('Invalid PR_NUMBER.');
+            process.exit(1);
+          }
+
+          const token = process.env.GH_TOKEN ?? '';
+          const fetchEnv = token
+            ? {
+                ...process.env,
+                GIT_CONFIG_COUNT: '1',
+                GIT_CONFIG_KEY_0: 'http.https://github.com/.extraheader',
+                GIT_CONFIG_VALUE_0: `AUTHORIZATION: basic ${Buffer.from(`x-access-token:${token}`).toString('base64')}`,
+              }
+            : process.env;
+
+          execFileSync(
+            'git',
+            ['fetch', '--no-tags', '--depth=1', 'origin', `refs/pull/${prNumber}/head`],
+            { stdio: 'inherit', env: fetchEnv },
+          );
+
+          const treeOutput = execFileSync(
+            'git',
+            ['ls-tree', '-r', '-z', 'FETCH_HEAD', '--', 'packs'],
+            { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
+          );
+
+          const entries = treeOutput.split('\0').filter((e) => e.length > 0);
+          if (entries.length === 0) {
+            console.error(`PR #${prNumber} contains no files under packs/.`);
+            process.exit(1);
+          }
+          if (entries.length > 2000) {
+            console.error(`PR #${prNumber} exceeds maximum packs/ file count (${entries.length} > 2000).`);
+            process.exit(1);
+          }
+
+          const verified = [];
+          const repoRoot = resolve(process.cwd());
+          const packsRoot = resolve(repoRoot, 'packs');
+
+          for (const entry of entries) {
+            const tabIdx = entry.indexOf('\t');
+            if (tabIdx === -1) {
+              console.error('Malformed git ls-tree entry.');
+              process.exit(1);
+            }
+            const header = entry.slice(0, tabIdx);
+            const relPath = entry.slice(tabIdx + 1);
+            const [mode, type, sha] = header.split(/\s+/);
+
+            if (mode !== '100644' || type !== 'blob' || !/^[0-9a-f]{40}$/i.test(sha ?? '')) {
+              console.error(`Rejected non-regular file or executable/symlink entry: ${relPath} (${mode} ${type})`);
+              process.exit(1);
+            }
+
+            if (!relPath.startsWith('packs/') || relPath.includes('\\')) {
+              console.error(`Rejected path outside packs/: ${relPath}`);
+              process.exit(1);
+            }
+
+            const segments = relPath.split('/');
+            if (
+              segments.length < 3 ||
+              segments.some((s) => s.length === 0 || s === '.' || s === '..' || s.startsWith('.'))
+            ) {
+              console.error(`Rejected invalid or dotfile pack path: ${relPath}`);
+              process.exit(1);
+            }
+
+            const dest = resolve(repoRoot, relPath);
+            if (!dest.startsWith(`${packsRoot}${sep}`)) {
+              console.error(`Path escapes packs/ root: ${relPath}`);
+              process.exit(1);
+            }
+
+            verified.push({ sha, relPath, dest });
+          }
+
+          rmSync(packsRoot, { recursive: true, force: true });
+          for (const item of verified) {
+            const blob = execFileSync('git', ['cat-file', 'blob', item.sha], {
+              maxBuffer: 25 * 1024 * 1024,
+            });
+            mkdirSync(dirname(item.dest), { recursive: true });
+            writeFileSync(item.dest, blob);
+          }
+
+          const dirty = execFileSync(
+            'git',
+            ['status', '--porcelain=v1', '-z', '-uall', '--no-renames'],
+            {
+              encoding: 'utf8',
+            },
+          )
+            .split('\0')
+            .filter((line) => line.length > 0);
+          for (const line of dirty) {
+            const pathPart = line.slice(3);
+            if (!pathPart.startsWith('packs/')) {
+              console.error(`Unexpected modification outside packs/: ${pathPart}`);
+              process.exit(1);
+            }
+          }
+
+          console.log(`Safely overlaid ${verified.length} regular file(s) under packs/ from PR #${prNumber}.`);
+          EOF
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate theme packs
+        run: npm run validate:packs
+
+      - name: Build static registry and pack archives
+        run: npm run build:registry
+
+      - name: Build production SPA bundle
+        run: npm run build
+
+      - name: Verify Cloudflare Pages _headers copied to dist/
+        run: cmp -s public/_headers dist/_headers
+
+      - name: Deploy PR preview to Cloudflare Pages
+        id: deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=agy-themes --branch=pr-${{ steps.meta.outputs.pr_number }}
+
+      - name: Comment preview status on PR
+        if: success()
+        uses: actions/github-script@v7
+        env:
+          PR_NUMBER: ${{ steps.meta.outputs.pr_number }}
+          DEPLOYMENT_URL: ${{ steps.deploy.outputs.deployment-url }}
+        with:
+          script: |
+            const fs = require('node:fs');
+            const prNumber = Number(process.env.PR_NUMBER);
+            const url = (process.env.DEPLOYMENT_URL || '').trim();
+            const marker = '<!-- agythemes-pr-preview -->';
+            const body = url
+              ? `${marker}\n### Isolated PR Preview Ready\n\n- **Preview URL:** ${url}\n- **Branch Alias:** \`pr-${prNumber}\`\n`
+              : `${marker}\n### Isolated PR Preview Deployed\n\n- **Branch Alias:** \`pr-${prNumber}\` (check the Cloudflare Pages dashboard or workflow logs for the preview URL).\n`;
+
+            if (process.env.GITHUB_STEP_SUMMARY) {
+              fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `\n${body}\n`, 'utf8');
+            }
+
+            if (!Number.isInteger(prNumber) || prNumber <= 0) {
+              return;
+            }
+
+            const { owner, repo } = context.repo;
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner,
+              repo,
+              issue_number: prNumber,
+              per_page: 100,
+            });
+            const existing = comments.find(
+              (c) => c.user?.type === 'Bot' && typeof c.body === 'string' && c.body.includes(marker),
+            );
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner,
+                repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number: prNumber,
+                body,
+              });
+            }

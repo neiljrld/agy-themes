@@ -1,0 +1,238 @@
+name: Validate PR
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Scope Gate, Pack Validation & Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Enforce PR Scope Gate
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          HAS_CODE_PR: ${{ contains(github.event.pull_request.labels.*.name, 'code-pr') }}
+        run: |
+          node --input-type=commonjs <<'EOF'
+          const { execFileSync } = require('node:child_process');
+          const { appendFileSync } = require('node:fs');
+
+          const baseSha = process.env.BASE_SHA ?? '';
+          const headSha = process.env.HEAD_SHA ?? '';
+          const hasCodePr = process.env.HAS_CODE_PR === 'true';
+
+          const shaRe = /^[0-9a-f]{40}$/i;
+          if (!shaRe.test(baseSha) || !shaRe.test(headSha)) {
+            console.error('PR Scope Gate: invalid base or head commit SHA.');
+            process.exit(1);
+          }
+
+          const raw = execFileSync(
+            'git',
+            ['diff', '--raw', '-z', '--no-renames', `${baseSha}...${headSha}`],
+            { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
+          );
+
+          const tokens = raw.split('\0').filter((t) => t.length > 0);
+          if (tokens.length === 0 || tokens.length % 2 !== 0) {
+            console.error('PR Scope Gate: empty or malformed PR diff (zero changed files rejected).');
+            process.exit(1);
+          }
+
+          const outsidePacks = [];
+          const symlinks = [];
+          const badPackPaths = [];
+          const changedFiles = [];
+
+          for (let i = 0; i < tokens.length; i += 2) {
+            const meta = tokens[i];
+            const filePath = tokens[i + 1];
+            const parts = meta.replace(/^:/, '').split(/\s+/);
+            const oldMode = parts[0] ?? '';
+            const newMode = parts[1] ?? '';
+
+            changedFiles.push(filePath);
+
+            if (oldMode === '120000' || newMode === '120000') {
+              symlinks.push(filePath);
+            }
+
+            if (!filePath.startsWith('packs/')) {
+              outsidePacks.push(filePath);
+              continue;
+            }
+
+            const segments = filePath.split('/');
+            const invalidSegment =
+              segments.length < 3 ||
+              filePath.includes('\\') ||
+              segments.some(
+                (seg) => seg.length === 0 || seg === '.' || seg === '..' || seg.startsWith('.'),
+              );
+            if (invalidSegment) {
+              badPackPaths.push(filePath);
+            }
+          }
+
+          if (symlinks.length > 0) {
+            console.error('PR Scope Gate FAILED: symbolic links are forbidden:');
+            for (const p of symlinks) console.error(`  - ${p}`);
+            process.exit(1);
+          }
+
+          if (badPackPaths.length > 0) {
+            console.error('PR Scope Gate FAILED: invalid path or dotfile inside packs/:');
+            for (const p of badPackPaths) console.error(`  - ${p}`);
+            process.exit(1);
+          }
+
+          if (outsidePacks.length > 0 && !hasCodePr) {
+            const summaryPath = process.env.GITHUB_STEP_SUMMARY;
+            const lines = [
+              '### PR Scope Gate: Hold (Files Outside `packs/`)',
+              '',
+              'This Pull Request modifies files outside `packs/`. Your PR stays open and visible while `@neiljrld` reviews the scope and adds the `code-pr` label.',
+              '',
+              `Files outside \`packs/\` (${outsidePacks.length}):`,
+              ...outsidePacks.slice(0, 50).map((p) => `- \`${p.replaceAll('`', "'")}\``),
+              '',
+            ];
+            if (summaryPath) {
+              appendFileSync(summaryPath, `${lines.join('\n')}\n`, 'utf8');
+            }
+            console.error(lines.join('\n'));
+            process.exit(1);
+          }
+
+          console.log(
+            `PR Scope Gate PASSED (${changedFiles.length} file(s); code-pr=${hasCodePr}).`,
+          );
+          EOF
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate theme packs (Markdown diagnostics)
+        id: validate_packs
+        run: |
+          set +e
+          npm run --silent validate:packs -- --markdown > /tmp/validate-packs.md
+          STATUS=$?
+          set -e
+          cat /tmp/validate-packs.md
+          exit "$STATUS"
+
+      - name: Publish pack validation summary and PR comment
+        if: always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('node:fs');
+            const reportPath = '/tmp/validate-packs.md';
+            if (!fs.existsSync(reportPath)) {
+              core.info('No pack validation markdown report found; skipping comment.');
+              return;
+            }
+
+            const report = fs.readFileSync(reportPath, 'utf8').trim();
+            if (!report) {
+              return;
+            }
+
+            const summaryPath = process.env.GITHUB_STEP_SUMMARY;
+            if (summaryPath) {
+              fs.appendFileSync(summaryPath, `\n${report}\n`, 'utf8');
+            }
+
+            const marker = '<!-- agythemes-pack-validation -->';
+            const body = `${marker}\n${report}`;
+            const { owner, repo } = context.repo;
+            const issueNumber = context.payload.pull_request?.number;
+            if (!issueNumber) {
+              return;
+            }
+
+            try {
+              const comments = await github.paginate(github.rest.issues.listComments, {
+                owner,
+                repo,
+                issue_number: issueNumber,
+                per_page: 100,
+              });
+              const existing = comments.find(
+                (c) => c.user?.type === 'Bot' && typeof c.body === 'string' && c.body.includes(marker),
+              );
+              if (existing) {
+                await github.rest.issues.updateComment({
+                  owner,
+                  repo,
+                  comment_id: existing.id,
+                  body,
+                });
+              } else {
+                await github.rest.issues.createComment({
+                  owner,
+                  repo,
+                  issue_number: issueNumber,
+                  body,
+                });
+              }
+            } catch (error) {
+              if (error && error.status === 403) {
+                core.info(
+                  'Read-only fork PR token cannot post PR comments; full report written to Job Summary.',
+                );
+                return;
+              }
+              throw error;
+            }
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Format check
+        run: npm run format:check
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Run unit and security tests
+        run: npm test
+
+      - name: Build static registry and pack archives
+        run: npm run build:registry
+
+      - name: Build production SPA bundle
+        run: npm run build
+
+      - name: Verify Cloudflare Pages _headers copied to dist/
+        run: cmp -s public/_headers dist/_headers
+
+      - name: Audit production dependencies
+        run: npm audit --omit=dev

@@ -42,14 +42,14 @@
 
 - [x] `scripts/validate-packs.ts` — Node CLI performing `fs.lstatSync` zero-symlink checks + file-path allowlist + delegating byte buffers to `src/core/validator.ts` (outputs markdown diagnostic summary for PR comments)
 - [x] `scripts/build-registry.ts` — Generates `public/registry.json`, copies sanitized pack assets to `public/catalog/<slug>/`, builds clean single-pack `.zip`s to `public/downloads/<slug>.zip` (strictly excluding `submission.json`), using `fflate`
-- [ ] Day-1 Starter Packs under `packs/` (`>= 30` distinct themes total, crafted to `voxel-biomes` polish with smooth GPU-composited animations, distraction-free chat side gutters, paired Dark/Light modes, complete 18-seed + 18-token Prism syntax, `*Strong` overrides, and WCAG AA contrast):
-  - [ ] Import & polish `packs/voxel-biomes/` (from local `minecraft-sunset` / `agy-voxel-biomes`, `submission.json` `"license": "MIT"`, `8` themes)
-  - [ ] Author original MIT/CC0 starter packs: **Japan**, **Famous Landmarks**, **Cute / Cozy**, **Cinema Aesthetics** (original film-inspired moods, zero copyrighted trademarks), **Cosmic / Galaxy**, and **Living Nature** (plus minimal palette-only coverage)
-- [ ] GitHub Actions Workflows (`.github/workflows/`):
-  - [ ] `validate-pr.yml` — **PR Scope Gate** (hard fail on edits outside `packs/` unless `@neiljrld` adds `code-pr` label) + `npm run validate:packs` + `npm run lint` + `npm run typecheck` + `npm test` + `npm run build` + diagnostic PR comment
-  - [ ] `preview-pr.yml` — Triggered **ONLY** when `@neiljrld` adds `safe-to-preview` label (for wallpaper/animated packs needing live visual inspection) -> builds & runs `wrangler pages deploy`
-  - [ ] `deploy-prod.yml` — Triggered **ONLY** on `main` merge -> full build & `wrangler pages deploy` to production
-- [ ] **Definition of Done:** `npm run validate:packs` and `npm run build:registry` pass on all Day-1 starter packs; generated `.zip` extracts cleanly into `~/.gemini/config/plugins/<slug>/` and passes `agy plugin validate <path> --strict`.
+- [x] Day-1 Starter Packs under `packs/` (`>= 30` distinct themes total — `8` curated packs / `36` distinct themes, crafted to `voxel-biomes` polish with smooth GPU-composited animations, distraction-free chat side gutters, paired Dark/Light modes, complete 18-seed + 18-token Prism syntax, `*Strong` overrides, and WCAG AA contrast):
+  - [x] Import & polish `packs/voxel-biomes/` (from local `minecraft-sunset` / `agy-voxel-biomes`, `submission.json` `"license": "MIT"`, `8` themes)
+  - [x] Author original MIT/CC0 starter packs: **Japan** (`kyoto-horizons`, 4 themes), **Famous Landmarks** (`world-wonders`, 4 themes), **Cute / Cozy** (`cozy-nook`, 4 themes), **Cinema Aesthetics** (`cinema-reels`, 4 single-mode 16-bit retro arcade pixel moods, zero trademarks), **Cosmic / Galaxy** (`cosmic-observatory`, 4 paired 16-bit pixel themes + lossless animated pixel `.webp` spiral galaxy showcase), **Living Nature** (`living-wilds`, 4 paired 16-bit pixel sanctuaries), and **Minimal Studio** (`studio-minimal`, 4 paired minimalist 16-bit pixel themes, `CC0-1.0`)
+- [x] GitHub Actions Workflows (`.github/workflows/`):
+  - [x] `validate-pr.yml` — **PR Scope Gate** (hard fail on edits outside `packs/` unless `@neiljrld` adds `code-pr` label) + `npm run validate:packs` + `npm run lint` + `npm run typecheck` + `npm test` + `npm run build` + diagnostic PR comment
+  - [x] `preview-pr.yml` — Triggered **ONLY** when `@neiljrld` adds `safe-to-preview` label on same-repo PRs or runs manual `workflow_dispatch` (`pr_number`) for fork PRs (checks out trusted `main` and overlays only verified regular files inside `packs/`, zero `pull_request_target`) -> builds & runs `wrangler pages deploy` (`agy-themes`)
+  - [x] `deploy-prod.yml` — Triggered **ONLY** on `main` merge -> full build & `wrangler pages deploy` to production
+- [x] **Definition of Done:** `npm run validate:packs` and `npm run build:registry` pass on all Day-1 starter packs; generated `.zip` extracts cleanly into `~/.gemini/config/plugins/<slug>/` and passes `agy plugin validate <path> --strict`.
 
 ---
 
@@ -64,7 +64,7 @@
   - [ ] **Chat View:** `wallpapers.chat` + `wallpapers.chatColumn` (`3rem` gutter; SVG `object-fill` vs raster `object-cover`), prose/thinking/tool rows over wallpaper, fenced Prism code block (`typescript`, `json`, `bash`, `css`) on `~4%` `bg-muted` tint, user prompt & composer on `card`, **Strong Contrast toggle** (`55% background` veil + `*Strong` seeds), **Viewport Aspect Slider**, **Paired Dark/Light toggle**
   - [ ] Secure animated `.svg` (`<img src="data:image/svg+xml,...">`) & animated `.webp` rendering + `prefers-reduced-motion` support
   - [ ] Live Contrast & Token Inspector (`WCAG AA Pass` green vs `Low Contrast` amber badge — informational only)
-- [ ] Safe Install Modal: 1-click `.zip` download + copyable quoted PowerShell / macOS / Linux extract commands (zero `iex`/`curl|bash`) + optional `agy plugin install ./<slug>` CLI note + Antigravity apply steps + 1-line **Uninstall / Revert to Default** instruction
+- [ ] Safe Install Modal: 1-click `.zip` download + optional **"Download Static (Zero-Motion) `.zip`"** toggle (strips inline SVG `@keyframes` client-side via `fflate` for animated packs without duplicating presets) + copyable quoted PowerShell / macOS / Linux extract commands (zero `iex`/`curl|bash`) + optional `agy plugin install ./<slug>` CLI note + Antigravity apply steps + 1-line **Uninstall / Revert to Default** instruction
 - [ ] Browser `/inspect` Drop-to-Preview Validator & Submission Generator:
   - [ ] Drag-and-drop local plugin folder or paste `themes/<id>.json` JSONC -> runs `src/core/validator.ts` locally (zero upload) + instant Home/Chat live preview + diagnostics
   - [ ] On valid pack: plain-English License dropdown (`MIT`, `CC0-1.0`, `All Rights Reserved`, etc.) + tag chips + 1-click **"Download `submission.json`"** button + concise 3-step PR guide (plus link to no-Git Issue Form `.zip` lane)
@@ -79,6 +79,7 @@
 - [ ] Human security diff review by `@neiljrld` on `src/core/svg-audit.ts`, `src/core/paths.ts`, `src/core/magic-bytes.ts`, `public/_headers`, and `.github/workflows/*`
 - [ ] Verify deployed Cloudflare Pages `_headers` CSP (`default-src 'self'` on SPA, `default-src 'none'; sandbox` on `/catalog/*` and `/downloads/*`, `Content-Disposition: attachment` on `/downloads/*`)
 - [ ] Configure GitHub Repo Settings: Branch Protection on `main`, require `CODEOWNERS` review (`@neiljrld`), enable **First-time contributor CI approval pause**, create `safe-to-preview`, `code-pr`, and `theme-submission-zip` labels, configure `CLOUDFLARE_API_TOKEN` & `CLOUDFLARE_ACCOUNT_ID` repo secrets
+- [ ] Pin all GitHub Actions in `.github/workflows/*.yml` to full 40-char commit SHAs and add `.github/dependabot.yml` (`package-ecosystem: "github-actions"`, weekly interval) to prevent SHA rot
 - [ ] Smoke-test live production URL (`agy-themes.pages.dev`): live preview, animated SVG/WebP, `/inspect` drag-and-drop & `submission.json` download, `.zip` download + real install into Antigravity Desktop App
 - [ ] **Definition of Done:** Public launch live at `$0`/month; zero high/critical security issues; clean end-to-end download-to-Antigravity install verified.
 
