@@ -60,6 +60,9 @@ describe('Architectural Boundary Guard: src/core/', () => {
     { label: 'localStorage access', regex: /\blocalStorage\b/ },
     { label: 'sessionStorage access', regex: /\bsessionStorage\b/ },
     { label: 'fetch() network call', regex: /\bfetch\s*\(/ },
+    { label: 'DOMParser global access', regex: /\bDOMParser\b/ },
+    { label: 'btoa() Latin-1 encoder', regex: /\bbtoa\s*\(/ },
+    { label: 'atob() Latin-1 decoder', regex: /\batob\s*\(/ },
   ];
 
   it('contains zero React, DOM, Node.js, storage, or network dependencies', () => {
