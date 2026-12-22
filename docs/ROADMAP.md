@@ -40,8 +40,8 @@
 
 **Goal:** Compile validated `packs/` into static CDN artifacts (`public/registry.json`, `public/catalog/<slug>/`, `public/downloads/<slug>.zip`), populate the Day-1 catalog, and lock down GitHub Actions CI/CD.
 
-- [ ] `scripts/validate-packs.ts` — Node CLI performing `fs.lstatSync` zero-symlink checks + file-path allowlist + delegating byte buffers to `src/core/validator.ts` (outputs markdown diagnostic summary for PR comments)
-- [ ] `scripts/build-registry.ts` — Generates `public/registry.json`, copies sanitized pack assets to `public/catalog/<slug>/`, builds clean single-pack `.zip`s to `public/downloads/<slug>.zip` (strictly excluding `submission.json`), using `fflate`
+- [x] `scripts/validate-packs.ts` — Node CLI performing `fs.lstatSync` zero-symlink checks + file-path allowlist + delegating byte buffers to `src/core/validator.ts` (outputs markdown diagnostic summary for PR comments)
+- [x] `scripts/build-registry.ts` — Generates `public/registry.json`, copies sanitized pack assets to `public/catalog/<slug>/`, builds clean single-pack `.zip`s to `public/downloads/<slug>.zip` (strictly excluding `submission.json`), using `fflate`
 - [ ] Day-1 Starter Packs under `packs/`:
   - [ ] Import `packs/voxel-biomes/` (from local `minecraft-sunset`, `submission.json` `"license": "MIT"`)
   - [ ] Author original MIT/CC0 starter packs: **Japan** pack, **Famous Landmarks** pack, **Cute / Cozy** pack

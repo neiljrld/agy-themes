@@ -13,6 +13,7 @@ export const SIZE_LIMITS = {
   MAX_SVG_BYTES: 512 * 1024, // 512 KiB
   MAX_RASTER_BYTES: 4 * 1024 * 1024, // 4 MiB
   MAX_PACK_TOTAL_BYTES: 20 * 1024 * 1024, // 20 MiB (safely under CF Pages 25 MiB single-file cap)
+  MAX_ZIP_BYTES: 25 * 1024 * 1024, // 25 MiB (Cloudflare Pages single-file limit)
 } as const;
 
 export const MAX_PACK_SLUG_LENGTH = 64;

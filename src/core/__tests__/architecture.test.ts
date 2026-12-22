@@ -155,6 +155,7 @@ describe('Antigravity Specification Constants', () => {
     expect(SIZE_LIMITS.MAX_SVG_BYTES).toBe(524_288);
     expect(SIZE_LIMITS.MAX_RASTER_BYTES).toBe(4_194_304);
     expect(SIZE_LIMITS.MAX_PACK_TOTAL_BYTES).toBe(20_971_520);
+    expect(SIZE_LIMITS.MAX_ZIP_BYTES).toBe(26_214_400);
   });
 
   it('declares all 5 core seeds, 13 extra seeds, 18 Prism syntax tokens, and 17 reserved labels', () => {

@@ -14,7 +14,9 @@
     "lint": "biome check .",
     "format:check": "biome format .",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "validate:packs": "tsx scripts/validate-packs.ts",
+    "build:registry": "tsx scripts/build-registry.ts"
   },
   "dependencies": {
     "fflate": "^0.8.2",
