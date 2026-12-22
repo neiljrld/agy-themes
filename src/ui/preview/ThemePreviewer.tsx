@@ -173,7 +173,7 @@ export function ThemePreviewer({
                   type="button"
                   onClick={() => onSelectTheme(theme.id)}
                   aria-pressed={selected}
-                  className={`inline-flex h-9 items-center gap-2 rounded-lg border px-3 text-xs font-medium whitespace-nowrap transition-all duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+                  className={`inline-flex min-h-11 items-center gap-2 rounded-lg border px-3 text-xs font-medium whitespace-nowrap transition-all duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:h-9 sm:min-h-0 ${
                     selected
                       ? 'scale-[1.03] border-brand/70 bg-accent font-semibold text-accent-ink shadow-sm ring-1 ring-brand/40'
                       : 'border-line bg-surface text-ink-muted hover:-translate-y-[1px] hover:border-line-strong hover:text-ink'
@@ -204,7 +204,7 @@ export function ThemePreviewer({
           <button
             type="button"
             onClick={() => onSelectTheme(pairedCounterpart.id)}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line bg-surface px-3 text-xs font-medium whitespace-nowrap text-ink transition-all duration-150 hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-line bg-surface px-3 text-xs font-medium whitespace-nowrap text-ink transition-all duration-150 hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:h-9 sm:min-h-0"
           >
             <span aria-hidden="true">
               {pairedCounterpart.mode === 'light' ? '☀' : '☾'}
@@ -218,7 +218,7 @@ export function ThemePreviewer({
       <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-line bg-surface px-3 py-2.5 shadow-[var(--shadow-control)]">
         <div className="flex flex-wrap items-center gap-2">
           {/* Home / Chat View Switcher */}
-          <fieldset className="m-0 inline-flex h-9 items-center rounded-lg border border-line bg-canvas p-0.5">
+          <fieldset className="m-0 inline-flex min-h-11 items-center rounded-lg border border-line bg-canvas p-0.5 sm:h-9 sm:min-h-0">
             <legend className="sr-only">Antigravity preview surface</legend>
             {(['home', 'chat'] as const).map((surface) => (
               <button
@@ -226,7 +226,7 @@ export function ThemePreviewer({
                 type="button"
                 onClick={() => setViewMode(surface)}
                 aria-pressed={viewMode === surface}
-                className={`inline-flex h-full items-center rounded-md px-3 text-xs font-medium whitespace-nowrap capitalize transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand ${
+                className={`inline-flex min-h-11 items-center rounded-md px-3 text-xs font-medium whitespace-nowrap capitalize transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand sm:h-full sm:min-h-0 ${
                   viewMode === surface
                     ? 'bg-accent font-semibold text-accent-ink shadow-xs'
                     : 'text-ink-muted hover:text-ink'
@@ -242,7 +242,7 @@ export function ThemePreviewer({
             type="button"
             onClick={() => setShowSidebar((v) => !v)}
             aria-pressed={showSidebar}
-            className={`inline-flex h-9 items-center rounded-lg border px-3 text-xs font-medium whitespace-nowrap transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand ${
+            className={`inline-flex min-h-11 items-center rounded-lg border px-3 text-xs font-medium whitespace-nowrap transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand sm:h-9 sm:min-h-0 ${
               showSidebar
                 ? 'border-accent bg-accent text-accent-ink shadow-xs'
                 : 'border-line bg-surface-raised text-ink-muted hover:border-line-strong hover:text-ink'
@@ -257,7 +257,7 @@ export function ThemePreviewer({
               type="button"
               onClick={() => setShowArtifact((v) => !v)}
               aria-pressed={showArtifact}
-              className={`inline-flex h-9 items-center rounded-lg border px-3 text-xs font-medium whitespace-nowrap transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand ${
+              className={`inline-flex min-h-11 items-center rounded-lg border px-3 text-xs font-medium whitespace-nowrap transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand sm:h-9 sm:min-h-0 ${
                 showArtifact
                   ? 'border-accent bg-accent text-accent-ink shadow-xs'
                   : 'border-line bg-surface-raised text-ink-muted hover:border-line-strong hover:text-ink'
@@ -272,7 +272,7 @@ export function ThemePreviewer({
             type="button"
             onClick={() => setStrongContrast((v) => !v)}
             aria-pressed={strongContrast}
-            className={`inline-flex h-9 items-center rounded-lg border px-3 text-xs font-medium whitespace-nowrap transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand ${
+            className={`inline-flex min-h-11 items-center rounded-lg border px-3 text-xs font-medium whitespace-nowrap transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand sm:h-9 sm:min-h-0 ${
               strongContrast
                 ? 'border-accent bg-accent text-accent-ink shadow-xs'
                 : 'border-line bg-surface-raised text-ink-muted hover:border-line-strong hover:text-ink'
@@ -286,7 +286,7 @@ export function ThemePreviewer({
             type="button"
             onClick={() => setReducedMotion((v) => !v)}
             aria-pressed={reducedMotion}
-            className={`inline-flex h-9 items-center rounded-lg border px-3 text-xs font-medium whitespace-nowrap transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand ${
+            className={`inline-flex min-h-11 items-center rounded-lg border px-3 text-xs font-medium whitespace-nowrap transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand sm:h-9 sm:min-h-0 ${
               reducedMotion
                 ? 'border-accent bg-accent text-accent-ink shadow-xs'
                 : 'border-line bg-surface-raised text-ink-muted hover:border-line-strong hover:text-ink'

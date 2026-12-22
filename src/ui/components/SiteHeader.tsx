@@ -34,7 +34,7 @@ export function SiteHeader({
             onClick={(e) => handleLink(e, '/')}
             className="inline-flex min-h-11 shrink-0 items-center gap-2.5 rounded-lg pr-1 text-sm font-semibold tracking-tight text-ink transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
-            <AgyLogo className="h-6 w-6 shrink-0" />
+            <AgyLogo className="h-7 w-7 shrink-0" />
             <span
               className="text-[19px] font-semibold tracking-tight text-ink"
               style={{ fontFamily: 'var(--font-display)' }}
@@ -63,7 +63,7 @@ export function SiteHeader({
             {route.kind === 'gallery' && (
               <span
                 aria-hidden="true"
-                className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-brand transition-all duration-200"
+                className="agy-underline-in absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-brand"
               />
             )}
           </a>
@@ -81,7 +81,7 @@ export function SiteHeader({
             {route.kind === 'inspect' && (
               <span
                 aria-hidden="true"
-                className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-brand transition-all duration-200"
+                className="agy-underline-in absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-brand"
               />
             )}
           </a>
@@ -135,7 +135,7 @@ export function SiteHeader({
                 ? 'Switch site chrome to light mode'
                 : 'Switch site chrome to dark mode'
             }
-            className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg border border-line bg-surface px-3 text-xs font-medium text-ink shadow-[var(--shadow-control)] transition-colors hover:border-line-strong hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:min-h-10 sm:min-w-10"
+            className="agy-press inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg border border-line bg-surface px-3 text-xs font-medium text-ink shadow-[var(--shadow-control)] hover:border-line-strong hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:min-h-10 sm:min-w-10"
           >
             {canvasTheme === 'dark' ? (
               <svg

@@ -12,6 +12,7 @@ interface PackCardProps {
   readonly pack: RegistryPack;
   readonly onOpenPack: (slug: string) => void;
   readonly onOpenInstall: (pack: RegistryPack) => void;
+  readonly staggerIndex?: number;
 }
 
 const HOME_MASK_GRADIENT = `linear-gradient(to bottom, ${HOME_FADE_MASK_STOPS.map(
@@ -29,7 +30,12 @@ const PREFERRED_DEFAULT_THEME_BY_PACK: Readonly<Record<string, string>> = {
   'voxel-biomes': 'voxel-sunset',
 };
 
-export function PackCard({ pack, onOpenPack, onOpenInstall }: PackCardProps) {
+export function PackCard({
+  pack,
+  onOpenPack,
+  onOpenInstall,
+  staggerIndex = 0,
+}: PackCardProps) {
   const preferredId = PREFERRED_DEFAULT_THEME_BY_PACK[pack.slug];
   const defaultTheme: RegistryTheme | undefined =
     (preferredId ? pack.themes.find((t) => t.id === preferredId) : undefined) ??
@@ -140,7 +146,8 @@ export function PackCard({ pack, onOpenPack, onOpenInstall }: PackCardProps) {
   return (
     <article
       ref={cardRef}
-      className="card-hover-lift pack-card-perf agy-enter flex flex-col overflow-hidden rounded-xl border border-line bg-surface"
+      style={{ animationDelay: `${Math.min(staggerIndex, 8) * 55}ms` }}
+      className="card-hover-lift pack-card-perf agy-card-enter flex flex-col overflow-hidden rounded-xl border border-line bg-surface"
     >
       {/* Live Theme Preview Thumbnail */}
       <a
@@ -156,7 +163,7 @@ export function PackCard({ pack, onOpenPack, onOpenInstall }: PackCardProps) {
             alt={`${activeTheme.label} Home wallpaper preview`}
             loading="lazy"
             onError={() => setImgFailed(true)}
-            className={`absolute inset-0 h-full w-full object-cover object-center ${
+            className={`absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.035] ${
               homeSlot.rendering === 'pixelated' ? 'rendering-pixelated' : ''
             }`}
             style={{
@@ -274,7 +281,7 @@ export function PackCard({ pack, onOpenPack, onOpenInstall }: PackCardProps) {
                     title={`${t.label} (${t.mode})`}
                     aria-label={`Show ${t.label} (${t.mode})`}
                     aria-pressed={isSelected}
-                    className={`h-5 w-5 rounded-full border transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+                    className={`h-6 w-6 rounded-full border transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
                       isSelected
                         ? 'scale-110 border-ink ring-1 ring-ink'
                         : 'border-line-strong opacity-75 hover:opacity-100'
@@ -300,14 +307,14 @@ export function PackCard({ pack, onOpenPack, onOpenInstall }: PackCardProps) {
           <a
             href={`/pack/${pack.slug}`}
             onClick={handlePackClick}
-            className="inline-flex min-h-11 flex-1 items-center justify-center rounded-lg bg-accent px-3.5 text-xs font-semibold text-accent-ink transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="agy-press inline-flex min-h-11 flex-1 items-center justify-center rounded-lg bg-accent px-3.5 text-xs font-semibold text-accent-ink hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             Live Preview
           </a>
           <button
             type="button"
             onClick={() => onOpenInstall(pack)}
-            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg border border-line bg-surface-raised px-3.5 text-xs font-semibold text-ink transition-colors hover:border-line-strong hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="agy-press inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg border border-line bg-surface-raised px-3.5 text-xs font-semibold text-ink hover:border-line-strong hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             <svg
               className="h-3.5 w-3.5 text-ink-muted"

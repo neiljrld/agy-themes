@@ -59,13 +59,23 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Soft cozy ambient backdrop wash + delicate dot grain */
+/* Soft cozy ambient watercolor backdrop wash + delicate dot grain */
 .agy-ambient-bg {
   background-image:
     radial-gradient(
       ellipse 70% 48% at 50% -10%,
-      color-mix(in oklab, var(--color-brand) 16%, transparent),
+      color-mix(in oklab, var(--color-brand) 18%, transparent),
       transparent 72%
+    ),
+    radial-gradient(
+      circle at 18% 28%,
+      rgba(156, 208, 195, 0.11),
+      transparent 48%
+    ),
+    radial-gradient(
+      circle at 82% 24%,
+      rgba(238, 142, 158, 0.1),
+      transparent 46%
     ),
     radial-gradient(
       circle at 1px 1px,
@@ -73,6 +83,8 @@ html {
       transparent 0
     );
   background-size:
+    100% 100%,
+    100% 100%,
     100% 100%,
     28px 28px;
   mask-image: linear-gradient(
@@ -87,6 +99,7 @@ html {
     rgba(0, 0, 0, 0.5) 60%,
     transparent 100%
   );
+  animation: agy-ambient-drift 14s ease-in-out infinite alternate;
 }
 
 /* Subtle global cozy warmth wash behind body content */
@@ -98,11 +111,22 @@ html {
   );
 }
 
-/* Smooth GPU-only entry animations (snappy, zero layout thrash) */
+/* Smooth GPU-only animations (transform & opacity exclusively — zero layout thrash) */
+@keyframes agy-ambient-drift {
+  from {
+    transform: translate3d(-1.5%, -0.5%, 0) scale(1);
+    opacity: 0.92;
+  }
+  to {
+    transform: translate3d(1.5%, 1.2%, 0) scale(1.04);
+    opacity: 1;
+  }
+}
+
 @keyframes agy-fade-up {
   from {
     opacity: 0;
-    transform: translate3d(0, 8px, 0);
+    transform: translate3d(0, 12px, 0);
   }
   to {
     opacity: 1;
@@ -110,20 +134,107 @@ html {
   }
 }
 
+@keyframes agy-card-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes agy-pop-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes agy-underline-in {
+  from {
+    transform: scaleX(0);
+    opacity: 0.4;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes agy-logo-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -2.5px, 0) rotate(-3deg);
+  }
+}
+
+@keyframes agy-logo-wiggle {
+  0% {
+    transform: translate3d(0, -1px, 0) rotate(0deg) scale(1.06);
+  }
+  30% {
+    transform: translate3d(0, -3px, 0) rotate(-7deg) scale(1.08);
+  }
+  65% {
+    transform: translate3d(0, -2px, 0) rotate(5deg) scale(1.08);
+  }
+  100% {
+    transform: translate3d(0, -2px, 0) rotate(0deg) scale(1.06);
+  }
+}
+
 .agy-enter {
-  animation: agy-fade-up 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: agy-fade-up 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .agy-enter-delay-1 {
-  animation: agy-fade-up 320ms cubic-bezier(0.22, 1, 0.36, 1) 45ms both;
+  animation: agy-fade-up 400ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
 }
 
 .agy-enter-delay-2 {
-  animation: agy-fade-up 360ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
+  animation: agy-fade-up 440ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
+
+.agy-card-enter {
+  animation: agy-card-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.agy-pop-in {
+  transform-origin: top center;
+  animation: agy-pop-in 190ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.agy-underline-in {
+  transform-origin: center;
+  animation: agy-underline-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.agy-press {
+  transition:
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 150ms ease,
+    border-color 150ms ease,
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.agy-press:active {
+  transform: scale(0.97);
 }
 
 .agy-logo-float {
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center;
+  animation: agy-logo-bob 4.2s ease-in-out infinite;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .pack-card-perf {
@@ -132,17 +243,17 @@ html {
 
 @media (hover: hover) {
   a:hover .agy-logo-float {
-    transform: translate3d(0, -1.5px, 0);
+    animation: agy-logo-wiggle 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .card-hover-lift {
     transition:
-      border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .card-hover-lift:hover {
-    transform: translate3d(0, -2px, 0);
+    transform: translate3d(0, -4px, 0);
     border-color: var(--color-line-strong);
   }
 }
@@ -202,6 +313,43 @@ dialog::backdrop {
     display 180ms allow-discrete;
 }
 
+/* Crisp editorial FAQ disclosure animation (Modern Web Guidance) */
+.agy-faq-item > summary {
+  list-style: none;
+}
+
+.agy-faq-item > summary::-webkit-details-marker {
+  display: none;
+}
+
+.agy-faq-chevron {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: rotate(-90deg);
+}
+
+.agy-faq-item[open] > summary .agy-faq-chevron {
+  transform: rotate(0deg);
+}
+
+.agy-faq-item::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.agy-faq-item:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .agy-faq-item::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 240ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-behavior: allow-discrete;
+  }
+}
+
 /* Crisp pixel-art wallpaper rendering */
 .rendering-pixelated {
   image-rendering: pixelated;
@@ -212,17 +360,25 @@ dialog::backdrop {
     scroll-behavior: auto;
   }
   .agy-logo-float,
+  .agy-faq-chevron,
+  .agy-press,
   .card-hover-lift,
   dialog:modal,
   dialog::backdrop {
     transition: none;
   }
-  .card-hover-lift:hover {
+  .card-hover-lift:hover,
+  .agy-press:active {
     transform: none;
   }
+  .agy-ambient-bg,
+  .agy-logo-float,
   .agy-enter,
   .agy-enter-delay-1,
   .agy-enter-delay-2,
+  .agy-card-enter,
+  .agy-pop-in,
+  .agy-underline-in,
   a:hover .agy-logo-float {
     animation: none;
   }

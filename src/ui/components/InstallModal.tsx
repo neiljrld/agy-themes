@@ -3,6 +3,7 @@ import type { RegistryPack } from '../../core/registry';
 import { SIZE_LIMITS } from '../../core/spec';
 import { buildInstallCommands } from '../lib/install-commands';
 import { buildStaticPackZip } from '../lib/static-zip';
+import { CompatibilityBanner } from './CompatibilityBanner';
 
 interface InstallModalProps {
   readonly pack: RegistryPack | null;
@@ -187,7 +188,7 @@ export function InstallModal({ pack, onClose }: InstallModalProps) {
               <button
                 type="submit"
                 aria-label="Close install dialog"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface-raised text-sm text-ink-muted transition-colors hover:border-line-strong hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-line bg-surface-raised text-sm text-ink-muted transition-colors hover:border-line-strong hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:h-9 sm:w-9 sm:min-h-0 sm:min-w-0"
               >
                 ✕
               </button>
@@ -209,7 +210,7 @@ export function InstallModal({ pack, onClose }: InstallModalProps) {
                   type="button"
                   disabled={buildingStatic}
                   onClick={handleStaticZipDownload}
-                  className="inline-flex h-10 shrink-0 items-center justify-center rounded-lg bg-accent px-4 text-xs font-semibold whitespace-nowrap text-accent-ink transition-opacity hover:opacity-90 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                  className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg bg-accent px-4 text-xs font-semibold whitespace-nowrap text-accent-ink transition-opacity hover:opacity-90 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:h-10 sm:min-h-0"
                 >
                   {buildingStatic ? 'Building...' : 'Static .zip'}
                 </button>
@@ -217,7 +218,7 @@ export function InstallModal({ pack, onClose }: InstallModalProps) {
                 <a
                   href={pack.downloadUrl}
                   download={`${pack.slug}.zip`}
-                  className="inline-flex h-10 shrink-0 items-center justify-center rounded-lg bg-accent px-4 text-xs font-semibold whitespace-nowrap text-accent-ink transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                  className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg bg-accent px-4 text-xs font-semibold whitespace-nowrap text-accent-ink transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:h-10 sm:min-h-0"
                 >
                   Download .zip
                 </a>
@@ -262,20 +263,30 @@ export function InstallModal({ pack, onClose }: InstallModalProps) {
           <div className="space-y-2">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-semibold text-ink">
-                Or install via terminal
+                {staticMode && hasAnimatedSvgs
+                  ? 'Or install original animated pack'
+                  : 'Or install via terminal'}
               </span>
 
               <div
                 role="tablist"
                 aria-label="Operating system command"
-                className="inline-flex h-8 items-center rounded-lg border border-line bg-canvas p-0.5"
+                onKeyDown={(e) => {
+                  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    setOsTab((prev) =>
+                      prev === 'powershell' ? 'posix' : 'powershell',
+                    );
+                  }
+                }}
+                className="inline-flex min-h-11 items-center rounded-lg border border-line bg-canvas p-0.5 sm:h-8 sm:min-h-0"
               >
                 <button
                   type="button"
                   role="tab"
                   aria-selected={osTab === 'powershell'}
                   onClick={() => setOsTab('powershell')}
-                  className={`inline-flex h-full items-center rounded-md px-2.5 text-[11px] font-medium whitespace-nowrap transition-colors ${
+                  className={`inline-flex min-h-11 items-center rounded-md px-2.5 text-[11px] font-medium whitespace-nowrap transition-colors sm:h-full sm:min-h-0 ${
                     osTab === 'powershell'
                       ? 'bg-accent text-accent-ink'
                       : 'text-ink-muted hover:text-ink'
@@ -288,7 +299,7 @@ export function InstallModal({ pack, onClose }: InstallModalProps) {
                   role="tab"
                   aria-selected={osTab === 'posix'}
                   onClick={() => setOsTab('posix')}
-                  className={`inline-flex h-full items-center rounded-md px-2.5 text-[11px] font-medium whitespace-nowrap transition-colors ${
+                  className={`inline-flex min-h-11 items-center rounded-md px-2.5 text-[11px] font-medium whitespace-nowrap transition-colors sm:h-full sm:min-h-0 ${
                     osTab === 'posix'
                       ? 'bg-accent text-accent-ink'
                       : 'text-ink-muted hover:text-ink'
@@ -310,7 +321,7 @@ export function InstallModal({ pack, onClose }: InstallModalProps) {
                 <button
                   type="button"
                   onClick={() => copyText(osTab, activeCommand)}
-                  className="inline-flex h-8 shrink-0 items-center rounded-md border border-line bg-surface px-3 text-[11px] font-medium whitespace-nowrap text-ink transition-colors hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand"
+                  className="inline-flex min-h-11 shrink-0 items-center rounded-md border border-line bg-surface px-3 text-[11px] font-medium whitespace-nowrap text-ink transition-colors hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand sm:h-8 sm:min-h-0"
                 >
                   {copiedKey === osTab
                     ? '✓ Copied'
@@ -322,7 +333,7 @@ export function InstallModal({ pack, onClose }: InstallModalProps) {
             </div>
           </div>
 
-          {/* Concise Apply & Revert */}
+          {/* Concise Apply, Revert & Platform Compatibility */}
           <div className="flex flex-col gap-1.5 border-t border-line pt-3 text-xs text-ink-muted">
             <p>
               <strong className="font-medium text-ink">Apply:</strong>{' '}
@@ -334,6 +345,8 @@ export function InstallModal({ pack, onClose }: InstallModalProps) {
               → Appearance → Preset → Default
             </p>
           </div>
+
+          <CompatibilityBanner compact />
         </div>
       )}
     </dialog>

@@ -360,7 +360,7 @@ export function GalleryPage({
         <div className="mb-7 flex flex-col gap-3 border-b border-line pb-3.5 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5">
             {/* Minimal Underline Mode Tabs */}
-            <fieldset className="m-0 flex items-center gap-4 border-0 p-0">
+            <fieldset className="m-0 flex items-center gap-2 border-0 p-0 sm:gap-4">
               <legend className="sr-only">Filter by theme mode</legend>
               {(['all', 'dark', 'light'] as const).map((mode) => {
                 const active = modeFilter === mode;
@@ -370,7 +370,7 @@ export function GalleryPage({
                     type="button"
                     onClick={() => updateFilter(() => ({ modeFilter: mode }))}
                     aria-pressed={active}
-                    className={`relative h-9 cursor-pointer px-0.5 text-[13px] font-medium capitalize transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+                    className={`relative min-h-11 min-w-11 cursor-pointer px-2 text-[13px] font-medium capitalize transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:h-9 sm:min-h-0 sm:min-w-0 sm:px-0.5 ${
                       active
                         ? 'text-ink font-semibold'
                         : 'text-ink-muted hover:text-ink'
@@ -380,7 +380,7 @@ export function GalleryPage({
                     {active && (
                       <span
                         aria-hidden="true"
-                        className="absolute inset-x-0 -bottom-[1px] h-[2px] rounded-full bg-brand transition-all duration-200"
+                        className="agy-underline-in absolute inset-x-0 -bottom-[1px] h-[2px] rounded-full bg-brand"
                       />
                     )}
                   </button>
@@ -401,7 +401,7 @@ export function GalleryPage({
                   type="button"
                   onClick={facet.onToggle}
                   aria-pressed={facet.active}
-                  className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md px-2.5 text-xs font-medium transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand ${
+                  className={`inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-md px-3 text-xs font-medium transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand sm:h-8 sm:min-h-0 sm:px-2.5 ${
                     facet.active
                       ? 'bg-brand-soft font-semibold text-ink ring-1 ring-brand/50'
                       : 'text-ink-muted hover:bg-surface-raised hover:text-ink'
@@ -464,7 +464,7 @@ export function GalleryPage({
               <button
                 type="button"
                 onClick={clearFilters}
-                className="inline-flex min-h-10 items-center rounded-xl px-2.5 text-xs font-medium text-ink-muted underline underline-offset-4 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand"
+                className="inline-flex min-h-11 items-center rounded-xl px-2.5 text-xs font-medium text-ink-muted underline underline-offset-4 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand sm:min-h-10"
               >
                 Reset
               </button>
@@ -524,10 +524,11 @@ export function GalleryPage({
         {!loading && !error && paginated.items.length > 0 && (
           <>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {paginated.items.map((pack) => (
+              {paginated.items.map((pack, idx) => (
                 <PackCard
                   key={pack.slug}
                   pack={pack}
+                  staggerIndex={idx}
                   onOpenPack={(slug) => onNavigate(`/pack/${slug}`)}
                   onOpenInstall={onOpenInstall}
                 />

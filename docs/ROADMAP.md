@@ -65,10 +65,10 @@
   - [x] Secure animated `.svg` (`<img src="data:image/svg+xml,...">`) & animated `.webp` rendering + `prefers-reduced-motion` support
   - [x] Live Contrast & Token Inspector (`WCAG AA Pass` green vs `Low Contrast` amber badge — informational only)
 - [x] Safe Install Modal: 1-click `.zip` download + optional **"Download Static (Zero-Motion) `.zip`"** toggle (strips inline SVG `@keyframes` client-side via `fflate` for animated packs without duplicating presets) + copyable quoted PowerShell / macOS / Linux extract commands (zero `iex`/`curl|bash`) + optional `agy plugin install ./<slug>` CLI note + Antigravity apply steps + 1-line **Uninstall / Revert to Default** instruction
-- [ ] Browser `/inspect` Drop-to-Preview Validator & Submission Generator:
-  - [ ] Drag-and-drop local plugin folder or paste `themes/<id>.json` JSONC -> runs `src/core/validator.ts` locally (zero upload) + instant Home/Chat live preview + diagnostics
-  - [ ] On valid pack: plain-English License dropdown (`MIT`, `CC0-1.0`, `All Rights Reserved`, etc.) + tag chips + 1-click **"Download `submission.json`"** button + concise 3-step PR guide (plus link to no-Git Issue Form `.zip` lane)
-- [ ] **Definition of Done:** Real browser verification across `1440px`, `768px`, `390px`, `320px`; keyboard navigation, `Escape` modals, Tactile Parity (`>= 44x44px` touch targets), zero console/CSP errors, and live `voxel-biomes` animated SVGs render with exact fidelity.
+- [x] Browser `/inspect` Drop-to-Preview Validator & Submission Generator:
+  - [x] Drag-and-drop local plugin folder or paste `themes/<id>.json` JSONC -> runs `src/core/validator.ts` locally (zero upload) + instant Home/Chat live preview + diagnostics
+  - [x] On valid pack: plain-English License dropdown (`MIT`, `CC0-1.0`, `All Rights Reserved`, etc.) + tag chips + 1-click **"Download `submission.json`"** button + concise 3-step PR guide (plus link to no-Git Issue Form `.zip` lane)
+- [x] **Definition of Done:** Real browser verification across `1440px`, `768px`, `390px`, `320px`; keyboard navigation, `Escape` modals, Tactile Parity (`>= 44x44px` touch targets), zero console/CSP errors, and live `voxel-biomes` animated SVGs render with exact fidelity.
 
 ---
 

@@ -1,13 +1,18 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import type { RegistryIndex, RegistryPack } from './core/registry';
 import { AgyLogo } from './ui/components/AgyLogo';
 import { InstallModal } from './ui/components/InstallModal';
 import { SiteHeader } from './ui/components/SiteHeader';
 import { useCanvasTheme } from './ui/lib/theme-mode';
 import { GalleryPage } from './ui/pages/GalleryPage';
-import { InspectPlaceholderPage } from './ui/pages/InspectPlaceholderPage';
 import { PackDetailPage } from './ui/pages/PackDetailPage';
 import { useRoute } from './ui/router';
+
+const InspectPage = lazy(() =>
+  import('./ui/pages/InspectPage').then((mod) => ({
+    default: mod.InspectPage,
+  })),
+);
 
 export function App() {
   const { route, search: locationSearch, navigate } = useRoute();
@@ -54,6 +59,21 @@ export function App() {
       ? registry?.packs.find((p) => p.slug === route.slug)
       : undefined;
 
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    if (route.kind === 'gallery') {
+      document.title = 'AgyThemes — Unofficial Antigravity Theme Gallery';
+    } else if (route.kind === 'inspect') {
+      document.title = 'Inspect & Submit — AgyThemes';
+    } else if (route.kind === 'pack') {
+      document.title = activePack
+        ? `${activePack.displayName} — AgyThemes`
+        : 'Theme Pack — AgyThemes';
+    } else {
+      document.title = 'Not Found — AgyThemes';
+    }
+  }, [route.kind, activePack]);
+
   return (
     <div className="agy-page-backdrop flex min-h-screen flex-col bg-canvas text-ink">
       <a
@@ -93,7 +113,15 @@ export function App() {
         )}
 
         {route.kind === 'inspect' && (
-          <InspectPlaceholderPage onNavigate={navigate} />
+          <Suspense
+            fallback={
+              <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+                <div className="h-96 rounded-2xl border border-line bg-surface" />
+              </div>
+            }
+          >
+            <InspectPage onNavigate={navigate} />
+          </Suspense>
         )}
 
         {route.kind === 'not-found' && (
@@ -139,7 +167,7 @@ export function App() {
               href="https://github.com/neiljrld/agy-themes/blob/main/SECURITY.md"
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-ink"
+              className="inline-flex min-h-11 items-center transition-colors hover:text-ink sm:min-h-0"
             >
               Security
             </a>
@@ -147,7 +175,7 @@ export function App() {
               href="https://github.com/neiljrld/agy-themes/blob/main/docs/SUBMISSION_SPEC.md"
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-ink"
+              className="inline-flex min-h-11 items-center transition-colors hover:text-ink sm:min-h-0"
             >
               Spec
             </a>
@@ -155,7 +183,7 @@ export function App() {
               href="https://github.com/neiljrld/agy-themes"
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-ink"
+              className="inline-flex min-h-11 items-center transition-colors hover:text-ink sm:min-h-0"
             >
               GitHub
             </a>

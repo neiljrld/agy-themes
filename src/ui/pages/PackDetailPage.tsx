@@ -285,7 +285,7 @@ export function PackDetailPage({
   return (
     <div className="mx-auto max-w-6xl space-y-6 px-4 pt-6 pb-16 sm:px-6">
       {/* Breadcrumb & Pack Header */}
-      <div className="flex flex-col justify-between gap-4 border-b border-line pb-5 md:flex-row md:items-end">
+      <div className="agy-enter flex flex-col justify-between gap-4 border-b border-line pb-5 md:flex-row md:items-end">
         <div className="space-y-2">
           <a
             href="/"
@@ -354,14 +354,14 @@ export function PackDetailPage({
           <button
             type="button"
             onClick={() => onOpenInstall(pack)}
-            className="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 text-xs font-semibold text-accent-ink transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            className="agy-press inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 text-xs font-semibold text-accent-ink hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           >
             Install Pack (.zip)
           </button>
           <a
             href={pack.downloadUrl}
             download={`${pack.slug}.zip`}
-            className="inline-flex min-h-11 items-center justify-center rounded-lg border border-line bg-surface px-4 text-xs font-semibold text-ink hover:border-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            className="agy-press inline-flex min-h-11 items-center justify-center rounded-lg border border-line bg-surface px-4 text-xs font-semibold text-ink hover:border-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           >
             Direct .zip
           </a>

@@ -11,23 +11,23 @@ export function CompatibilityBanner({
     return (
       <aside
         aria-label="Antigravity platform compatibility"
-        className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-ink-muted"
+        className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-ink-muted sm:gap-x-2"
       >
         <span>
           <span className="font-medium text-ink">Desktop App</span> full
         </span>
-        <span aria-hidden="true" className="text-line-strong">
+        <span aria-hidden="true" className="hidden text-line-strong sm:inline">
           ·
         </span>
         <span>
           <span className="font-medium text-ink">CLI</span> palettes &amp;
           syntax
         </span>
-        <span aria-hidden="true" className="text-line-strong">
+        <span aria-hidden="true" className="hidden text-line-strong sm:inline">
           ·
         </span>
         <span>Web unsupported</span>
-        <span aria-hidden="true" className="text-line-strong">
+        <span aria-hidden="true" className="hidden text-line-strong sm:inline">
           ·
         </span>
         <span>IDE incompatible</span>
