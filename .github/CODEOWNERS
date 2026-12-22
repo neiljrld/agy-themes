@@ -1,0 +1,2 @@
+# Default owner across the entire repository (protects core engine, lockfiles, build config, headers, and workflows)
+* @neiljrld

@@ -1,0 +1,74 @@
+name: Submit Theme Pack (.zip — No Git Required)
+description: Submit an official Google Antigravity theme pack by uploading a .zip archive without needing Git or Pull Requests.
+title: "[Theme Submission]: <pack-name>"
+labels: ["theme-submission-zip"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Welcome! If you prefer not to use Git or Pull Requests, attach your validated theme pack `.zip` below.
+        Tip: Drop your local plugin folder into AgyThemes' **`/inspect`** page first to validate all files and generate your `submission.json`.
+        Typical review window: 24–48 hours. Once verified, a maintainer will commit your pack under `packs/<slug>/` with full creator attribution.
+
+  - type: input
+    id: pack-slug
+    attributes:
+      label: Pack Slug (lowercase kebab-case)
+      description: Folder name under packs/ (letters, numbers, and hyphens only).
+      placeholder: e.g. kyoto-twilight
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Short Description & Surfaces Included
+      description: Briefly describe your pack and whether it includes Home, Chat, chatColumn, or animated wallpapers.
+      placeholder: Paired Dark & Light themes with an animated SVG Home panorama...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: license
+    attributes:
+      label: License (SPDX Identifier)
+      description: Permissive licenses allow your themes to be included in multi-creator custom packs (v1.1) with full attribution.
+      options:
+        - MIT (Recommended — allows sharing & multi-pack bundling with credit)
+        - CC0-1.0 (Public Domain — allows sharing & bundling with zero restrictions)
+        - Apache-2.0 (Permissive — allows sharing & bundling with credit)
+        - BSD-3-Clause (Permissive — allows sharing & bundling with credit)
+        - CC-BY-4.0 (Creative Commons Attribution — allows sharing & bundling with credit)
+        - GPL-3.0-only (Copyleft — listed & single-pack download only)
+        - LicenseRef-All-Rights-Reserved (Listed & single-pack download only; no multi-pack bundling)
+    validations:
+      required: true
+
+  - type: input
+    id: tags
+    attributes:
+      label: Tags (comma-separated)
+      placeholder: dark, minimal, animated-svg, paired
+    validations:
+      required: true
+
+  - type: textarea
+    id: zip-upload
+    attributes:
+      label: Attach Your Theme Pack (.zip)
+      description: Drag and drop your .zip archive into the box below (<= 20 MiB total; must contain plugin.json, themes/*.json, and optional assets/).
+      placeholder: Drop your <pack-slug>.zip file here...
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: attestations
+    attributes:
+      label: Required Attestations
+      options:
+        - label: I tested this pack locally (in Antigravity Desktop App or AgyThemes /inspect) and confirmed it stays under 20 MiB with zero executable files (hooks.json, mcp_config.json, skills/, agents/, rules/).
+          required: true
+        - label: All artwork, SVGs, palettes, and text are Safe For Work (SFW) and comply with the Code of Conduct.
+          required: true
+        - label: I am the original creator (or hold verified distribution rights) and grant AgyThemes permission to host and distribute this pack under the SPDX license selected above.
+          required: true
