@@ -17,7 +17,7 @@ packs/<pack-slug>/
 ├── assets/                 # OPTIONAL — Wallpaper & logo assets
 │   └── <file>.{svg,webp,png,jpg,jpeg}
 ├── README.md               # OPTIONAL — Pack documentation
-└── LICENSE                 # OPTIONAL — Full license text (SPDX ID in submission.json is required)
+└── LICENSE                 # OPTIONAL — Full license text (`LICENSE`, `LICENSE.md`, or `LICENSE.txt`; SPDX ID in submission.json is required)
 ```
 
 ### Strict File Allowlist (Zero Executable Code)

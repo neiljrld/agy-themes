@@ -25,10 +25,10 @@
 **Goal:** Build and torture-test the 100% pure TypeScript validation, security, and contrast engine shared identically by GitHub Actions CI and the browser `/inspect` tool.
 
 - [x] `src/core/spec.ts` — Single source of truth for Antigravity limits (`64 KiB` JSONC, `512 KiB` SVG, `4 MiB` raster, `20 MiB` pack cap, `32` themes max), 17 reserved built-in labels, core/extra seed keys, 18 Prism syntax tokens, and Home 5-stop fade mask constants
-- [ ] `src/core/licenses.ts` — Validated SPDX allowlist + `bundleEligible` permissive license classifier
-- [ ] `src/core/paths.ts` — POSIX relative path normalizer blocking `..`, leading `/`, backslashes, drive letters, NUL bytes, and escape attempts
+- [x] `src/core/licenses.ts` — Validated SPDX allowlist + `bundleEligible` permissive license classifier
+- [x] `src/core/paths.ts` — POSIX relative path normalizer blocking `..`, leading `/`, backslashes, drive letters, NUL bytes, and escape attempts
 - [ ] `src/core/svg-audit.ts` — Pure-TS XML parser/tokenizer + node walk enforcing UTF-8 XML well-formedness, root `<svg xmlns="http://www.w3.org/2000/svg">`, zero DTD internal subsets (`<!ENTITY`), zero active content (`<script>`, `on*=`, `<foreignObject>`, namespace-prefixed bypasses, `javascript:`, external `http(s)://`), `@keyframes` detection, plus pure UTF-8-safe `svgBytesToDataUri(bytes: Uint8Array)`
-- [ ] `src/core/magic-bytes.ts` — Binary magic-byte inspection for `.webp` (including `ANIM` chunk detection), `.png`, `.jpg`/`.jpeg`, and hard rejection of `.gif` (even if renamed)
+- [x] `src/core/magic-bytes.ts` — Binary magic-byte inspection for `.webp` (including `ANIM` chunk detection), `.png`, `.jpg`/`.jpeg`, and hard rejection of `.gif` (even if renamed)
 - [ ] `src/core/contrast.ts` — `#rgb`/`#rrggbb`/`#rrggbbaa` parser, alpha-compositing (`card` over `background`), WCAG 2.1 contrast ratio math (soft warning output, zero hard fail)
 - [ ] `src/core/validator.ts` — Pure virtual-file-map validator using `jsonc-parser` + `zod` `.strict()` covering `plugin.json`, `submission.json`, `themes/*.json`, `assets/*`, duplicate ID/label checks, reserved labels, orphan asset soft warnings, and cross-pack global `plugin.json` `name` uniqueness
 - [ ] `src/core/__tests__/` — Expanded architectural import guard + adversarial security fuzz suites (XML namespace bypasses, CDATA, Unicode SVGs, Zip Slip, disguised `.gif`)

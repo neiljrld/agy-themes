@@ -15,12 +15,18 @@ export const SIZE_LIMITS = {
   MAX_PACK_TOTAL_BYTES: 20 * 1024 * 1024, // 20 MiB (safely under CF Pages 25 MiB single-file cap)
 } as const;
 
-export const ALLOWED_ASSET_EXTENSIONS = [
-  '.svg',
+export const MAX_PACK_SLUG_LENGTH = 64;
+
+export const RASTER_ASSET_EXTENSIONS = [
   '.webp',
   '.png',
   '.jpg',
   '.jpeg',
+] as const;
+
+export const ALLOWED_ASSET_EXTENSIONS = [
+  '.svg',
+  ...RASTER_ASSET_EXTENSIONS,
 ] as const;
 
 export const CORE_SEED_KEYS = [
