@@ -11,5 +11,6 @@ If a theme pack under `packs/` infringes your copyright, misstates a license, or
 
 ## Response & Action
 
-- Confirmed violations are removed from `main` promptly, automatically purging the pack from `/registry.json`, `/catalog/<slug>/`, and `/downloads/<slug>.zip` on the next production deploy.
+- Confirmed violations are removed from `main` promptly.
+- The build pipeline (`scripts/build-registry.ts`) deterministically purges deleted packs from `/registry.json`, `/catalog/<slug>/`, and `/downloads/<slug>.zip` on the very next production deploy.
 - Repeat violators will be blocked from future submissions.

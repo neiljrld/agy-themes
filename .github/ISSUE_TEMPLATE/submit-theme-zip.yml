@@ -7,8 +7,12 @@ body:
     attributes:
       value: |
         Welcome! If you prefer not to use Git or Pull Requests, attach your validated theme pack `.zip` below.
-        Tip: Drop your local plugin folder into AgyThemes' **`/inspect`** page first to validate all files and generate your `submission.json`.
-        Typical review window: 24–48 hours. Once verified, a maintainer will commit your pack under `packs/<slug>/` with full creator attribution.
+
+        **Quick tips:**
+        - Optional pre-check: drop your local folder into **`/inspect`** to catch schema, SVG, or reserved-name errors and generate `submission.json` (including `submission.json` speeds up review, or the license/tags fields below cover it).
+        - Both flat-root `.zip` (`plugin.json` at top level) and single-folder `.zip` (`<slug>/plugin.json`) are accepted.
+        - Remove `.git/`, `node_modules/`, `.DS_Store`, `Thumbs.db`, and `desktop.ini` before zipping.
+        - Typical review window: **24–48 hours**. Once verified, a maintainer commits your pack under `packs/<slug>/` with full creator attribution.
 
   - type: input
     id: pack-slug
@@ -56,7 +60,7 @@ body:
     id: zip-upload
     attributes:
       label: Attach Your Theme Pack (.zip)
-      description: Drag and drop your .zip archive into the box below (<= 20 MiB total; must contain plugin.json, themes/*.json, and optional assets/).
+      description: Drag and drop your .zip archive into the box below (<= 20 MiB total; must contain plugin.json, themes/*.json, and optional assets/, README.md, LICENSE, or submission.json).
       placeholder: Drop your <pack-slug>.zip file here...
     validations:
       required: true
