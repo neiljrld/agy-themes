@@ -42,9 +42,9 @@
 
 - [x] `scripts/validate-packs.ts` — Node CLI performing `fs.lstatSync` zero-symlink checks + file-path allowlist + delegating byte buffers to `src/core/validator.ts` (outputs markdown diagnostic summary for PR comments)
 - [x] `scripts/build-registry.ts` — Generates `public/registry.json`, copies sanitized pack assets to `public/catalog/<slug>/`, builds clean single-pack `.zip`s to `public/downloads/<slug>.zip` (strictly excluding `submission.json`), using `fflate`
-- [ ] Day-1 Starter Packs under `packs/`:
-  - [ ] Import `packs/voxel-biomes/` (from local `minecraft-sunset`, `submission.json` `"license": "MIT"`)
-  - [ ] Author original MIT/CC0 starter packs: **Japan** pack, **Famous Landmarks** pack, **Cute / Cozy** pack
+- [ ] Day-1 Starter Packs under `packs/` (`>= 30` distinct themes total, crafted to `voxel-biomes` polish with smooth GPU-composited animations, distraction-free chat side gutters, paired Dark/Light modes, complete 18-seed + 18-token Prism syntax, `*Strong` overrides, and WCAG AA contrast):
+  - [ ] Import & polish `packs/voxel-biomes/` (from local `minecraft-sunset` / `agy-voxel-biomes`, `submission.json` `"license": "MIT"`, `8` themes)
+  - [ ] Author original MIT/CC0 starter packs: **Japan**, **Famous Landmarks**, **Cute / Cozy**, **Cinema Aesthetics** (original film-inspired moods, zero copyrighted trademarks), **Cosmic / Galaxy**, and **Living Nature** (plus minimal palette-only coverage)
 - [ ] GitHub Actions Workflows (`.github/workflows/`):
   - [ ] `validate-pr.yml` — **PR Scope Gate** (hard fail on edits outside `packs/` unless `@neiljrld` adds `code-pr` label) + `npm run validate:packs` + `npm run lint` + `npm run typecheck` + `npm test` + `npm run build` + diagnostic PR comment
   - [ ] `preview-pr.yml` — Triggered **ONLY** when `@neiljrld` adds `safe-to-preview` label (for wallpaper/animated packs needing live visual inspection) -> builds & runs `wrangler pages deploy`
