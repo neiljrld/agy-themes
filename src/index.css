@@ -2,14 +2,31 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-canvas: #0e0f12;
-  --color-surface: #16181d;
-  --color-surface-raised: #1e2128;
-  --color-ink: #f3f4f6;
-  --color-ink-muted: #9ca3af;
-  --color-line: #272b34;
-  --color-accent: #e5e7eb;
-  --color-accent-ink: #0e0f12;
+  /* Cozy Espresso Studio (Dark Default — warm charcoal + terracotta-amber identity) */
+  --color-canvas: #121110;
+  --color-surface: #1a1816;
+  --color-surface-raised: #24201c;
+  --color-ink: #f3eee6;
+  --color-ink-muted: #a89f93;
+  --color-line: #2e2924;
+  --color-line-strong: #463f38;
+  --color-accent: #f3eee6;
+  --color-accent-ink: #121110;
+  --color-brand: #e3a272;
+  --color-brand-soft: rgba(227, 162, 114, 0.14);
+
+  /* Typography — cozy local editorial serif + humanist sans (100% CSP font-src 'self') */
+  --font-display:
+    "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, Cambria,
+    "Times New Roman", serif;
+  --font-sans:
+    "Segoe UI Variable Text", "Aptos", "Inter", system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Warm soft surface elevation tokens */
+  --shadow-card:
+    0 1px 2px rgba(0, 0, 0, 0.28), 0 12px 30px -16px rgba(0, 0, 0, 0.55);
+  --shadow-control: 0 1px 2px rgba(0, 0, 0, 0.22);
 }
 
 :root.dark {
@@ -17,13 +34,207 @@
 }
 
 :root:not(.dark) {
+  /* Warm Linen Paper (Cozy Daylight) */
   color-scheme: light;
-  --color-canvas: #f8f9fa;
-  --color-surface: #ffffff;
-  --color-surface-raised: #f1f3f5;
-  --color-ink: #111318;
-  --color-ink-muted: #525866;
-  --color-line: #e2e5ec;
-  --color-accent: #111318;
-  --color-accent-ink: #ffffff;
+  --color-canvas: #f8f5ef;
+  --color-surface: #fffdf9;
+  --color-surface-raised: #f0ebe2;
+  --color-ink: #1f1c18;
+  --color-ink-muted: #655d53;
+  --color-line: #e4ddd2;
+  --color-line-strong: #c8beb0;
+  --color-accent: #1f1c18;
+  --color-accent-ink: #fffdf9;
+  --color-brand: #9a4f22; /* 5.6:1 on #fffdf9 — WCAG AA pass */
+  --color-brand-soft: rgba(154, 79, 34, 0.1);
+  --shadow-card:
+    0 1px 2px rgba(31, 28, 24, 0.04), 0 10px 26px -14px rgba(31, 28, 24, 0.1);
+  --shadow-control: 0 1px 2px rgba(31, 28, 24, 0.05);
+}
+
+html {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+}
+
+/* Soft cozy ambient backdrop wash + delicate dot grain */
+.agy-ambient-bg {
+  background-image:
+    radial-gradient(
+      ellipse 70% 48% at 50% -10%,
+      color-mix(in oklab, var(--color-brand) 16%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      circle at 1px 1px,
+      color-mix(in oklab, var(--color-ink) 8%, transparent) 1px,
+      transparent 0
+    );
+  background-size:
+    100% 100%,
+    28px 28px;
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.5) 60%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.5) 60%,
+    transparent 100%
+  );
+}
+
+/* Subtle global cozy warmth wash behind body content */
+.agy-page-backdrop {
+  background-image: radial-gradient(
+    circle at 85% 18%,
+    color-mix(in oklab, var(--color-brand) 6%, transparent),
+    transparent 42%
+  );
+}
+
+/* Smooth GPU-only entry animations (snappy, zero layout thrash) */
+@keyframes agy-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.agy-enter {
+  animation: agy-fade-up 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.agy-enter-delay-1 {
+  animation: agy-fade-up 320ms cubic-bezier(0.22, 1, 0.36, 1) 45ms both;
+}
+
+.agy-enter-delay-2 {
+  animation: agy-fade-up 360ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
+}
+
+.agy-logo-float {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pack-card-perf {
+  contain: layout paint;
+}
+
+@media (hover: hover) {
+  a:hover .agy-logo-float {
+    transform: translate3d(0, -1.5px, 0);
+  }
+
+  .card-hover-lift {
+    transition:
+      border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .card-hover-lift:hover {
+    transform: translate3d(0, -2px, 0);
+    border-color: var(--color-line-strong);
+  }
+}
+
+/* Hide native WebKit search cancel button so custom Clear button never collides */
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Suppress native select picker arrow across Chromium/WebKit/Gecko so custom chevron never doubles */
+.gallery-select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: none;
+}
+
+.gallery-select::-ms-expand {
+  display: none;
+}
+
+.gallery-select::picker-icon {
+  display: none;
+}
+
+/* Native <dialog> modal scroll containment & smooth top-layer animation (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+  transition:
+    opacity 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    overlay 200ms allow-discrete,
+    display 200ms allow-discrete;
+}
+
+dialog[open] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@starting-style {
+  dialog[open] {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(12, 10, 9, 0.72);
+  transition:
+    opacity 180ms ease,
+    overlay 180ms allow-discrete,
+    display 180ms allow-discrete;
+}
+
+/* Crisp pixel-art wallpaper rendering */
+.rendering-pixelated {
+  image-rendering: pixelated;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .agy-logo-float,
+  .card-hover-lift,
+  dialog:modal,
+  dialog::backdrop {
+    transition: none;
+  }
+  .card-hover-lift:hover {
+    transform: none;
+  }
+  .agy-enter,
+  .agy-enter-delay-1,
+  .agy-enter-delay-2,
+  a:hover .agy-logo-float {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .agy-ambient-bg,
+  .agy-page-backdrop {
+    background-image: none;
+  }
+  .card-hover-lift {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
 }

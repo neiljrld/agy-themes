@@ -57,14 +57,14 @@
 
 **Goal:** Ship a fast, museum-canvas neutral SPA delivering true-to-Antigravity live theme previews and instant client-side creator validation.
 
-- [ ] Neutral museum-canvas layout (dark default + light toggle via Tailwind v4 tokens + CSP-safe `theme-init.js`) + permanent Antigravity compatibility banner (Desktop App full / CLI palettes / Web unsupported / IDE incompatible)
-- [ ] Landing Gallery: compact hero with theme cards peeking above the fold -> sticky search & multi-facet filter bar (`Dark/Light`, `Wallpaper`, `Animated`, `WCAG AA Pass`, `Bundle Eligible`, `Tags`) -> live CSS-swatch + lazy-asset theme grid
-- [ ] Live Interactive Previewer (`/pack/<slug>`):
-  - [ ] **Home View:** `wallpapers.home` (`object-cover`) + exact 5-stop vertical fade mask (`100%` 0–12%, `60%` 35%, `25%` 55%, `7%` 72%, `0%` 85–100%) + frosted greeting pill + watermark hide-on-load / fallback-on-error
-  - [ ] **Chat View:** `wallpapers.chat` + `wallpapers.chatColumn` (`3rem` gutter; SVG `object-fill` vs raster `object-cover`), prose/thinking/tool rows over wallpaper, fenced Prism code block (`typescript`, `json`, `bash`, `css`) on `~4%` `bg-muted` tint, user prompt & composer on `card`, **Strong Contrast toggle** (`55% background` veil + `*Strong` seeds), **Viewport Aspect Slider**, **Paired Dark/Light toggle**
-  - [ ] Secure animated `.svg` (`<img src="data:image/svg+xml,...">`) & animated `.webp` rendering + `prefers-reduced-motion` support
-  - [ ] Live Contrast & Token Inspector (`WCAG AA Pass` green vs `Low Contrast` amber badge — informational only)
-- [ ] Safe Install Modal: 1-click `.zip` download + optional **"Download Static (Zero-Motion) `.zip`"** toggle (strips inline SVG `@keyframes` client-side via `fflate` for animated packs without duplicating presets) + copyable quoted PowerShell / macOS / Linux extract commands (zero `iex`/`curl|bash`) + optional `agy plugin install ./<slug>` CLI note + Antigravity apply steps + 1-line **Uninstall / Revert to Default** instruction
+- [x] Neutral museum-canvas layout (dark default + light toggle via Tailwind v4 tokens + CSP-safe `theme-init.js`) + permanent Antigravity compatibility banner (Desktop App full / CLI palettes / Web unsupported / IDE incompatible)
+- [x] Landing Gallery: compact hero with theme cards peeking above the fold -> sticky search & multi-facet filter bar (`Dark/Light`, `Wallpaper`, `Animated`, `WCAG AA Pass`, `Bundle Eligible`, `Tags`) -> live CSS-swatch + lazy-asset theme grid
+- [x] Live Interactive Previewer (`/pack/<slug>`):
+  - [x] **Home View:** `wallpapers.home` (`object-cover`) + exact 5-stop vertical fade mask (`100%` 0–12%, `60%` 35%, `25%` 55%, `7%` 72%, `0%` 85–100%) + frosted greeting pill + watermark hide-on-load / fallback-on-error
+  - [x] **Chat View:** `wallpapers.chat` + `wallpapers.chatColumn` (`3rem` gutter; SVG `object-fill` vs raster `object-cover`), prose/thinking/tool rows over wallpaper, fenced Prism code block (`typescript`, `json`, `bash`, `css`) on `~4%` `bg-muted` tint, user prompt & composer on `card`, **Strong Contrast toggle** (`55% background` veil + `*Strong` seeds), **Viewport Aspect Slider**, **Paired Dark/Light toggle**
+  - [x] Secure animated `.svg` (`<img src="data:image/svg+xml,...">`) & animated `.webp` rendering + `prefers-reduced-motion` support
+  - [x] Live Contrast & Token Inspector (`WCAG AA Pass` green vs `Low Contrast` amber badge — informational only)
+- [x] Safe Install Modal: 1-click `.zip` download + optional **"Download Static (Zero-Motion) `.zip`"** toggle (strips inline SVG `@keyframes` client-side via `fflate` for animated packs without duplicating presets) + copyable quoted PowerShell / macOS / Linux extract commands (zero `iex`/`curl|bash`) + optional `agy plugin install ./<slug>` CLI note + Antigravity apply steps + 1-line **Uninstall / Revert to Default** instruction
 - [ ] Browser `/inspect` Drop-to-Preview Validator & Submission Generator:
   - [ ] Drag-and-drop local plugin folder or paste `themes/<id>.json` JSONC -> runs `src/core/validator.ts` locally (zero upload) + instant Home/Chat live preview + diagnostics
   - [ ] On valid pack: plain-English License dropdown (`MIT`, `CC0-1.0`, `All Rights Reserved`, etc.) + tag chips + 1-click **"Download `submission.json`"** button + concise 3-step PR guide (plus link to no-Git Issue Form `.zip` lane)
