@@ -1,0 +1,57 @@
+{
+  "id": "alpine-slate-light",
+  "label": "Alpine Slate",
+  "mode": "light",
+  "seeds": {
+    "background": "#f4f7fa",
+    "foreground": "#1a222d",
+    "primary": "#1b5699",
+    "primaryForeground": "#fafdff",
+    "codeForeground": "#195275",
+    "sidebar": "#e8eef5",
+    "card": "#ffffff",
+    "homeGlow": "#66a8d924",
+    "border": "#475c7324",
+    "cardBorder": "#475c7333",
+    "sidebarStrong": "#d9e3ed",
+    "cardStrong": "#ffffff",
+    "borderStrong": "#475c7354",
+    "cardBorderStrong": "#475c736b",
+    "link": "#16528f",
+    "success": "#1c6b45",
+    "warning": "#875108",
+    "error": "#b0293a"
+  },
+  "syntax": {
+    "comment": "#546478",
+    "punctuation": "#435263",
+    "property": "#16528f",
+    "deleted": "#b0293a",
+    "inserted": "#1c6b45",
+    "tag": "#9c3a32",
+    "constant": "#854c0c",
+    "number": "#9e481a",
+    "string": "#1d6b45",
+    "attrName": "#7a4a12",
+    "builtin": "#5c3a94",
+    "operator": "#8a2d54",
+    "variable": "#1a222d",
+    "attrValue": "#1d6b45",
+    "keyword": "#912a54",
+    "function": "#16528f",
+    "className": "#854c0c",
+    "regex": "#186375"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/alpine-slate-day.svg",
+      "rendering": "pixelated",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/alpine-slate-chat-light.svg",
+      "rendering": "pixelated",
+      "opacity": 0.94
+    }
+  }
+}

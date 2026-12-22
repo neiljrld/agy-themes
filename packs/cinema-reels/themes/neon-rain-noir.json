@@ -1,0 +1,57 @@
+{
+  "id": "neon-rain-noir",
+  "label": "Neon Rain Noir",
+  "mode": "dark",
+  "seeds": {
+    "background": "#151218",
+    "foreground": "#f2ece4",
+    "primary": "#f59d62",
+    "primaryForeground": "#15100c",
+    "codeForeground": "#f7c588",
+    "sidebar": "#100d13",
+    "card": "#1e1924",
+    "homeGlow": "#f59d6229",
+    "border": "#d9b59a26",
+    "cardBorder": "#d9b59a36",
+    "sidebarStrong": "#0b090e",
+    "cardStrong": "#272030",
+    "borderStrong": "#d9b59a59",
+    "cardBorderStrong": "#d9b59a70",
+    "link": "#74d9d5",
+    "success": "#7ad99c",
+    "warning": "#f7be6d",
+    "error": "#f58478"
+  },
+  "syntax": {
+    "comment": "#998e9e",
+    "punctuation": "#b5a8ba",
+    "property": "#74d9d5",
+    "deleted": "#f58478",
+    "inserted": "#7ad99c",
+    "tag": "#f59d62",
+    "constant": "#f7ca7e",
+    "number": "#f5a973",
+    "string": "#94dea8",
+    "attrName": "#f7d58c",
+    "builtin": "#c2a8f5",
+    "operator": "#f58ea2",
+    "variable": "#f2ece4",
+    "attrValue": "#94dea8",
+    "keyword": "#f58ea2",
+    "function": "#7ad4e6",
+    "className": "#f7ca7e",
+    "regex": "#7ee0c8"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/neon-rain-noir-home.svg",
+      "rendering": "pixelated",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/neon-rain-noir-chat.svg",
+      "rendering": "pixelated",
+      "opacity": 0.94
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "tidepool-cove-dark",
+  "label": "Tidepool Cove",
+  "mode": "dark",
+  "seeds": {
+    "background": "#141318",
+    "foreground": "#f2eee6",
+    "primary": "#f0b354",
+    "primaryForeground": "#171208",
+    "codeForeground": "#8fe0d8",
+    "sidebar": "#0f0e13",
+    "card": "#1f1d26",
+    "homeGlow": "#f0b35429",
+    "border": "#c7bda826",
+    "cardBorder": "#c7bda836",
+    "sidebarStrong": "#0a090d",
+    "cardStrong": "#292733",
+    "borderStrong": "#c7bda859",
+    "cardBorderStrong": "#c7bda873",
+    "link": "#82d6e8",
+    "success": "#7ed9a4",
+    "warning": "#f7ca70",
+    "error": "#f58482"
+  },
+  "syntax": {
+    "comment": "#9794a6",
+    "punctuation": "#b0adc0",
+    "property": "#82d6e8",
+    "deleted": "#f58482",
+    "inserted": "#7ed9a4",
+    "tag": "#f2a17e",
+    "constant": "#f7d282",
+    "number": "#f5ad78",
+    "string": "#94e0b8",
+    "attrName": "#fad88e",
+    "builtin": "#bfb0f5",
+    "operator": "#f291a8",
+    "variable": "#f2eee6",
+    "attrValue": "#94e0b8",
+    "keyword": "#f28ea8",
+    "function": "#82cfe8",
+    "className": "#f7d282",
+    "regex": "#80e0d4"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/tidepool-cove-night.svg",
+      "rendering": "pixelated",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/tidepool-cove-chat-dark.svg",
+      "rendering": "pixelated",
+      "opacity": 0.94
+    }
+  }
+}

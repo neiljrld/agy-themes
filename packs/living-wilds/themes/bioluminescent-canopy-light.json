@@ -1,0 +1,57 @@
+{
+  "id": "bioluminescent-canopy-light",
+  "label": "Bioluminescent Canopy",
+  "mode": "light",
+  "seeds": {
+    "background": "#f4f8f2",
+    "foreground": "#1a2920",
+    "primary": "#1d6b4b",
+    "primaryForeground": "#f8fff9",
+    "codeForeground": "#1a5c6e",
+    "sidebar": "#e8f0e6",
+    "card": "#fbfff9",
+    "homeGlow": "#73cc9626",
+    "border": "#3d664d26",
+    "cardBorder": "#3d664d36",
+    "sidebarStrong": "#dce8da",
+    "cardStrong": "#ffffff",
+    "borderStrong": "#3d664d54",
+    "cardBorderStrong": "#3d664d6b",
+    "link": "#145d78",
+    "success": "#1c6e41",
+    "warning": "#8a5208",
+    "error": "#b32b34"
+  },
+  "syntax": {
+    "comment": "#546b5e",
+    "punctuation": "#43574c",
+    "property": "#145d78",
+    "deleted": "#b32b34",
+    "inserted": "#1c6e41",
+    "tag": "#1d6b4b",
+    "constant": "#874f0c",
+    "number": "#9e481a",
+    "string": "#1e6e42",
+    "attrName": "#7d4c14",
+    "builtin": "#5e3c94",
+    "operator": "#8a2e54",
+    "variable": "#1a2920",
+    "attrValue": "#1e6e42",
+    "keyword": "#8f2c52",
+    "function": "#145d78",
+    "className": "#874f0c",
+    "regex": "#1d6b5e"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/bioluminescent-canopy-day.svg",
+      "rendering": "pixelated",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/bioluminescent-canopy-chat-light.svg",
+      "rendering": "pixelated",
+      "opacity": 0.94
+    }
+  }
+}

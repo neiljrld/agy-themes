@@ -1,0 +1,770 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" width="1600" height="900">
+  <defs>
+    
+    <linearGradient id="gtL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7a4fd4" stop-opacity="0.50"/>
+      <stop offset="100%" stop-color="#7a4fd4" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gtR" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7a4fd4" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#7a4fd4" stop-opacity="0.50"/>
+    </linearGradient>
+    <linearGradient id="endRay" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#f5d0fe" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#f5d0fe" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="crystalBeam" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#e879f9" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#d946ef" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="chorusBloom" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="38%" stop-color="#d946ef" stop-opacity="0.65"/>
+      <stop offset="75%" stop-color="#9333ea" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#9333ea" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="endVoidAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#c026d3" stop-opacity="0.44"/>
+      <stop offset="55%" stop-color="#7e22ce" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#7e22ce" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="warmLantern" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#ffbe55" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ff9933" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="soulGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e0ffff" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#38e8ff" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <style>
+    
+    @keyframes sunPulse { 0%, 100% { transform: scale(0.95); opacity: 0.78; } 50% { transform: scale(1.12); opacity: 1; } }
+    @keyframes rayBreath { 0%, 100% { opacity: 0.28; transform: translateX(-8px); } 50% { opacity: 0.64; transform: translateX(10px); } }
+    @keyframes raysSpin { 0%, 100% { transform: rotate(-4deg) scale(0.96); opacity: 0.5; } 50% { transform: rotate(4deg) scale(1.09); opacity: 0.9; } }
+    @keyframes cloudDrift { 0% { transform: translateX(-280px); } 100% { transform: translateX(1880px); } }
+    @keyframes cloudSide { 0%, 100% { transform: translateX(-10px); } 50% { transform: translateX(10px); } }
+    @keyframes swayA { 0%, 100% { transform: rotate(-2.0deg) skewX(-1.0deg); } 50% { transform: rotate(2.2deg) skewX(1.2deg); } }
+    @keyframes swayB { 0%, 100% { transform: rotate(1.8deg) skewX(0.9deg); } 50% { transform: rotate(-2.1deg) skewX(-1.1deg); } }
+    @keyframes ohSwayL { 0%, 100% { transform: rotate(-1.3deg); } 50% { transform: rotate(1.7deg); } }
+    @keyframes ohSwayR { 0%, 100% { transform: rotate(1.2deg); } 50% { transform: rotate(-1.5deg); } }
+    @keyframes dragonGlide { 0% { transform: translate(-180px, 16px); } 50% { transform: translate(820px, -14px); } 100% { transform: translate(1780px, 10px); } }
+    @keyframes birdLR { 0% { transform: translate(-140px, 14px); } 50% { transform: translate(840px, -10px); } 100% { transform: translate(1760px, 8px); } }
+    @keyframes birdRL { 0% { transform: translate(1740px, -10px); } 50% { transform: translate(760px, 12px); } 100% { transform: translate(-160px, -6px); } }
+    @keyframes flapL { 0%, 100% { transform: rotate(-24deg); } 50% { transform: rotate(22deg); } }
+    @keyframes flapR { 0%, 100% { transform: rotate(24deg); } 50% { transform: rotate(-22deg); } }
+    @keyframes lanternPulse { 0%, 100% { transform: scale(0.92); opacity: 0.65; } 50% { transform: scale(1.14); opacity: 1; } }
+    @keyframes portalShimmer { 0%, 100% { opacity: 0.72; transform: scaleX(0.97); } 50% { opacity: 1; transform: scaleX(1.03); } }
+    @keyframes flameFlicker { 0%, 100% { transform: scaleY(0.92) scaleX(1.04); opacity: 0.88; } 50% { transform: scaleY(1.12) scaleX(0.94); opacity: 1; } }
+    @keyframes smokeRise { 0% { transform: translate(0px, 0px) scale(0.8); opacity: 0; } 22% { opacity: 0.52; } 85% { opacity: 0.22; } 100% { transform: translate(14px, -70px) scale(1.42); opacity: 0; } }
+    @keyframes zzzRise { 0% { transform: translate(0px, 6px) scale(0.75); opacity: 0; } 22% { opacity: 1; } 78% { opacity: 0.85; } 100% { transform: translate(12px, -32px) scale(1.15); opacity: 0; } }
+    @keyframes islandBob { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-9px); } }
+    @keyframes armBob { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+    @keyframes shulkPeek { 0%, 58%, 100% { transform: translateY(0px); } 74%, 88% { transform: translateY(-8px); } }
+    @keyframes crystalSpinA { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-8px) rotate(45deg); } }
+    @keyframes crystalSpinB { 0%, 100% { transform: translateY(0px) rotate(45deg); } 50% { transform: translateY(-8px) rotate(0deg); } }
+    @keyframes starTwinkle { 0%, 100% { opacity: 0.22; } 50% { opacity: 0.96; } }
+    @keyframes endBand { 0%, 100% { opacity: 0.16; } 50% { opacity: 0.34; } }
+    @keyframes waterGlint { 0%, 100% { transform: scaleX(0.94); opacity: 0.58; } 50% { transform: scaleX(1.08); opacity: 0.96; } }
+    @keyframes lavaFlow { 0% { transform: translateY(0px); opacity: 0.92; } 100% { transform: translateY(22px); opacity: 0.45; } }
+    @keyframes vineSway { 0%, 100% { transform: rotate(-2.4deg); } 50% { transform: rotate(2.4deg); } }
+    @keyframes moteDrift { 0%, 100% { transform: translate(0px, 0px); opacity: 0.28; } 50% { transform: translate(10px, -22px); opacity: 0.98; } }
+    @keyframes emberRise { 0% { transform: translate(0px, 36px); opacity: 0; } 18% { opacity: 0.95; } 82% { opacity: 0.72; } 100% { transform: translate(16px, -210px); opacity: 0; } }
+    @keyframes emberRiseL { 0% { transform: translate(0px, 36px); opacity: 0; } 18% { opacity: 0.95; } 82% { opacity: 0.72; } 100% { transform: translate(-16px, -210px); opacity: 0; } }
+    @keyframes petalWide { 0% { transform: translate(0px, -24px) rotate(0deg); opacity: 0; } 14% { opacity: 0.62; } 82% { opacity: 0.48; } 100% { transform: translate(170px, 340px) rotate(145deg); opacity: 0; } }
+    @keyframes petalWideL { 0% { transform: translate(0px, -24px) rotate(0deg); opacity: 0; } 14% { opacity: 0.86; } 82% { opacity: 0.72; } 100% { transform: translate(170px, 340px) rotate(145deg); opacity: 0; } }
+    @keyframes petalGutterL { 0% { transform: translate(0px, -18px) rotate(0deg); opacity: 0; } 14% { opacity: 0.64; } 82% { opacity: 0.50; } 100% { transform: translate(38px, 290px) rotate(130deg); opacity: 0; } }
+    @keyframes petalGutterLL { 0% { transform: translate(0px, -18px) rotate(0deg); opacity: 0; } 14% { opacity: 0.88; } 82% { opacity: 0.74; } 100% { transform: translate(38px, 290px) rotate(130deg); opacity: 0; } }
+    @keyframes petalGutterR { 0% { transform: translate(0px, -18px) rotate(0deg); opacity: 0; } 14% { opacity: 0.58; } 82% { opacity: 0.44; } 100% { transform: translate(-38px, 270px) rotate(-130deg); opacity: 0; } }
+    @keyframes petalGutterRL { 0% { transform: translate(0px, -18px) rotate(0deg); opacity: 0; } 14% { opacity: 0.84; } 82% { opacity: 0.70; } 100% { transform: translate(-38px, 270px) rotate(-130deg); opacity: 0; } }
+    @keyframes eyePulse { 0%, 88%, 100% { opacity: 1; } 94% { opacity: 0.12; } }
+    @keyframes foxBreath { 0%, 100% { transform: scaleY(0.96); } 50% { transform: scaleY(1.04); } }
+    @keyframes earTwitch { 0%, 82%, 100% { transform: rotate(0deg); } 88% { transform: rotate(-14deg); } 94% { transform: rotate(6deg); } }
+    @keyframes beeHoverA { 0%, 100% { transform: translate(0px, 0px); } 25% { transform: translate(18px, -12px); } 50% { transform: translate(28px, 4px); } 75% { transform: translate(10px, 12px); } }
+    @keyframes beeHoverB { 0%, 100% { transform: translate(0px, 0px); } 25% { transform: translate(-16px, -10px); } 50% { transform: translate(-26px, 5px); } 75% { transform: translate(-8px, -14px); } }
+    @keyframes beeWing { 0%, 100% { transform: rotate(-28deg); } 50% { transform: rotate(24deg); } }
+    @keyframes sheepNod { 0%, 55%, 100% { transform: rotate(0deg); } 72% { transform: rotate(-16deg) translateY(3px); } 86% { transform: rotate(-10deg) translateY(2px); } }
+    @keyframes striderBob { 0%, 100% { transform: translateY(1px) rotate(-1.2deg); } 50% { transform: translateY(-3px) rotate(1.4deg); } }
+    @keyframes magmaHop { 0%, 62%, 100% { transform: translateY(0px) scaleY(1); } 70% { transform: translateY(2px) scaleY(0.84); } 84% { transform: translateY(-18px) scaleY(1.1); } 94% { transform: translateY(1px) scaleY(0.9); } }
+    @keyframes lavaStream { 0% { transform: translateY(0px); opacity: 0; } 12% { opacity: 0.95; } 88% { opacity: 0.9; } 100% { transform: translateY(340px); opacity: 0; } }
+    @keyframes lavaPop { 0%, 60%, 100% { transform: scale(0.3) translateY(2px); opacity: 0; } 78% { transform: scale(1.15) translateY(-4px); opacity: 0.95; } 92% { transform: scale(1.35) translateY(-8px); opacity: 0.4; } }
+    @keyframes tentacleWave { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+    @keyframes ghastBlink { 0%, 82%, 94%, 100% { opacity: 1; } 86%, 90% { opacity: 0; } }
+    @keyframes ghastOpen { 0%, 64%, 100% { opacity: 0; } 72%, 90% { opacity: 1; } }
+    @keyframes enderFloat { 0% { transform: translate(0px, 24px) scale(0.6); opacity: 0; } 20% { opacity: 0.98; } 80% { opacity: 0.85; } 100% { transform: translate(-18px, -110px) scale(1.25); opacity: 0; } }
+    @keyframes enderFloatR { 0% { transform: translate(0px, 24px) scale(0.6); opacity: 0; } 20% { opacity: 0.98; } 80% { opacity: 0.85; } 100% { transform: translate(18px, -110px) scale(1.25); opacity: 0; } }
+    @keyframes dustPuffL { 0%, 90% { transform: translate(0px, 0px) scale(0.4); opacity: 0; } 94% { opacity: 0.92; } 100% { transform: translate(-18px, -12px) scale(1.15); opacity: 0; } }
+    @keyframes dustPuffR { 0%, 90% { transform: translate(0px, 0px) scale(0.4); opacity: 0; } 94% { opacity: 0.92; } 100% { transform: translate(18px, -12px) scale(1.15); opacity: 0; } }
+
+    /* Buttery sine-curve easing across all idle loops for silky 60 FPS motion! */
+    .sun-p { transform-box: fill-box; transform-origin: center; animation: sunPulse 6.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+    .rays-s { transform-box: fill-box; transform-origin: center; animation: raysSpin 8.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+    .g-ray-1 { animation: rayBreath 7.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+    .g-ray-2 { animation: rayBreath 9.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) -3.2s infinite; }
+    .cl-1 { animation: cloudDrift 92s linear -18s infinite; }
+    .cl-2 { animation: cloudDrift 116s linear -66s infinite; }
+    .cl-3 { animation: cloudDrift 84s linear -44s infinite; }
+    .cl-s { animation: cloudSide 11s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+    .cl-s2 { animation: cloudSide 14s cubic-bezier(0.45, 0.05, 0.55, 0.95) -5s infinite; }
+    .sw-a { transform-box: fill-box; transform-origin: 50% 96%; animation: swayA 6.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+    .sw-b { transform-box: fill-box; transform-origin: 50% 96%; animation: swayB 7.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) -2.4s infinite; }
+    .canopy-oh-l { transform-box: fill-box; transform-origin: 0% 0%; animation: ohSwayL 6.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+    .canopy-oh-r { transform-box: fill-box; transform-origin: 100% 0%; animation: ohSwayR 7.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) -2.0s infinite; }
+    .drg-gl { animation: dragonGlide 56s linear -22s infinite; }
+    .fl-1 { animation: birdLR 36s linear -9s infinite; }
+    .fl-3 { animation: birdRL 48s linear -18s infinite; }
+    .wl1 { transform-box: fill-box; transform-origin: 100% 50%; animation: flapL 0.72s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+    .wr1 { transform-box: fill-box; transform-origin: 0% 50%; animation: flapR 0.72s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+    .wl2 { transform-box: fill-box; transform-origin: 100% 50%; animation: flapL 0.94s cubic-bezier(0.45, 0.05, 0.55, 0.95) -0.3s infinite; }
+    .wr2 { transform-box: fill-box; transform-origin: 0% 50%; animation: flapR 0.94s cubic-bezier(0.45, 0.05, 0.55, 0.95) -0.3s infinite; }
+    .lan-p { transform-box: fill-box; transform-origin: center; animation: lanternPulse 4.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+    .ch-g { transform-box: fill-box; transform-origin: center; animation: lanternPulse 4.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) -1.6s infinite; }
+    .port-g { transform-box: fill-box; transform-origin: center; animation: lanternPulse 4.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+    .port-sh { transform-box: fill-box; transform-origin: center; animation: portalShimmer 3.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+    .flm-p { transform-box: fill-box; transform-origin: 50% 100%; animation: flameFlicker 1.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+    .smk-1 { transform-box: fill-box; transform-origin: center; animation: smokeRise 5.4s linear infinite; }
+    .smk-2 { transform-box: fill-box; transform-origin: center; animation: smokeRise 5.4s linear -1.8s infinite; }
+    .smk-3 { transform-box: fill-box; transform-origin: center; animation: smokeRise 5.4s linear -3.6s infinite; }
+    .zzz-1 { transform-box: fill-box; transform-origin: center; animation: zzzRise 3.9s ease-out -0.6s infinite; }
+    .zzz-2 { transform-box: fill-box; transform-origin: center; animation: zzzRise 3.9s ease-out -1.9s infinite; }
+    .zzz-3 { transform-box: fill-box; transform-origin: center; animation: zzzRise 3.9s ease-out -3.1s infinite; }
+    .bob-1 { animation: islandBob 6.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+    .bob-2 { animation: islandBob 8.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) -3.4s infinite; }
+    .bob-fast { animation: islandBob 3.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+    .arm-bob { animation: armBob 4.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+    .shulk-lid { animation: shulkPeek 6.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+    .crys-b { transform-box: fill-box; transform-origin: center; animation: crystalSpinA 4.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+    .crys-b2 { transform-box: fill-box; transform-origin: center; animation: crystalSpinB 4.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+    .st-1 { animation: starTwinkle 4.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+    .st-2 { animation: starTwinkle 6.0s cubic-bezier(0.45, 0.05, 0.55, 0.95) -2.2s infinite; }
+    .st-3 { animation: starTwinkle 7.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) -4.4s infinite; }
+    .eb-1 { animation: endBand 7.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+    .eb-2 { animation: endBand 9.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) -4.2s infinite; }
+    .wg { transform-box: fill-box; transform-origin: center; animation: waterGlint 4.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+    .lv-f { animation: lavaFlow 1.9s linear infinite; }
+    .vn-s { transform-box: fill-box; transform-origin: 50% 0%; animation: vineSway 5.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+    .vn-s2 { transform-box: fill-box; transform-origin: 50% 0%; animation: vineSway 7.1s cubic-bezier(0.45, 0.05, 0.55, 0.95) -2.4s infinite; }
+    .mt-1 { animation: moteDrift 5.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+    .mt-2 { animation: moteDrift 6.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) -2.5s infinite; }
+    .mt-3 { animation: moteDrift 6.0s cubic-bezier(0.45, 0.05, 0.55, 0.95) -4.1s infinite; }
+    .eye-p { animation: eyePulse 6.2s ease-in-out infinite; }
+    .fox-br { transform-box: fill-box; transform-origin: 50% 100%; animation: foxBreath 4.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+    .ear-tw { transform-box: fill-box; transform-origin: 50% 100%; animation: earTwitch 5.8s ease-in-out infinite; }
+    .bee-1 { animation: beeHoverA 6.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+    .bee-2 { animation: beeHoverB 7.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) -2.4s infinite; }
+    .bwing-l { transform-box: fill-box; transform-origin: 50% 100%; animation: beeWing 0.32s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+    .bwing-r { transform-box: fill-box; transform-origin: 50% 100%; animation: beeWing 0.32s cubic-bezier(0.45, 0.05, 0.55, 0.95) -0.16s infinite; }
+    .sheep-hd { transform-box: fill-box; transform-origin: 90% 60%; animation: sheepNod 6.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+    .strider-b { transform-box: fill-box; transform-origin: 50% 100%; animation: striderBob 3.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+    .magma-hop { transform-box: fill-box; transform-origin: 50% 100%; animation: magmaHop 4.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+    .dust-l { transform-box: fill-box; transform-origin: center; animation: dustPuffL 4.6s ease-out infinite; }
+    .dust-l2 { transform-box: fill-box; transform-origin: center; animation: dustPuffL 4.6s ease-out -0.2s infinite; }
+    .dust-r { transform-box: fill-box; transform-origin: center; animation: dustPuffR 4.6s ease-out infinite; }
+    .dust-r2 { transform-box: fill-box; transform-origin: center; animation: dustPuffR 4.6s ease-out -0.2s infinite; }
+    .tent-a { transform-box: fill-box; transform-origin: 50% 0%; animation: tentacleWave 3.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+    .tent-b { transform-box: fill-box; transform-origin: 50% 0%; animation: tentacleWave 3.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) -1.6s infinite; }
+    .ghast-eye { animation: ghastBlink 5.8s ease-in-out infinite; }
+    .ghast-m { animation: ghastOpen 6.4s ease-in-out -0.4s infinite; }
+
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    
+  </style>
+  
+    <rect x="0" y="0" width="330" height="900" fill="url(#gtL)"/>
+    <rect x="1270" y="0" width="330" height="900" fill="url(#gtR)"/>
+    <polygon class="g-ray-1" points="0,0 190,0 320,620 60,620" fill="url(#endRay)"/>
+<circle class="ch-g" cx="152" cy="206" r="134" fill="url(#endVoidAura)"/>
+
+    <g class="bob-1">
+      <g transform="translate(68,226) scale(1.26, 1.26)">
+        <!-- Glowing End Rod Mast & Banner Sail -->
+        <rect x="64" y="-68" width="6" height="46" fill="#fff7ff"/>
+        <rect x="70" y="-64" width="28" height="22" fill="#be8cd6"/>
+        <rect x="74" y="-60" width="18" height="14" fill="#e879f9" opacity="0.65"/>
+        <!-- Main Purpur Hull -->
+        <polygon points="20,-24 112,-24 120,-29 28,-29" fill="#be8cd6"/>
+    <polygon points="112,-24 120,-29 120,-11 112,-6" fill="#73468c"/>
+    <rect x="20" y="-24" width="92" height="18" fill="#9f6db8"/>
+    <rect x="20" y="-24" width="10" height="6" fill="#aa7dc0" opacity="0.38"/>
+    <rect x="30" y="-12" width="10" height="6" fill="#8a5fa0" opacity="0.38"/>
+    <rect x="100" y="-12" width="10" height="6" fill="#8a5fa0" opacity="0.38"/>
+        <polygon points="34,-6 98,-6 104,-10 40,-10" fill="#9f6db8"/>
+    <polygon points="98,-6 104,-10 104,2 98,6" fill="#5a376d"/>
+    <rect x="34" y="-6" width="64" height="12" fill="#73468c"/>
+        <!-- Rear Cabin with glowing Purpur windows -->
+        <polygon points="86,-44 116,-44 123,-48 93,-48" fill="#be8cd6"/>
+    <polygon points="116,-44 123,-48 123,-26 116,-22" fill="#73468c"/>
+    <rect x="86" y="-44" width="30" height="22" fill="#9f6db8"/>
+        <rect x="94" y="-38" width="7" height="8" fill="#fff4cc"/>
+        <rect x="106" y="-38" width="7" height="8" fill="#fff4cc"/>
+        <!-- Iconic Black Ender Dragon Head Prow on the bow! -->
+        <rect x="4" y="-34" width="18" height="14" fill="#140c1f"/>
+        <rect x="-4" y="-29" width="10" height="8" fill="#1e122e"/>
+        <rect x="8" y="-31" width="4" height="3" fill="#e879f9"/>
+        <!-- Subtle glowing engine/stern End Rod -->
+        <circle class="ch-g" cx="122" cy="-16" r="18" fill="url(#chorusBloom)"/>
+        <rect x="114" y="-18" width="10" height="4" fill="#fff7ff"/>
+      </g>
+    </g>
+
+    <g class="bee-1">
+      <g transform="translate(218,368) scale(0.98)">
+        <circle class="ch-g" cx="8" cy="8" r="30" fill="url(#soulGlow)"/>
+        <g class="bwing-l"><polygon points="4,4 -12,-6 -10,10 4,10" fill="#a5f3fc" opacity="0.78"/></g>
+        <g class="bwing-r"><polygon points="12,4 28,-6 26,10 12,10" fill="#a5f3fc" opacity="0.78"/></g>
+        <polygon points="1,-6 15,-6 19,-9 5,-9" fill="#cffafe"/>
+    <polygon points="15,-6 19,-9 19,5 15,8" fill="#22d3ee"/>
+    <rect x="1" y="-6" width="14" height="14" fill="#67e8f9"/>
+        <rect x="4" y="8" width="8" height="10" fill="#38bdf8"/>
+        <rect x="5" y="16" width="6" height="4" fill="#a5f3fc" opacity="0.75"/>
+        <rect x="3" y="-1" width="3" height="4" fill="#ffffff"/>
+        <rect x="10" y="-1" width="3" height="4" fill="#ffffff"/>
+      </g>
+    </g>
+<polygon points="0,744 222,744 234,736 12,736" fill="#dfd6a6"/>
+    <polygon points="222,744 234,736 234,892 222,900" fill="#91885e"/>
+    <rect x="0" y="744" width="222" height="156" fill="#bfb584"/>
+    <rect x="180" y="844" width="10" height="10" fill="#c6bd92" opacity="0.38"/>
+    <rect x="20" y="864" width="10" height="10" fill="#c6bd92" opacity="0.38"/>
+    <rect x="120" y="814" width="10" height="10" fill="#c6bd92" opacity="0.38"/>
+    <rect x="50" y="774" width="10" height="10" fill="#c6bd92" opacity="0.38"/>
+    <rect x="200" y="764" width="10" height="10" fill="#c6bd92" opacity="0.38"/>
+    <rect x="160" y="874" width="10" height="10" fill="#c6bd92" opacity="0.38"/>
+    <rect x="60" y="774" width="10" height="10" fill="#a69d73" opacity="0.38"/>
+    <rect x="90" y="854" width="10" height="10" fill="#a69d73" opacity="0.38"/>
+    <rect x="60" y="844" width="10" height="10" fill="#c6bd92" opacity="0.38"/>
+    <rect x="140" y="764" width="10" height="10" fill="#a69d73" opacity="0.38"/>
+    <rect x="30" y="854" width="10" height="10" fill="#a69d73" opacity="0.38"/>
+    <rect x="210" y="774" width="10" height="10" fill="#c6bd92" opacity="0.38"/>
+    <rect x="120" y="844" width="10" height="10" fill="#a69d73" opacity="0.38"/>
+    <rect x="100" y="754" width="10" height="10" fill="#c6bd92" opacity="0.38"/>
+    <rect x="100" y="874" width="10" height="10" fill="#c6bd92" opacity="0.38"/>
+    <rect x="160" y="804" width="10" height="10" fill="#c6bd92" opacity="0.38"/>
+    <rect x="30" y="784" width="10" height="10" fill="#a69d73" opacity="0.38"/>
+    <rect x="160" y="864" width="10" height="10" fill="#c6bd92" opacity="0.38"/>
+    <rect x="130" y="834" width="10" height="10" fill="#a69d73" opacity="0.38"/>
+    <rect x="10" y="754" width="10" height="10" fill="#a69d73" opacity="0.38"/>
+    <rect x="180" y="784" width="10" height="10" fill="#c6bd92" opacity="0.38"/>
+    <rect x="40" y="884" width="10" height="10" fill="#a69d73" opacity="0.38"/>
+    <rect x="90" y="774" width="10" height="10" fill="#a69d73" opacity="0.38"/>
+    <rect x="90" y="764" width="10" height="10" fill="#a69d73" opacity="0.38"/>
+    <rect x="80" y="784" width="10" height="10" fill="#a69d73" opacity="0.38"/>
+    <rect x="180" y="834" width="10" height="10" fill="#c6bd92" opacity="0.38"/>
+    <rect x="70" y="774" width="10" height="10" fill="#c6bd92" opacity="0.38"/>
+    <rect x="170" y="754" width="10" height="10" fill="#a69d73" opacity="0.38"/>
+    <rect x="90" y="804" width="10" height="10" fill="#a69d73" opacity="0.38"/>
+    <rect x="20" y="824" width="10" height="10" fill="#a69d73" opacity="0.38"/>
+    <rect x="110" y="784" width="10" height="10" fill="#c6bd92" opacity="0.38"/>
+    <rect x="160" y="834" width="10" height="10" fill="#a69d73" opacity="0.38"/>
+    <rect x="60" y="884" width="10" height="10" fill="#c6bd92" opacity="0.38"/>
+    <rect x="150" y="754" width="10" height="10" fill="#a69d73" opacity="0.38"/>
+    <rect x="140" y="814" width="10" height="10" fill="#a69d73" opacity="0.38"/>
+    <rect x="170" y="764" width="10" height="10" fill="#c6bd92" opacity="0.38"/>
+    <rect x="120" y="784" width="10" height="10" fill="#c6bd92" opacity="0.38"/>
+    <rect x="80" y="864" width="10" height="10" fill="#a69d73" opacity="0.38"/>
+    <rect x="140" y="874" width="10" height="10" fill="#c6bd92" opacity="0.38"/>
+    <rect x="150" y="854" width="10" height="10" fill="#a69d73" opacity="0.38"/>
+    <rect x="40" y="864" width="10" height="10" fill="#c6bd92" opacity="0.38"/>
+    <rect x="130" y="784" width="10" height="10" fill="#c6bd92" opacity="0.38"/>
+    <rect x="190" y="834" width="10" height="10" fill="#a69d73" opacity="0.38"/>
+    <rect x="180" y="764" width="10" height="10" fill="#a69d73" opacity="0.38"/>
+    <polygon points="0,696 222,696 234,688 12,688" fill="#d9b0e8"/>
+    <polygon points="222,696 234,688 234,736 222,744" fill="#86549c"/>
+    <rect x="0" y="696" width="222" height="48" fill="#b57ec9"/>
+    <rect x="90" y="696" width="10" height="10" fill="#bd8ccf" opacity="0.38"/>
+    <rect x="10" y="696" width="10" height="10" fill="#bd8ccf" opacity="0.38"/>
+    <rect x="200" y="706" width="10" height="10" fill="#9d6eaf" opacity="0.38"/>
+    <rect x="60" y="726" width="10" height="10" fill="#9d6eaf" opacity="0.38"/>
+    <rect x="110" y="696" width="10" height="10" fill="#bd8ccf" opacity="0.38"/>
+    <rect x="120" y="696" width="10" height="10" fill="#bd8ccf" opacity="0.38"/>
+    <rect x="200" y="706" width="10" height="10" fill="#9d6eaf" opacity="0.38"/>
+    <rect x="50" y="706" width="10" height="10" fill="#bd8ccf" opacity="0.38"/>
+    <rect x="140" y="716" width="10" height="10" fill="#9d6eaf" opacity="0.38"/>
+    <rect x="190" y="696" width="10" height="10" fill="#bd8ccf" opacity="0.38"/>
+    <rect x="80" y="716" width="10" height="10" fill="#9d6eaf" opacity="0.38"/>
+    <rect x="10" y="726" width="10" height="10" fill="#9d6eaf" opacity="0.38"/>
+    <rect x="160" y="696" width="10" height="10" fill="#bd8ccf" opacity="0.38"/>
+    <rect x="150" y="706" width="10" height="10" fill="#bd8ccf" opacity="0.38"/>
+    <rect x="10" y="726" width="10" height="10" fill="#bd8ccf" opacity="0.38"/>
+    <rect x="150" y="726" width="10" height="10" fill="#9d6eaf" opacity="0.38"/>
+    <rect x="180" y="696" width="10" height="10" fill="#bd8ccf" opacity="0.38"/>
+    <rect x="10" y="706" width="10" height="10" fill="#9d6eaf" opacity="0.38"/>
+    <rect x="90" y="696" width="10" height="10" fill="#9d6eaf" opacity="0.38"/>
+    <rect x="120" y="726" width="10" height="10" fill="#9d6eaf" opacity="0.38"/>
+    <rect x="218" y="696" width="4" height="48" fill="#f5d0fe" opacity="0.35"/>
+    <rect x="0" y="719" width="222" height="2" fill="#86549c" opacity="0.45"/>
+    <rect x="56" y="696" width="2" height="48" fill="#86549c" opacity="0.40"/>
+    <rect x="112" y="696" width="2" height="48" fill="#86549c" opacity="0.40"/>
+    <rect x="168" y="696" width="2" height="48" fill="#86549c" opacity="0.40"/>
+    <rect x="0" y="770" width="222" height="3" fill="#91885e" opacity="0.52"/>
+    <rect x="0" y="804" width="222" height="3" fill="#91885e" opacity="0.52"/>
+    <rect x="0" y="838" width="222" height="3" fill="#91885e" opacity="0.52"/>
+    <rect x="44" y="744" width="3" height="26" fill="#91885e" opacity="0.45"/>
+    <rect x="164" y="744" width="3" height="26" fill="#91885e" opacity="0.45"/>
+    <rect x="28" y="804" width="3" height="34" fill="#91885e" opacity="0.45"/>
+    <rect x="176" y="804" width="3" height="34" fill="#91885e" opacity="0.45"/>
+    <rect x="14" y="696" width="18" height="204" fill="#d9b0e8" opacity="0.45"/>
+    <rect x="20" y="696" width="4" height="204" fill="#86549c" opacity="0.5"/>
+    <rect x="188" y="696" width="18" height="204" fill="#d9b0e8" opacity="0.45"/>
+    <rect x="194" y="696" width="4" height="204" fill="#86549c" opacity="0.5"/>
+    <rect x="54" y="752" width="114" height="62" fill="#2a163d" opacity="0.78"/>
+    <rect x="60" y="758" width="102" height="54" fill="#6d28d9" opacity="0.48"/>
+    <rect x="107" y="768" width="8" height="28" fill="#fae8ff" opacity="0.92"/>
+    <rect x="101" y="774" width="20" height="16" fill="#d946ef" opacity="0.35"/>
+    <rect x="36" y="704" width="14" height="32" fill="#c026d3"/>
+    <rect x="39" y="710" width="8" height="14" fill="#fae8ff" opacity="0.85"/>
+    <polygon points="36,736 43,730 50,736" fill="#7e22ce"/>
+<polygon points="202,768 330,768 342,760 214,760" fill="#e0bbf0"/>
+    <polygon points="330,768 342,760 342,892 330,900" fill="#87549e"/>
+    <rect x="202" y="768" width="128" height="132" fill="#b882cc"/>
+    <rect x="292" y="868" width="10" height="10" fill="#c090d2" opacity="0.38"/>
+    <rect x="212" y="888" width="10" height="10" fill="#c090d2" opacity="0.38"/>
+    <rect x="262" y="838" width="10" height="10" fill="#c090d2" opacity="0.38"/>
+    <rect x="222" y="798" width="10" height="10" fill="#c090d2" opacity="0.38"/>
+    <rect x="302" y="788" width="10" height="10" fill="#c090d2" opacity="0.38"/>
+    <rect x="282" y="768" width="10" height="10" fill="#a071b1" opacity="0.38"/>
+    <rect x="252" y="888" width="10" height="10" fill="#a071b1" opacity="0.38"/>
+    <rect x="312" y="838" width="10" height="10" fill="#a071b1" opacity="0.38"/>
+    <rect x="302" y="888" width="10" height="10" fill="#c090d2" opacity="0.38"/>
+    <rect x="272" y="788" width="10" height="10" fill="#a071b1" opacity="0.38"/>
+    <rect x="212" y="878" width="10" height="10" fill="#a071b1" opacity="0.38"/>
+    <rect x="302" y="798" width="10" height="10" fill="#c090d2" opacity="0.38"/>
+    <rect x="262" y="868" width="10" height="10" fill="#a071b1" opacity="0.38"/>
+    <rect x="252" y="778" width="10" height="10" fill="#c090d2" opacity="0.38"/>
+    <rect x="252" y="808" width="10" height="10" fill="#a071b1" opacity="0.38"/>
+    <rect x="262" y="868" width="10" height="10" fill="#c090d2" opacity="0.38"/>
+    <rect x="242" y="818" width="10" height="10" fill="#c090d2" opacity="0.38"/>
+    <rect x="312" y="828" width="10" height="10" fill="#c090d2" opacity="0.38"/>
+    <rect x="262" y="878" width="10" height="10" fill="#c090d2" opacity="0.38"/>
+    <rect x="202" y="778" width="10" height="10" fill="#a071b1" opacity="0.38"/>
+    <rect x="292" y="808" width="10" height="10" fill="#c090d2" opacity="0.38"/>
+    <rect x="222" y="828" width="10" height="10" fill="#c090d2" opacity="0.38"/>
+    <rect x="242" y="798" width="10" height="10" fill="#a071b1" opacity="0.38"/>
+    <rect x="242" y="788" width="10" height="10" fill="#a071b1" opacity="0.38"/>
+    <rect x="312" y="808" width="10" height="10" fill="#a071b1" opacity="0.38"/>
+    <rect x="292" y="858" width="10" height="10" fill="#c090d2" opacity="0.38"/>
+    <rect x="232" y="798" width="10" height="10" fill="#c090d2" opacity="0.38"/>
+    <rect x="282" y="778" width="10" height="10" fill="#a071b1" opacity="0.38"/>
+    <rect x="242" y="828" width="10" height="10" fill="#a071b1" opacity="0.38"/>
+    <rect x="212" y="848" width="10" height="10" fill="#a071b1" opacity="0.38"/>
+    <rect x="252" y="808" width="10" height="10" fill="#c090d2" opacity="0.38"/>
+    <rect x="282" y="858" width="10" height="10" fill="#a071b1" opacity="0.38"/>
+    <rect x="326" y="768" width="4" height="132" fill="#fae8ff" opacity="0.35"/>
+<polygon points="0,654 34,654 42,649 8,649" fill="#e0bbf0"/>
+    <polygon points="34,654 42,649 42,691 34,696" fill="#87549e"/>
+    <rect x="0" y="654" width="34" height="42" fill="#b882cc"/>
+
+    <g>
+      <circle class="ch-g" cx="17" cy="632" r="22" fill="url(#chorusBloom)"/>
+      <rect x="14" y="648" width="8" height="6" fill="#9c63a8"/>
+      <rect x="16" y="626" width="4" height="22" fill="#fff8ff"/>
+    </g>
+
+    <g>
+      <circle class="ch-g" cx="61" cy="671" r="26" fill="url(#chorusBloom)"/>
+      <polygon points="44,684 78,684 84,680 50,680" fill="#52525b"/>
+    <polygon points="78,684 84,680 84,691 78,695" fill="#27272a"/>
+    <rect x="44" y="684" width="34" height="11" fill="#3f3f46"/>
+      <!-- Iconic Pixelated Dragon Egg (black obsidian with glowing violet spots!) -->
+      <rect x="53" y="671" width="17" height="13" fill="#12081c"/>
+      <rect x="55" y="663" width="13" height="8" fill="#190c26"/>
+      <rect x="58" y="658" width="7" height="5" fill="#211033"/>
+      <rect x="56" y="672" width="4" height="4" fill="#c026d3"/>
+      <rect x="62" y="667" width="4" height="4" fill="#a855f7"/>
+      <rect x="61" y="677" width="3" height="3" fill="#e879f9"/>
+    </g>
+
+    <g>
+      <circle class="ch-g" cx="119" cy="664" r="32" fill="url(#chorusBloom)"/>
+      <polygon points="104,675 134,675 142,670 112,670" fill="#b8293d"/>
+    <polygon points="134,675 142,670 142,691 134,696" fill="#160d24"/>
+    <rect x="104" y="675" width="30" height="21" fill="#241636"/>
+    <rect x="104" y="693" width="30" height="3" fill="#000000" opacity="0.16"/>
+      <rect x="106" y="677" width="5" height="5" fill="#67e8f9"/>
+      <rect x="127" y="677" width="5" height="5" fill="#67e8f9"/>
+      <g class="bob-fast">
+        <polygon points="109,663 119,667 129,663 127,656 119,660 111,656" fill="#fff7e6"/>
+        <rect x="109" y="663" width="20" height="3" fill="#b8293d"/>
+      </g>
+      <g fill="#f0abfc">
+        <rect class="smk-1" x="109" y="651" width="4" height="4"/>
+        <rect class="smk-2" x="125" y="647" width="4" height="4"/>
+        <rect class="smk-3" x="117" y="653" width="3" height="5"/>
+      </g>
+    </g>
+
+    <g>
+      <circle class="lan-p" cx="164" cy="680" r="18" fill="url(#warmLantern)"/>
+      <rect x="154" y="684" width="5" height="12" fill="#a855f7"/>
+      <rect class="flm-p" x="155" y="680" width="3" height="4" fill="#ffe680"/>
+      <rect x="162" y="680" width="5" height="16" fill="#c084fc"/>
+      <rect class="flm-p" x="163" y="676" width="3" height="4" fill="#fff4b8"/>
+      <rect x="170" y="687" width="5" height="9" fill="#9333ea"/>
+      <rect class="flm-p" x="171" y="683" width="3" height="4" fill="#ffe680"/>
+    </g>
+
+    <g>
+      <circle class="ch-g" cx="189" cy="674" r="22" fill="url(#chorusBloom)"/>
+      <rect x="186" y="690" width="8" height="6" fill="#9c63a8"/>
+      <rect x="188" y="668" width="4" height="22" fill="#fff8ff"/>
+    </g>
+
+    <g>
+      <circle class="ch-g" cx="231" cy="756" r="26" fill="url(#chorusBloom)"/>
+      <polygon points="218,744 244,744 251,740 225,740" fill="#1f474d"/>
+    <polygon points="244,744 251,740 251,764 244,768" fill="#0b1c21"/>
+    <rect x="218" y="744" width="26" height="24" fill="#132d33"/>
+    <rect x="230" y="760" width="6" height="8" fill="#2d4449" opacity="0.38"/>
+    <rect x="236" y="752" width="6" height="8" fill="#11272c" opacity="0.38"/>
+    <rect x="218" y="765" width="26" height="3" fill="#000000" opacity="0.16"/>
+      <rect x="218" y="744" width="26" height="3" fill="#091217"/>
+      <rect x="218" y="752" width="26" height="3" fill="#091217"/>
+      <rect x="218" y="765" width="26" height="3" fill="#091217"/>
+      <rect x="218" y="744" width="3" height="24" fill="#091217"/>
+      <rect x="241" y="744" width="3" height="24" fill="#091217"/>
+      <rect x="229" y="750" width="5" height="7" fill="#f2cf66"/>
+      <rect x="228" y="754" width="5" height="5" fill="#7ce8ff" opacity="0.85"/>
+    </g>
+
+    <g>
+      <polygon points="262,757 284,757 290,753 268,753" fill="#9c63a8"/>
+    <polygon points="284,757 290,753 290,764 284,768" fill="#5c3266"/>
+    <rect x="262" y="757" width="22" height="11" fill="#7e4a8a"/>
+    <rect x="262" y="765" width="22" height="3" fill="#000000" opacity="0.16"/>
+      <rect x="266" y="751" width="12" height="9" fill="#e8d8a8"/>
+      <g class="eye-p">
+        <rect x="268" y="754" width="3" height="3" fill="#1e1226"/>
+        <rect x="274" y="754" width="3" height="3" fill="#1e1226"/>
+      </g>
+      <g class="shulk-lid">
+        <polygon points="262,747 284,747 290,743 268,743" fill="#b87cc4"/>
+    <polygon points="284,747 290,743 290,752 284,756" fill="#6d3e78"/>
+    <rect x="262" y="747" width="22" height="9" fill="#955ba3"/>
+      </g>
+    </g>
+<polygon points="294,714 303,714 299,711 290,711" fill="#6b517b"/>
+    <polygon points="294,714 290,711 290,765 294,768" fill="#351f44"/>
+    <rect x="294" y="714" width="9" height="54" fill="#4a2b5e"/>
+    <polygon points="276,714 302,714 298,711 272,711" fill="#6e557e"/>
+    <polygon points="276,714 272,711 272,718 276,721" fill="#382046"/>
+    <rect x="276" y="714" width="26" height="7" fill="#4a2b5e"/>
+    
+    <g>
+      <rect x="279" y="716" width="2" height="10" fill="#3b303d" opacity="0.78"/>
+      <circle class="lan-p" cx="280" cy="736" r="34" fill="url(#warmLantern)"/>
+      <rect x="274" y="725" width="12" height="4" fill="#3b303d"/>
+      <rect x="273" y="729" width="14" height="14" fill="#ffbe4f"/>
+      <rect x="276" y="732" width="8" height="8" fill="#fff9d6"/>
+      <rect x="274" y="743" width="12" height="3" fill="#3b303d"/>
+    </g>
+    <circle class="ch-g" cx="1494" cy="496" r="126" fill="url(#endVoidAura)"/>
+<g class="bob-2"><polygon points="1488,308 1517,308 1511,304 1482,304" fill="#9e9464"/>
+    <polygon points="1488,308 1482,304 1482,322 1488,326" fill="#6b6544"/>
+    <rect x="1488" y="308" width="29" height="18" fill="#867e55"/>
+    <polygon points="1472,290 1533,290 1525,285 1464,285" fill="#c9bf8b"/>
+    <polygon points="1472,290 1464,285 1464,305 1472,310" fill="#766f4b"/>
+    <rect x="1472" y="290" width="61" height="20" fill="#9e9464"/>
+    <rect x="1482" y="296" width="10" height="6" fill="#a9a075" opacity="0.38"/>
+    <rect x="1512" y="290" width="10" height="6" fill="#898157" opacity="0.38"/>
+    <polygon points="1455,272 1550,272 1540,266 1445,266" fill="#c9bf8b"/>
+    <polygon points="1455,272 1445,266 1445,286 1455,292" fill="#9e9464"/>
+    <rect x="1455" y="272" width="95" height="20" fill="#b9b080"/>
+    <rect x="1465" y="272" width="10" height="6" fill="#c1b98e" opacity="0.38"/>
+    <rect x="1495" y="272" width="10" height="6" fill="#a1996f" opacity="0.38"/>
+    <rect x="1455" y="278" width="10" height="6" fill="#c1b98e" opacity="0.38"/>
+    <polygon points="1442,256 1564,256 1552,248 1430,248" fill="#e6deae"/>
+    <polygon points="1442,256 1430,248 1430,264 1442,272" fill="#9e9464"/>
+    <rect x="1442" y="256" width="122" height="16" fill="#c9bf8b"/>
+    <rect x="1502" y="261" width="10" height="5" fill="#afa679" opacity="0.38"/>
+    <rect x="1482" y="266" width="10" height="5" fill="#cfc698" opacity="0.38"/>
+    <rect x="1482" y="266" width="10" height="5" fill="#cfc698" opacity="0.38"/>
+  <g>
+    <circle class="ch-g" cx="1497" cy="250" r="25" fill="url(#chorusBloom)"/>
+    <polygon points="1489,256 1495,234 1501,256" fill="#a855f7"/>
+    <polygon points="1495,234 1501,256 1505,253" fill="#7e22ce"/>
+    <polygon points="1484,256 1487,242 1493,256" fill="#7e22ce"/>
+    <polygon points="1499,256 1507,241 1511,256" fill="#a855f7"/>
+    <rect x="1493" y="241" width="3" height="5" fill="#f3e8ff" opacity="0.85"/>
+  </g>
+    <g>
+      <circle class="ch-g" cx="1465" cy="238" r="22" fill="url(#chorusBloom)"/>
+      <rect x="1462" y="250" width="8" height="6" fill="#9c63a8"/>
+      <rect x="1464" y="232" width="4" height="18" fill="#fff8ff"/>
+    </g></g>
+<polygon points="1376,734 1600,734 1586,725 1362,725" fill="#e6deae"/>
+    <polygon points="1376,734 1362,725 1362,891 1376,900" fill="#9e9464"/>
+    <rect x="1376" y="734" width="224" height="166" fill="#c9bf8b"/>
+    <rect x="1486" y="754" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1496" y="824" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1516" y="864" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1486" y="744" width="10" height="10" fill="#cfc698" opacity="0.38"/>
+    <rect x="1386" y="834" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1426" y="764" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1526" y="744" width="10" height="10" fill="#cfc698" opacity="0.38"/>
+    <rect x="1576" y="814" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1456" y="754" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1446" y="744" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1506" y="824" width="10" height="10" fill="#cfc698" opacity="0.38"/>
+    <rect x="1576" y="884" width="10" height="10" fill="#cfc698" opacity="0.38"/>
+    <rect x="1526" y="774" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1376" y="874" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1506" y="824" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1396" y="854" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1496" y="844" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1436" y="884" width="10" height="10" fill="#cfc698" opacity="0.38"/>
+    <rect x="1436" y="774" width="10" height="10" fill="#cfc698" opacity="0.38"/>
+    <rect x="1516" y="744" width="10" height="10" fill="#cfc698" opacity="0.38"/>
+    <rect x="1386" y="864" width="10" height="10" fill="#cfc698" opacity="0.38"/>
+    <rect x="1506" y="764" width="10" height="10" fill="#cfc698" opacity="0.38"/>
+    <rect x="1556" y="864" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1536" y="774" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1446" y="744" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1376" y="854" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1506" y="774" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1556" y="734" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1556" y="744" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1486" y="774" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1576" y="814" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1406" y="804" width="10" height="10" fill="#cfc698" opacity="0.38"/>
+    <rect x="1386" y="744" width="10" height="10" fill="#cfc698" opacity="0.38"/>
+    <rect x="1536" y="804" width="10" height="10" fill="#cfc698" opacity="0.38"/>
+    <rect x="1476" y="774" width="10" height="10" fill="#cfc698" opacity="0.38"/>
+    <rect x="1436" y="794" width="10" height="10" fill="#cfc698" opacity="0.38"/>
+    <rect x="1396" y="794" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1406" y="734" width="10" height="10" fill="#cfc698" opacity="0.38"/>
+    <rect x="1436" y="844" width="10" height="10" fill="#cfc698" opacity="0.38"/>
+    <rect x="1416" y="844" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1436" y="884" width="10" height="10" fill="#cfc698" opacity="0.38"/>
+    <rect x="1546" y="824" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1446" y="794" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1556" y="804" width="10" height="10" fill="#afa679" opacity="0.38"/>
+<polygon points="1268,788 1398,788 1386,780 1256,780" fill="#e6deae"/>
+    <polygon points="1268,788 1256,780 1256,892 1268,900" fill="#9e9464"/>
+    <rect x="1268" y="788" width="130" height="112" fill="#c9bf8b"/>
+    <rect x="1298" y="868" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1308" y="788" width="10" height="10" fill="#cfc698" opacity="0.38"/>
+    <rect x="1378" y="858" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1348" y="808" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1348" y="828" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1338" y="798" width="10" height="10" fill="#cfc698" opacity="0.38"/>
+    <rect x="1328" y="818" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1348" y="888" width="10" height="10" fill="#cfc698" opacity="0.38"/>
+    <rect x="1368" y="888" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1338" y="788" width="10" height="10" fill="#cfc698" opacity="0.38"/>
+    <rect x="1278" y="798" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1358" y="808" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1358" y="838" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1268" y="798" width="10" height="10" fill="#cfc698" opacity="0.38"/>
+    <rect x="1318" y="798" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1368" y="858" width="10" height="10" fill="#cfc698" opacity="0.38"/>
+    <rect x="1368" y="888" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1388" y="888" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1348" y="838" width="10" height="10" fill="#cfc698" opacity="0.38"/>
+    <rect x="1278" y="838" width="10" height="10" fill="#cfc698" opacity="0.38"/>
+    <rect x="1328" y="878" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1318" y="808" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1358" y="788" width="10" height="10" fill="#cfc698" opacity="0.38"/>
+    <rect x="1308" y="808" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1348" y="798" width="10" height="10" fill="#cfc698" opacity="0.38"/>
+    <rect x="1288" y="798" width="10" height="10" fill="#cfc698" opacity="0.38"/>
+    <rect x="1328" y="818" width="10" height="10" fill="#afa679" opacity="0.38"/>
+    <rect x="1358" y="818" width="10" height="10" fill="#afa679" opacity="0.38"/>
+<polygon points="1404,722 1572,722 1562,716 1394,716" fill="#6b9440"/>
+    <polygon points="1404,722 1394,716 1394,730 1404,736" fill="#3b5622"/>
+    <rect x="1404" y="722" width="168" height="14" fill="#4f732d"/>
+<g><rect x="1408" y="716" width="3" height="6" fill="#7e22ce"/><rect x="1407" y="713" width="5" height="4" fill="#f0abfc"/><rect x="1426" y="716" width="3" height="6" fill="#7e22ce"/><rect x="1444" y="710" width="3" height="12" fill="#7e22ce"/><rect x="1443" y="707" width="5" height="4" fill="#f0abfc"/><rect x="1458" y="716" width="3" height="6" fill="#7e22ce"/><rect x="1478" y="713" width="3" height="9" fill="#7e22ce"/><rect x="1490" y="710" width="3" height="12" fill="#7e22ce"/><rect x="1507" y="716" width="3" height="6" fill="#7e22ce"/><rect x="1523" y="710" width="3" height="12" fill="#7e22ce"/><rect x="1535" y="710" width="3" height="12" fill="#7e22ce"/><rect x="1550" y="716" width="3" height="6" fill="#7e22ce"/></g>
+<g><rect x="1276" y="782" width="3" height="6" fill="#7e22ce"/><rect x="1275" y="779" width="5" height="4" fill="#f0abfc"/><rect x="1292" y="779" width="3" height="9" fill="#7e22ce"/><rect x="1307" y="779" width="3" height="9" fill="#7e22ce"/><rect x="1306" y="776" width="5" height="4" fill="#f0abfc"/><rect x="1322" y="779" width="3" height="9" fill="#7e22ce"/><rect x="1335" y="779" width="3" height="9" fill="#7e22ce"/><rect x="1347" y="779" width="3" height="9" fill="#7e22ce"/><rect x="1368" y="779" width="3" height="9" fill="#7e22ce"/><rect x="1367" y="776" width="5" height="4" fill="#f0abfc"/></g>
+<rect class="eb-2" x="1532" y="351" width="12" height="145" fill="url(#crystalBeam)"/>
+  <polygon points="1514,526 1562,526 1552,519 1504,519" fill="#2d1d45"/>
+    <polygon points="1514,526 1504,519 1504,715 1514,722" fill="#0f091a"/>
+    <rect x="1514" y="526" width="48" height="196" fill="#191029"/>
+    <rect x="1514" y="676" width="10" height="10" fill="#322a41" opacity="0.38"/>
+    <rect x="1514" y="636" width="10" height="10" fill="#322a41" opacity="0.38"/>
+    <rect x="1524" y="546" width="10" height="10" fill="#160e24" opacity="0.38"/>
+    <rect x="1514" y="536" width="10" height="10" fill="#160e24" opacity="0.38"/>
+    <rect x="1524" y="646" width="10" height="10" fill="#160e24" opacity="0.38"/>
+    <rect x="1514" y="526" width="10" height="10" fill="#322a41" opacity="0.38"/>
+    <rect x="1514" y="586" width="10" height="10" fill="#322a41" opacity="0.38"/>
+    <rect x="1514" y="596" width="10" height="10" fill="#322a41" opacity="0.38"/>
+    <rect x="1544" y="666" width="10" height="10" fill="#160e24" opacity="0.38"/>
+    <rect x="1514" y="556" width="10" height="10" fill="#160e24" opacity="0.38"/>
+    <rect x="1524" y="556" width="10" height="10" fill="#160e24" opacity="0.38"/>
+    <rect x="1514" y="556" width="10" height="10" fill="#322a41" opacity="0.38"/>
+    <rect x="1534" y="546" width="10" height="10" fill="#322a41" opacity="0.38"/>
+    <rect x="1544" y="606" width="10" height="10" fill="#160e24" opacity="0.38"/>
+    <rect x="1524" y="626" width="10" height="10" fill="#160e24" opacity="0.38"/>
+    <rect x="1544" y="646" width="10" height="10" fill="#322a41" opacity="0.38"/>
+    <rect x="1544" y="706" width="10" height="10" fill="#160e24" opacity="0.38"/>
+    <rect x="1534" y="596" width="10" height="10" fill="#160e24" opacity="0.38"/>
+    <rect x="1514" y="719" width="48" height="3" fill="#000000" opacity="0.16"/>
+  <rect x="1520" y="552" width="5" height="14" fill="#6b21a8" opacity="0.65"/>
+  <rect x="1550" y="588" width="5" height="18" fill="#7e22ce" opacity="0.55"/>
+  <polygon points="1522,514 1554,514 1548,510 1516,510" fill="#6b7280"/>
+    <polygon points="1522,514 1516,510 1516,522 1522,526" fill="#27272a"/>
+    <rect x="1522" y="514" width="32" height="12" fill="#4b5563"/>
+  <rect x="1526" y="516" width="6" height="5" fill="#1f2937"/>
+  <rect x="1542" y="518" width="7" height="5" fill="#9ca3af"/>
+  <rect class="flm-p" x="1528" y="508" width="20" height="7" fill="#d946ef" opacity="0.85"/>
+  <rect x="1516" y="460" width="3" height="56" fill="#52525b" opacity="0.72"/>
+  <rect x="1557" y="460" width="3" height="56" fill="#52525b" opacity="0.72"/>
+  <circle class="ch-g" cx="1538" cy="488" r="52" fill="url(#chorusBloom)"/>
+  <g class="crys-b"><rect x="1524" y="474" width="28" height="28" fill="#f0abfc" fill-opacity="0.45" stroke="#ffffff" stroke-width="2.2"/></g>
+  <g class="crys-b2"><rect x="1530" y="480" width="16" height="16" fill="#e879f9" stroke="#fdf4ff" stroke-width="1.5"/><rect x="1534" y="484" width="8" height="8" fill="#ffffff"/></g>
+  <rect x="1512" y="464" width="3" height="62" fill="#9ca3af" opacity="0.88"/>
+  <rect x="1528" y="464" width="2" height="62" fill="#71717a" opacity="0.65"/>
+  <rect x="1546" y="464" width="2" height="62" fill="#71717a" opacity="0.65"/>
+  <rect x="1561" y="464" width="3" height="62" fill="#9ca3af" opacity="0.88"/>
+  <rect x="1512" y="464" width="52" height="3" fill="#a1a1aa" opacity="0.9"/>
+  <rect x="1512" y="490" width="52" height="2" fill="#71717a" opacity="0.62"/>
+<polygon points="1420,579 1432,579 1427,575 1415,575" fill="#593285"/>
+    <polygon points="1420,579 1415,575 1415,718 1420,722" fill="#593285"/>
+    <rect x="1420" y="579" width="12" height="143" fill="#3b1f5c"/>
+  <polygon points="1388,616 1425,616 1420,612 1383,612" fill="#593285"/>
+    <polygon points="1388,616 1383,612 1383,624 1388,628" fill="#593285"/>
+    <rect x="1388" y="616" width="37" height="12" fill="#3b1f5c"/>
+  <polygon points="1388,559 1400,559 1395,555 1383,555" fill="#593285"/>
+    <polygon points="1388,559 1383,555 1383,616 1388,620" fill="#593285"/>
+    <rect x="1388" y="559" width="12" height="61" fill="#3b1f5c"/>
+  <polygon points="1426,638 1461,638 1456,634 1421,634" fill="#593285"/>
+    <polygon points="1426,638 1421,634 1421,646 1426,650" fill="#593285"/>
+    <rect x="1426" y="638" width="35" height="12" fill="#3b1f5c"/>
+  <polygon points="1452,587 1464,587 1459,583 1447,583" fill="#593285"/>
+    <polygon points="1452,587 1447,583 1447,640 1452,644" fill="#593285"/>
+    <rect x="1452" y="587" width="12" height="57" fill="#3b1f5c"/>
+  <circle class="ch-g" cx="1426" cy="571" r="24" fill="url(#chorusBloom)"/>
+  <polygon points="1418,563 1434,563 1429,559 1413,559" fill="#fff7ff"/>
+    <polygon points="1418,563 1413,559 1413,575 1418,579" fill="#593285"/>
+    <rect x="1418" y="563" width="16" height="16" fill="#834fb8"/>
+  <rect x="1422" y="567" width="7" height="7" fill="#fff7ff"/>
+  <circle class="ch-g" cx="1394" cy="551" r="24" fill="url(#chorusBloom)"/>
+  <polygon points="1386,543 1402,543 1397,539 1381,539" fill="#fff7ff"/>
+    <polygon points="1386,543 1381,539 1381,555 1386,559" fill="#593285"/>
+    <rect x="1386" y="543" width="16" height="16" fill="#834fb8"/>
+  <rect x="1390" y="547" width="7" height="7" fill="#fff7ff"/>
+  <circle class="ch-g" cx="1458" cy="580" r="24" fill="url(#chorusBloom)"/>
+  <polygon points="1450,572 1466,572 1461,568 1445,568" fill="#fff7ff"/>
+    <polygon points="1450,572 1445,568 1445,584 1450,588" fill="#593285"/>
+    <rect x="1450" y="572" width="16" height="16" fill="#834fb8"/>
+  <rect x="1454" y="576" width="7" height="7" fill="#fff7ff"/>
+<polygon points="1388,628 1396,628 1393,626 1385,626" fill="#593285"/>
+    <polygon points="1388,628 1385,626 1385,719 1388,721" fill="#593285"/>
+    <rect x="1388" y="628" width="8" height="93" fill="#3b1f5c"/>
+  <polygon points="1367,652 1391,652 1388,650 1364,650" fill="#593285"/>
+    <polygon points="1367,652 1364,650 1364,658 1367,660" fill="#593285"/>
+    <rect x="1367" y="652" width="24" height="8" fill="#3b1f5c"/>
+  <polygon points="1367,615 1375,615 1372,613 1364,613" fill="#593285"/>
+    <polygon points="1367,615 1364,613 1364,653 1367,655" fill="#593285"/>
+    <rect x="1367" y="615" width="8" height="40" fill="#3b1f5c"/>
+  <polygon points="1392,667 1415,667 1412,665 1389,665" fill="#593285"/>
+    <polygon points="1392,667 1389,665 1389,673 1392,675" fill="#593285"/>
+    <rect x="1392" y="667" width="23" height="8" fill="#3b1f5c"/>
+  <polygon points="1409,634 1417,634 1414,632 1406,632" fill="#593285"/>
+    <polygon points="1409,634 1406,632 1406,669 1409,671" fill="#593285"/>
+    <rect x="1409" y="634" width="8" height="37" fill="#3b1f5c"/>
+  <circle class="ch-g" cx="1391" cy="623" r="15" fill="url(#chorusBloom)"/>
+  <polygon points="1386,618 1396,618 1393,616 1383,616" fill="#fff7ff"/>
+    <polygon points="1386,618 1383,616 1383,626 1386,628" fill="#593285"/>
+    <rect x="1386" y="618" width="10" height="10" fill="#834fb8"/>
+  <rect x="1388" y="620" width="5" height="5" fill="#fff7ff"/>
+  <circle class="ch-g" cx="1371" cy="610" r="15" fill="url(#chorusBloom)"/>
+  <polygon points="1366,605 1376,605 1373,603 1363,603" fill="#fff7ff"/>
+    <polygon points="1366,605 1363,603 1363,613 1366,615" fill="#593285"/>
+    <rect x="1366" y="605" width="10" height="10" fill="#834fb8"/>
+  <rect x="1368" y="607" width="5" height="5" fill="#fff7ff"/>
+  <circle class="ch-g" cx="1412" cy="629" r="15" fill="url(#chorusBloom)"/>
+  <polygon points="1407,624 1417,624 1414,622 1404,622" fill="#fff7ff"/>
+    <polygon points="1407,624 1404,622 1404,632 1407,634" fill="#593285"/>
+    <rect x="1407" y="624" width="10" height="10" fill="#834fb8"/>
+  <rect x="1409" y="626" width="5" height="5" fill="#fff7ff"/>
+
+    <g transform="translate(1474,722) scale(1.08, 1.08)">
+      <rect x="4" y="-38" width="4" height="38" fill="#140d21"/>
+      <rect x="12" y="-38" width="4" height="38" fill="#140d21"/>
+      <rect x="3" y="-58" width="14" height="24" fill="#140d21"/>
+      <rect x="14" y="-58" width="3" height="24" fill="#281b40"/>
+      <rect x="2" y="-74" width="16" height="16" fill="#140d21"/>
+      <rect x="15" y="-74" width="3" height="16" fill="#281b40"/>
+      <g class="eye-p">
+        <rect x="4" y="-66" width="4" height="3" fill="#e879f9"/>
+        <rect x="12" y="-66" width="4" height="3" fill="#e879f9"/>
+      </g>
+      <g class="arm-bob">
+        <rect x="-14" y="-54" width="18" height="4" fill="#140d21"/>
+        <rect x="-12" y="-44" width="16" height="4" fill="#140d21"/>
+        <polygon points="-26,-48 -10,-48 -5,-51 -21,-51" fill="#8a6244"/>
+    <polygon points="-10,-48 -5,-51 -5,-45 -10,-42" fill="#694a34"/>
+    <rect x="-26" y="-48" width="16" height="6" fill="#8a6244"/>
+    <polygon points="-26,-58 -10,-58 -5,-61 -21,-61" fill="#70bd59"/>
+    <polygon points="-10,-58 -5,-61 -5,-51 -10,-48" fill="#468236"/>
+    <rect x="-26" y="-58" width="16" height="10" fill="#559e42"/>
+    <rect x="-26" y="-48" width="8" height="2" fill="#559e42"/>
+      </g>
+    </g>
+
+    <g>
+      <circle class="ch-g" cx="1351" cy="772" r="26" fill="url(#chorusBloom)"/>
+      <polygon points="1338,757 1364,757 1359,753 1333,753" fill="#52525b"/>
+    <polygon points="1338,757 1333,753 1333,760 1338,764" fill="#27272a"/>
+    <rect x="1338" y="757" width="26" height="7" fill="#3f3f46"/>
+      <polygon points="1338,781 1364,781 1359,777 1333,777" fill="#52525b"/>
+    <polygon points="1338,781 1333,777 1333,784 1338,788" fill="#27272a"/>
+    <rect x="1338" y="781" width="26" height="7" fill="#3f3f46"/>
+      <rect x="1341" y="764" width="19" height="16" fill="#070312"/>
+      <rect class="st-1" x="1345" y="768" width="3" height="3" fill="#67e8f9"/>
+      <rect class="st-2" x="1353" y="773" width="3" height="3" fill="#f0abfc"/>
+      <rect class="st-3" x="1348" y="777" width="2" height="2" fill="#ffffff"/>
+    </g>
+
+  <g>
+    <circle class="ch-g" cx="1304" cy="782" r="23" fill="url(#chorusBloom)"/>
+    <polygon points="1297,788 1303,767 1308,788" fill="#a855f7"/>
+    <polygon points="1303,767 1308,788 1312,785" fill="#7e22ce"/>
+    <polygon points="1292,788 1295,775 1301,788" fill="#7e22ce"/>
+    <polygon points="1306,788 1314,774 1317,788" fill="#a855f7"/>
+    <rect x="1301" y="774" width="3" height="5" fill="#f3e8ff" opacity="0.85"/>
+  </g>
+
+    <g>
+      <circle class="lan-p" cx="1282" cy="772" r="18" fill="url(#warmLantern)"/>
+      <rect x="1272" y="776" width="5" height="12" fill="#a855f7"/>
+      <rect class="flm-p" x="1273" y="772" width="3" height="4" fill="#ffe680"/>
+      <rect x="1280" y="772" width="5" height="16" fill="#c084fc"/>
+      <rect class="flm-p" x="1281" y="768" width="3" height="4" fill="#fff4b8"/>
+      <rect x="1288" y="779" width="5" height="9" fill="#9333ea"/>
+      <rect class="flm-p" x="1289" y="775" width="3" height="4" fill="#ffe680"/>
+    </g>
+    <g><rect x="233" y="426" width="6" height="7" fill="#a21caf" style="transform-box:fill-box;transform-origin:center;animation:enderFloat 6.64s linear -3.14s infinite;"/>
+    <rect x="180" y="224" width="6" height="7" fill="#a21caf" style="transform-box:fill-box;transform-origin:center;animation:enderFloat 4.7s linear -3.02s infinite;"/>
+    <rect x="265" y="286" width="6" height="5" fill="#a21caf" style="transform-box:fill-box;transform-origin:center;animation:enderFloat 4.9s linear -0.59s infinite;"/>
+    <rect x="139" y="196" width="5" height="5" fill="#a21caf" style="transform-box:fill-box;transform-origin:center;animation:enderFloat 7.06s linear -0.64s infinite;"/>
+    <rect x="190" y="533" width="6" height="7" fill="#a21caf" style="transform-box:fill-box;transform-origin:center;animation:enderFloat 5.32s linear -4.46s infinite;"/>
+    <rect x="79" y="155" width="5" height="5" fill="#a21caf" style="transform-box:fill-box;transform-origin:center;animation:enderFloat 4.85s linear -4.78s infinite;"/>
+    <rect x="132" y="434" width="5" height="5" fill="#a21caf" style="transform-box:fill-box;transform-origin:center;animation:enderFloat 5.9s linear -0.99s infinite;"/>
+    <rect x="152" y="317" width="7" height="5" fill="#a21caf" style="transform-box:fill-box;transform-origin:center;animation:enderFloat 6.8s linear -1.74s infinite;"/>
+    <rect x="90" y="584" width="5" height="6" fill="#a21caf" style="transform-box:fill-box;transform-origin:center;animation:enderFloat 4.2s linear -3.05s infinite;"/>
+    <rect x="121" y="235" width="6" height="6" fill="#a21caf" style="transform-box:fill-box;transform-origin:center;animation:enderFloat 5.67s linear -2.55s infinite;"/>
+    <rect x="164" y="345" width="6" height="7" fill="#a21caf" style="transform-box:fill-box;transform-origin:center;animation:enderFloat 4.22s linear -1.35s infinite;"/>
+    <rect x="98" y="386" width="5" height="6" fill="#a21caf" style="transform-box:fill-box;transform-origin:center;animation:enderFloat 5.16s linear -4.81s infinite;"/>
+    <rect x="213" y="511" width="6" height="6" fill="#a21caf" style="transform-box:fill-box;transform-origin:center;animation:enderFloat 5.07s linear -4.58s infinite;"/>
+    <rect x="46" y="723" width="6" height="7" fill="#a21caf" style="transform-box:fill-box;transform-origin:center;animation:enderFloat 4.71s linear -2.94s infinite;"/>
+    <rect x="199" y="588" width="7" height="7" fill="#a21caf" style="transform-box:fill-box;transform-origin:center;animation:enderFloat 6.94s linear -2.73s infinite;"/>
+    <rect x="54" y="586" width="6" height="7" fill="#a21caf" style="transform-box:fill-box;transform-origin:center;animation:enderFloat 6.94s linear -2.21s infinite;"/></g>
+    <g><rect x="1387" y="675" width="6" height="7" fill="#a21caf" style="transform-box:fill-box;transform-origin:center;animation:enderFloatR 6.08s linear -1.83s infinite;"/>
+    <rect x="1460" y="661" width="7" height="7" fill="#a21caf" style="transform-box:fill-box;transform-origin:center;animation:enderFloatR 7.15s linear -3.8s infinite;"/>
+    <rect x="1411" y="576" width="6" height="5" fill="#a21caf" style="transform-box:fill-box;transform-origin:center;animation:enderFloatR 6.15s linear -5.65s infinite;"/>
+    <rect x="1486" y="260" width="7" height="5" fill="#a21caf" style="transform-box:fill-box;transform-origin:center;animation:enderFloatR 7.42s linear -1.68s infinite;"/>
+    <rect x="1359" y="236" width="5" height="7" fill="#a21caf" style="transform-box:fill-box;transform-origin:center;animation:enderFloatR 4.37s linear -2.11s infinite;"/>
+    <rect x="1367" y="426" width="7" height="6" fill="#a21caf" style="transform-box:fill-box;transform-origin:center;animation:enderFloatR 6.07s linear -5.32s infinite;"/>
+    <rect x="1549" y="220" width="7" height="6" fill="#a21caf" style="transform-box:fill-box;transform-origin:center;animation:enderFloatR 5.77s linear -3.32s infinite;"/>
+    <rect x="1316" y="611" width="6" height="5" fill="#a21caf" style="transform-box:fill-box;transform-origin:center;animation:enderFloatR 6.34s linear -4.91s infinite;"/>
+    <rect x="1513" y="480" width="7" height="7" fill="#a21caf" style="transform-box:fill-box;transform-origin:center;animation:enderFloatR 6.56s linear -3.76s infinite;"/>
+    <rect x="1405" y="446" width="6" height="7" fill="#a21caf" style="transform-box:fill-box;transform-origin:center;animation:enderFloatR 4.73s linear -0.34s infinite;"/>
+    <rect x="1322" y="233" width="7" height="5" fill="#a21caf" style="transform-box:fill-box;transform-origin:center;animation:enderFloatR 4.52s linear -0.12s infinite;"/>
+    <rect x="1401" y="573" width="7" height="6" fill="#a21caf" style="transform-box:fill-box;transform-origin:center;animation:enderFloatR 6.42s linear -4.14s infinite;"/>
+    <rect x="1458" y="194" width="7" height="7" fill="#a21caf" style="transform-box:fill-box;transform-origin:center;animation:enderFloatR 6.0s linear -4.18s infinite;"/>
+    <rect x="1503" y="331" width="7" height="6" fill="#a21caf" style="transform-box:fill-box;transform-origin:center;animation:enderFloatR 4.83s linear -3.56s infinite;"/>
+    <rect x="1452" y="563" width="7" height="7" fill="#a21caf" style="transform-box:fill-box;transform-origin:center;animation:enderFloatR 7.56s linear -3.88s infinite;"/>
+    <rect x="1460" y="384" width="5" height="6" fill="#a21caf" style="transform-box:fill-box;transform-origin:center;animation:enderFloatR 7.11s linear -3.5s infinite;"/></g>
+</svg>

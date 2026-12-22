@@ -1,0 +1,57 @@
+{
+  "id": "voxel-cherry-light",
+  "label": "Cherry Grove",
+  "mode": "light",
+  "seeds": {
+    "background": "#fdf6f9",
+    "foreground": "#281822",
+    "primary": "#b8326a",
+    "primaryForeground": "#fffafc",
+    "codeForeground": "#9c2659",
+    "sidebar": "#f5eaf0",
+    "card": "#ffffff",
+    "homeGlow": "#f28db828",
+    "border": "#8c4a6b24",
+    "cardBorder": "#8c4a6b30",
+    "sidebarStrong": "#ebd9e3",
+    "cardStrong": "#ffffff",
+    "borderStrong": "#8c4a6b4d",
+    "cardBorderStrong": "#8c4a6b61",
+    "link": "#0d6e8f",
+    "success": "#247544",
+    "warning": "#995c08",
+    "error": "#bd263b"
+  },
+  "syntax": {
+    "comment": "#755e6c",
+    "punctuation": "#5e4a56",
+    "property": "#0d6e8f",
+    "deleted": "#bd263b",
+    "inserted": "#247544",
+    "tag": "#b8326a",
+    "constant": "#995c08",
+    "number": "#b54a1b",
+    "string": "#247544",
+    "attrName": "#9c2659",
+    "builtin": "#7c35a8",
+    "operator": "#9e295d",
+    "variable": "#281822",
+    "attrValue": "#247544",
+    "keyword": "#b8326a",
+    "function": "#0d6e8f",
+    "className": "#995c08",
+    "regex": "#b8326a"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/cherry-grove-light.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/cherry-chat-sides.svg",
+      "rendering": "auto",
+      "opacity": 0.94
+    }
+  }
+}

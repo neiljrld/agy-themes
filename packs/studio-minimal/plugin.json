@@ -1,0 +1,18 @@
+{
+  "name": "studio-minimal",
+  "displayName": "Studio Minimal",
+  "description": "Distraction-free minimalist editorial and alpine pixel-art themes (Editorial Ink & Alpine Slate) with paired Dark & Light animated Home and Chat wallpapers, full 18-seed tokens, WCAG AA contrast, and CC0-1.0 public-domain licensing.",
+  "version": "1.0.0",
+  "author": {
+    "name": "neiljrld",
+    "url": "https://github.com/neiljrld"
+  },
+  "homepage": "https://github.com/neiljrld/agy-themes",
+  "repository": "https://github.com/neiljrld/agy-themes",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Apply the Editorial Ink Dark theme from Studio Minimal",
+    "Switch to Alpine Slate Light for distraction-free reading",
+    "Preview Studio Minimal desk lamp and alpine pixel art scenes"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "alpine-slate-dark",
+  "label": "Alpine Slate",
+  "mode": "dark",
+  "seeds": {
+    "background": "#0f141c",
+    "foreground": "#e6edf5",
+    "primary": "#66c2f5",
+    "primaryForeground": "#06141f",
+    "codeForeground": "#99d6fa",
+    "sidebar": "#0b0f16",
+    "card": "#161e2b",
+    "homeGlow": "#66c2f524",
+    "border": "#99b8db24",
+    "cardBorder": "#99b8db33",
+    "sidebarStrong": "#070a0f",
+    "cardStrong": "#1e293b",
+    "borderStrong": "#99b8db54",
+    "cardBorderStrong": "#99b8db6e",
+    "link": "#75cbf7",
+    "success": "#68db9f",
+    "warning": "#f7c568",
+    "error": "#f7838c"
+  },
+  "syntax": {
+    "comment": "#8899ad",
+    "punctuation": "#a3b3c7",
+    "property": "#75cbf7",
+    "deleted": "#f7838c",
+    "inserted": "#68db9f",
+    "tag": "#f29c7e",
+    "constant": "#fad07d",
+    "number": "#f5ab78",
+    "string": "#84e3b5",
+    "attrName": "#fad68c",
+    "builtin": "#b5a8fa",
+    "operator": "#f28fa8",
+    "variable": "#e6edf5",
+    "attrValue": "#84e3b5",
+    "keyword": "#f08ca8",
+    "function": "#73c7f5",
+    "className": "#fad07d",
+    "regex": "#70e3d6"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/alpine-slate-night.svg",
+      "rendering": "pixelated",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/alpine-slate-chat-dark.svg",
+      "rendering": "pixelated",
+      "opacity": 0.94
+    }
+  }
+}

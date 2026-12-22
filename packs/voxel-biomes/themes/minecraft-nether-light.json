@@ -1,0 +1,57 @@
+{
+  "id": "voxel-nether-light",
+  "label": "Crimson Nether",
+  "mode": "light",
+  "seeds": {
+    "background": "#faf3f0",
+    "foreground": "#26161a",
+    "primary": "#b8292f",
+    "primaryForeground": "#fffafa",
+    "codeForeground": "#9e3614",
+    "sidebar": "#f2e6e1",
+    "card": "#fff9f7",
+    "homeGlow": "#e04a3f22",
+    "border": "#8a3c4224",
+    "cardBorder": "#8a3c4230",
+    "sidebarStrong": "#e8d8d2",
+    "cardStrong": "#ffffff",
+    "borderStrong": "#8a3c424d",
+    "cardBorderStrong": "#8a3c4261",
+    "link": "#0f7073",
+    "success": "#1f734c",
+    "warning": "#9c5508",
+    "error": "#b8222a"
+  },
+  "syntax": {
+    "comment": "#755b62",
+    "punctuation": "#5c464c",
+    "property": "#0f7073",
+    "deleted": "#b8222a",
+    "inserted": "#1f734c",
+    "tag": "#b8292f",
+    "constant": "#9c5508",
+    "number": "#b5421b",
+    "string": "#1f734c",
+    "attrName": "#9e3614",
+    "builtin": "#753399",
+    "operator": "#942b4f",
+    "variable": "#26161a",
+    "attrValue": "#1f734c",
+    "keyword": "#a8244d",
+    "function": "#0f7073",
+    "className": "#9c5508",
+    "regex": "#b8292f"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/nether-light.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/nether-chat-sides.svg",
+      "rendering": "auto",
+      "opacity": 0.92
+    }
+  }
+}

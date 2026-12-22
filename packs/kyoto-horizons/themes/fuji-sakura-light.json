@@ -1,0 +1,57 @@
+{
+  "id": "fuji-sakura-light",
+  "label": "Fuji Sakura",
+  "mode": "light",
+  "seeds": {
+    "background": "#fcf6f9",
+    "foreground": "#251a24",
+    "primary": "#a82d63",
+    "primaryForeground": "#fffafd",
+    "codeForeground": "#7d2952",
+    "sidebar": "#f5eaf0",
+    "card": "#ffffff",
+    "homeGlow": "#e874a424",
+    "border": "#7a456024",
+    "cardBorder": "#7a456030",
+    "sidebarStrong": "#ebd9e3",
+    "cardStrong": "#ffffff",
+    "borderStrong": "#7a45604d",
+    "cardBorderStrong": "#7a456061",
+    "link": "#0f688a",
+    "success": "#1f7041",
+    "warning": "#91560a",
+    "error": "#b5263c"
+  },
+  "syntax": {
+    "comment": "#6e5c6b",
+    "punctuation": "#594957",
+    "property": "#0f688a",
+    "deleted": "#b5263c",
+    "inserted": "#1f7041",
+    "tag": "#a82d63",
+    "constant": "#91560a",
+    "number": "#a64324",
+    "string": "#237044",
+    "attrName": "#7d2952",
+    "builtin": "#6b3599",
+    "operator": "#912b5c",
+    "variable": "#251a24",
+    "attrValue": "#237044",
+    "keyword": "#a82d63",
+    "function": "#0f688a",
+    "className": "#91560a",
+    "regex": "#a82d63"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/fuji-sakura-day.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/fuji-sakura-chat-light.svg",
+      "rendering": "auto",
+      "opacity": 0.94
+    }
+  }
+}

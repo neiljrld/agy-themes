@@ -1,0 +1,57 @@
+{
+  "id": "bioluminescent-canopy-dark",
+  "label": "Bioluminescent Canopy",
+  "mode": "dark",
+  "seeds": {
+    "background": "#111613",
+    "foreground": "#edf5ed",
+    "primary": "#7be0a0",
+    "primaryForeground": "#0c1710",
+    "codeForeground": "#b8e89e",
+    "sidebar": "#0c100e",
+    "card": "#1a221d",
+    "homeGlow": "#7be0a029",
+    "border": "#9ec9ad26",
+    "cardBorder": "#9ec9ad36",
+    "sidebarStrong": "#080b09",
+    "cardStrong": "#232e27",
+    "borderStrong": "#9ec9ad59",
+    "cardBorderStrong": "#9ec9ad73",
+    "link": "#82dce0",
+    "success": "#7be0a0",
+    "warning": "#f7cf73",
+    "error": "#f58a82"
+  },
+  "syntax": {
+    "comment": "#8da393",
+    "punctuation": "#a6bdac",
+    "property": "#82dce0",
+    "deleted": "#f58a82",
+    "inserted": "#7be0a0",
+    "tag": "#8ce0a8",
+    "constant": "#f7d582",
+    "number": "#f2b278",
+    "string": "#a8e89e",
+    "attrName": "#fae08f",
+    "builtin": "#c2b0f0",
+    "operator": "#f296a8",
+    "variable": "#edf5ed",
+    "attrValue": "#a8e89e",
+    "keyword": "#9ee0b8",
+    "function": "#82d6e8",
+    "className": "#f7d582",
+    "regex": "#82e6c8"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/bioluminescent-canopy-night.svg",
+      "rendering": "pixelated",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/bioluminescent-canopy-chat-dark.svg",
+      "rendering": "pixelated",
+      "opacity": 0.94
+    }
+  }
+}

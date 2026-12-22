@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="cSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a2d33"/>
+      <stop offset="100%" stop-color="#3d5c48"/>
+    </linearGradient>
+  </defs>
+  <rect x="12" y="12" width="104" height="104" rx="18" fill="url(#cSky)"/>
+  <path d="M54,48 C50,38 58,32 54,24 M68,46 C64,36 72,30 68,22" stroke="#fff4d2" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.78"/>
+  <path d="M84,64 C96,64 96,84 84,84" stroke="#f5efe6" stroke-width="5" fill="none"/>
+  <path d="M40,58 H84 L80,92 C78,98 46,98 44,92 Z" fill="#f5efe6"/>
+  <ellipse cx="62" cy="58" rx="22" ry="6" fill="#7bc470"/>
+  <polygon points="46,72 50,62 56,70" fill="#e08e4f"/>
+  <polygon points="78,72 74,62 68,70" fill="#e08e4f"/>
+  <circle cx="62" cy="77" r="14" fill="#e08e4f"/>
+  <circle cx="57" cy="76" r="1.8" fill="#241c17"/>
+  <circle cx="67" cy="76" r="1.8" fill="#241c17"/>
+</svg>

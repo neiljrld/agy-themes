@@ -1,0 +1,57 @@
+{
+  "id": "paris-twilight-light",
+  "label": "Parisian Twilight",
+  "mode": "light",
+  "seeds": {
+    "background": "#fbf5eb",
+    "foreground": "#1f222c",
+    "primary": "#1f4f96",
+    "primaryForeground": "#fffdf9",
+    "codeForeground": "#8c4a12",
+    "sidebar": "#f2e9da",
+    "card": "#fffaf2",
+    "homeGlow": "#f59e3d26",
+    "border": "#6e563f26",
+    "cardBorder": "#6e563f33",
+    "sidebarStrong": "#e8dcc8",
+    "cardStrong": "#ffffff",
+    "borderStrong": "#6e563f52",
+    "cardBorderStrong": "#6e563f66",
+    "link": "#16598c",
+    "success": "#1f7041",
+    "warning": "#945708",
+    "error": "#b52834"
+  },
+  "syntax": {
+    "comment": "#616675",
+    "punctuation": "#4d5261",
+    "property": "#185b8f",
+    "deleted": "#b52834",
+    "inserted": "#1f7041",
+    "tag": "#23539b",
+    "constant": "#91570a",
+    "number": "#a64b1c",
+    "string": "#237044",
+    "attrName": "#874d14",
+    "builtin": "#68389c",
+    "operator": "#8c305e",
+    "variable": "#1f222c",
+    "attrValue": "#237044",
+    "keyword": "#9c2860",
+    "function": "#185b8f",
+    "className": "#91570a",
+    "regex": "#23539b"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/paris-morning-day.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/paris-morning-chat-light.svg",
+      "rendering": "auto",
+      "opacity": 0.94
+    }
+  }
+}

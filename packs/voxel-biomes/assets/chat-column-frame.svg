@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" width="1000" height="1000">
+  <defs>
+    <!-- Soft vertical edge rails pinned strictly to the outer 3rem margins -->
+    <linearGradient id="railL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f5b873" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#f5b873" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="railR" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f5b873" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#f5b873" stop-opacity="0.22"/>
+    </linearGradient>
+    <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffe599" stop-opacity="0.85"/>
+      <stop offset="45%" stop-color="#f59e3d" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#f59e3d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <style>
+    @keyframes lanternBreath {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.92; }
+    }
+    .lg { animation: lanternBreath 5.4s ease-in-out infinite; }
+    .lg2 { animation: lanternBreath 6.2s ease-in-out -2.6s infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .lg, .lg2 { animation: none; }
+    }
+  </style>
+
+  <!-- Stretch-safe subtle margin gradient rails -->
+  <rect x="0" y="0" width="18" height="1000" fill="url(#railL)"/>
+  <rect x="982" y="0" width="18" height="1000" fill="url(#railR)"/>
+
+  <!-- Left margin nested SVG (keeps blocky pixel lanterns 1:1 square at any width) -->
+  <svg x="0" y="0" width="44" height="1000" viewBox="0 0 44 1000" preserveAspectRatio="xMinYMin meet">
+    <rect x="6" y="0" width="2" height="1000" fill="#f5b873" opacity="0.22"/>
+    <!-- Hanging Minecraft pixel lantern accent near top-left margin -->
+    <g class="lg">
+      <circle cx="14" cy="118" r="20" fill="url(#lanternGlow)"/>
+      <rect x="13" y="0" width="2" height="106" fill="#9c8a7a" opacity="0.45"/>
+      <rect x="10" y="106" width="8" height="4" fill="#5e5266" opacity="0.7"/>
+      <rect x="9" y="110" width="10" height="12" fill="#ffcf70" opacity="0.82"/>
+      <rect x="11" y="113" width="6" height="6" fill="#fff7d6" opacity="0.9"/>
+      <rect x="10" y="122" width="8" height="3" fill="#5e5266" opacity="0.7"/>
+    </g>
+    <!-- Subtle pixel vine dots -->
+    <rect x="12" y="240" width="4" height="4" fill="#f5b873" opacity="0.28"/>
+    <rect x="12" y="500" width="4" height="4" fill="#f5b873" opacity="0.28"/>
+    <rect x="12" y="760" width="4" height="4" fill="#f5b873" opacity="0.28"/>
+  </svg>
+
+  <!-- Right margin nested SVG (pinned right, 1:1 square pixels) -->
+  <svg x="956" y="0" width="44" height="1000" viewBox="0 0 44 1000" preserveAspectRatio="xMaxYMin meet">
+    <rect x="36" y="0" width="2" height="1000" fill="#f5b873" opacity="0.22"/>
+    <g class="lg2">
+      <circle cx="30" cy="118" r="20" fill="url(#lanternGlow)"/>
+      <rect x="29" y="0" width="2" height="106" fill="#9c8a7a" opacity="0.45"/>
+      <rect x="26" y="106" width="8" height="4" fill="#5e5266" opacity="0.7"/>
+      <rect x="25" y="110" width="10" height="12" fill="#ffcf70" opacity="0.82"/>
+      <rect x="27" y="113" width="6" height="6" fill="#fff7d6" opacity="0.9"/>
+      <rect x="26" y="122" width="8" height="3" fill="#5e5266" opacity="0.7"/>
+    </g>
+    <rect x="28" y="240" width="4" height="4" fill="#f5b873" opacity="0.28"/>
+    <rect x="28" y="500" width="4" height="4" fill="#f5b873" opacity="0.28"/>
+    <rect x="28" y="760" width="4" height="4" fill="#f5b873" opacity="0.28"/>
+  </svg>
+</svg>

@@ -1,0 +1,57 @@
+{
+  "id": "santorini-caldera-light",
+  "label": "Santorini Caldera",
+  "mode": "light",
+  "seeds": {
+    "background": "#f7fbff",
+    "foreground": "#142338",
+    "primary": "#1254a8",
+    "primaryForeground": "#ffffff",
+    "codeForeground": "#0c597a",
+    "sidebar": "#ebf3fc",
+    "card": "#ffffff",
+    "homeGlow": "#1b76bd20",
+    "border": "#2d578524",
+    "cardBorder": "#2d578530",
+    "sidebarStrong": "#dce9f7",
+    "cardStrong": "#ffffff",
+    "borderStrong": "#2d57854d",
+    "cardBorderStrong": "#2d578561",
+    "link": "#0f5c9c",
+    "success": "#1c7046",
+    "warning": "#91570a",
+    "error": "#b52445"
+  },
+  "syntax": {
+    "comment": "#546880",
+    "punctuation": "#435469",
+    "property": "#0f5c9c",
+    "deleted": "#b52445",
+    "inserted": "#1c7046",
+    "tag": "#1254a8",
+    "constant": "#91570a",
+    "number": "#a3481f",
+    "string": "#1f7049",
+    "attrName": "#0c597a",
+    "builtin": "#6b369c",
+    "operator": "#992460",
+    "variable": "#142338",
+    "attrValue": "#1f7049",
+    "keyword": "#a82265",
+    "function": "#0f5c9c",
+    "className": "#91570a",
+    "regex": "#1254a8"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/santorini-caldera-day.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/santorini-caldera-chat-light.svg",
+      "rendering": "auto",
+      "opacity": 0.94
+    }
+  }
+}

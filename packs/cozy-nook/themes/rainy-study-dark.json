@@ -1,0 +1,62 @@
+{
+  "id": "rainy-study-dark",
+  "label": "Rainy Study Nook",
+  "mode": "dark",
+  "seeds": {
+    "background": "#141622",
+    "foreground": "#f2ece3",
+    "primary": "#f2ad57",
+    "primaryForeground": "#141622",
+    "codeForeground": "#8ecbf5",
+    "sidebar": "#0e101a",
+    "card": "#1d2133",
+    "homeGlow": "#f2ad5729",
+    "border": "#cfd8f024",
+    "cardBorder": "#cfd8f030",
+    "sidebarStrong": "#090a12",
+    "cardStrong": "#262b42",
+    "borderStrong": "#cfd8f04f",
+    "cardBorderStrong": "#cfd8f061",
+    "link": "#7ec8f7",
+    "success": "#78de9c",
+    "warning": "#f7c15e",
+    "error": "#f57882"
+  },
+  "syntax": {
+    "comment": "#8d96b3",
+    "punctuation": "#b8c0d9",
+    "property": "#7ec8f7",
+    "deleted": "#f57882",
+    "inserted": "#78de9c",
+    "tag": "#f2ad57",
+    "constant": "#f7c15e",
+    "number": "#f59e6c",
+    "string": "#8ee0a4",
+    "attrName": "#8ecbf5",
+    "builtin": "#caa0f7",
+    "operator": "#ed94b4",
+    "variable": "#f2ece3",
+    "attrValue": "#8ee0a4",
+    "keyword": "#eb83b0",
+    "function": "#7ec8f7",
+    "className": "#f7c15e",
+    "regex": "#f2ad57"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/rainy-study-night.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/rainy-study-chat-dark.svg",
+      "rendering": "auto",
+      "opacity": 0.94
+    },
+    "chatColumn": {
+      "src": "assets/cozy-fairy-column.svg",
+      "rendering": "auto",
+      "opacity": 0.9
+    }
+  }
+}

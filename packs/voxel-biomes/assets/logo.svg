@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="logoSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#221738"/>
+      <stop offset="52%" stop-color="#a84250"/>
+      <stop offset="100%" stop-color="#ffbe5c"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded square frame with 10% safe margin -->
+  <rect x="12" y="12" width="104" height="104" rx="18" fill="url(#logoSky)"/>
+  <!-- Square Minecraft sun -->
+  <rect x="64" y="34" width="32" height="32" fill="#ffb84d" opacity="0.65"/>
+  <rect x="70" y="40" width="20" height="20" fill="#fff5cc"/>
+  <!-- Blocky silhouette terrain & oak tree -->
+  <path fill="#1b1424" d="M12,86 H56 V94 H116 V98 A18,18 0 0 1 98,116 H30 A18,18 0 0 1 12,98 Z"/>
+  <rect x="12" y="82" width="44" height="6" fill="#2f5241"/>
+  <rect x="30" y="64" width="8" height="20" fill="#3a2321"/>
+  <rect x="18" y="46" width="32" height="20" fill="#264738"/>
+  <rect x="24" y="38" width="20" height="10" fill="#325c47"/>
+  <rect x="46" y="46" width="4" height="20" fill="#e6894a"/>
+</svg>

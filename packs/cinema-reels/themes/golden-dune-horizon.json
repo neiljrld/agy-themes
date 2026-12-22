@@ -1,0 +1,57 @@
+{
+  "id": "golden-dune-horizon",
+  "label": "Golden Dune Horizon",
+  "mode": "light",
+  "seeds": {
+    "background": "#fbf3e4",
+    "foreground": "#261c14",
+    "primary": "#9e471c",
+    "primaryForeground": "#fffaf2",
+    "codeForeground": "#824112",
+    "sidebar": "#f2e5cf",
+    "card": "#fffaf0",
+    "homeGlow": "#e89d4529",
+    "border": "#78533226",
+    "cardBorder": "#78533236",
+    "sidebarStrong": "#e8d7bc",
+    "cardStrong": "#ffffff",
+    "borderStrong": "#78533254",
+    "cardBorderStrong": "#7853326b",
+    "link": "#145c85",
+    "success": "#1e6e43",
+    "warning": "#8c5108",
+    "error": "#b32d2b"
+  },
+  "syntax": {
+    "comment": "#6e5c4d",
+    "punctuation": "#574638",
+    "property": "#145c85",
+    "deleted": "#b32d2b",
+    "inserted": "#1e6e43",
+    "tag": "#9e471c",
+    "constant": "#8a4c0b",
+    "number": "#a64419",
+    "string": "#1f6b41",
+    "attrName": "#824712",
+    "builtin": "#6b3a8c",
+    "operator": "#8f304d",
+    "variable": "#261c14",
+    "attrValue": "#1f6b41",
+    "keyword": "#992d4a",
+    "function": "#145c85",
+    "className": "#8a4c0b",
+    "regex": "#1a647a"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/golden-dune-horizon-home.svg",
+      "rendering": "pixelated",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/golden-dune-horizon-chat.svg",
+      "rendering": "pixelated",
+      "opacity": 0.94
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "cozy-nook",
+  "displayName": "Cozy Nook",
+  "description": "Warm lo-fi cafe and rainy study theme pack (Matcha Cat Cafe & Rainy Study Nook) with paired Dark & Light modes, sleeping cats, steaming mugs, fairy-light garlands, animated window rain, and a fairy-vine chatColumn rail.",
+  "version": "1.0.0",
+  "author": {
+    "name": "neiljrld",
+    "url": "https://github.com/neiljrld"
+  },
+  "homepage": "https://github.com/neiljrld/agy-themes",
+  "repository": "https://github.com/neiljrld/agy-themes",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Apply the Matcha Cat Cafe Dark theme from Cozy Nook",
+    "Switch to the Rainy Study Nook Light theme from Cozy Nook",
+    "Preview Cozy Nook chatColumn fairy lights in Chat view"
+  ]
+}

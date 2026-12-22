@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" width="1000" height="1000">
+  <defs>
+    <linearGradient id="cRailL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#88cc78" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#88cc78" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cRailR" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f2c478" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#f2c478" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+  <style>
+    @keyframes fairyBreath { 0%, 100% { opacity: 0.52; } 50% { opacity: 0.96; } }
+    .fa { animation: fairyBreath 5.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+    .fb { animation: fairyBreath 6.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) -2.6s infinite; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect x="0" y="0" width="16" height="1000" fill="url(#cRailL)"/>
+  <rect x="984" y="0" width="16" height="1000" fill="url(#cRailR)"/>
+  <svg x="0" y="0" width="44" height="1000" viewBox="0 0 44 1000" preserveAspectRatio="xMinYMin meet">
+    <path d="M10,0 Q18,140 9,280 T13,560 T9,840 T12,1000" stroke="#6aa368" stroke-width="1.6" fill="none" opacity="0.44"/>
+    <g class="fa">
+      <circle cx="14" cy="128" r="10" fill="#f2ad57" opacity="0.24"/><circle cx="14" cy="128" r="2.8" fill="#fff8d6"/>
+      <circle cx="11" cy="490" r="10" fill="#f2ad57" opacity="0.24"/><circle cx="11" cy="490" r="2.8" fill="#fff8d6"/>
+      <circle cx="13" cy="825" r="10" fill="#f2ad57" opacity="0.24"/><circle cx="13" cy="825" r="2.8" fill="#fff8d6"/>
+    </g>
+    <ellipse cx="18" cy="210" rx="5.5" ry="2.8" transform="rotate(28 18 210)" fill="#78b874" opacity="0.52"/>
+    <ellipse cx="7" cy="345" rx="5" ry="2.5" transform="rotate(-32 7 345)" fill="#5d995a" opacity="0.48"/>
+    <ellipse cx="18" cy="645" rx="5.5" ry="2.8" transform="rotate(24 18 645)" fill="#78b874" opacity="0.52"/>
+  </svg>
+  <svg x="956" y="0" width="44" height="1000" viewBox="0 0 44 1000" preserveAspectRatio="xMaxYMin meet">
+    <line x1="33" y1="0" x2="33" y2="1000" stroke="#d4a659" stroke-width="1.2" opacity="0.34"/>
+    <g class="fb">
+      <circle cx="33" cy="215" r="12" fill="#f2ad57" opacity="0.24"/>
+      <polygon points="33,207 35,213 41,213 36,216 38,222 33,219 28,222 30,216 25,213 31,213" fill="#ffe8a6" opacity="0.88"/>
+      <circle cx="33" cy="595" r="10" fill="#f2ad57" opacity="0.24"/><circle cx="33" cy="595" r="3" fill="#fff8d6"/>
+    </g>
+    <circle cx="33" cy="385" r="2.4" fill="#d4a659" opacity="0.55"/>
+    <circle cx="33" cy="765" r="2.4" fill="#d4a659" opacity="0.55"/>
+  </svg>
+</svg>

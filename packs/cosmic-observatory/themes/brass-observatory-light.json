@@ -1,0 +1,57 @@
+{
+  "id": "brass-observatory-light",
+  "label": "Brass Observatory",
+  "mode": "light",
+  "seeds": {
+    "background": "#f9f5eb",
+    "foreground": "#1f252e",
+    "primary": "#236666",
+    "primaryForeground": "#fffdf7",
+    "codeForeground": "#824c12",
+    "sidebar": "#efe8d8",
+    "card": "#fffcf5",
+    "homeGlow": "#ebb45726",
+    "border": "#6b5a4226",
+    "cardBorder": "#6b5a4236",
+    "sidebarStrong": "#e3d9c3",
+    "cardStrong": "#ffffff",
+    "borderStrong": "#6b5a4254",
+    "cardBorderStrong": "#6b5a426b",
+    "link": "#185b8a",
+    "success": "#1d6e43",
+    "warning": "#8c5308",
+    "error": "#b32b34"
+  },
+  "syntax": {
+    "comment": "#5e6775",
+    "punctuation": "#4a5361",
+    "property": "#185b8a",
+    "deleted": "#b32b34",
+    "inserted": "#1d6e43",
+    "tag": "#236666",
+    "constant": "#8a500c",
+    "number": "#a34a1a",
+    "string": "#1e6b41",
+    "attrName": "#804c14",
+    "builtin": "#633c94",
+    "operator": "#8c2e56",
+    "variable": "#1f252e",
+    "attrValue": "#1e6b41",
+    "keyword": "#962b59",
+    "function": "#185b8a",
+    "className": "#8a500c",
+    "regex": "#236666"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/brass-observatory-day.svg",
+      "rendering": "pixelated",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/brass-observatory-chat-light.svg",
+      "rendering": "pixelated",
+      "opacity": 0.94
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "license": "MIT",
+  "tags": [
+    "voxel",
+    "pixel-art",
+    "dark",
+    "light",
+    "animated-svg",
+    "wallpapers",
+    "chat-column",
+    "gaming"
+  ],
+  "testedOn": {
+    "desktopAppVersion": "2.42.0",
+    "cliCompatible": true
+  }
+}

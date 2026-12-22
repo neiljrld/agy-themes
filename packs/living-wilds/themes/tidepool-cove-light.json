@@ -1,0 +1,57 @@
+{
+  "id": "tidepool-cove-light",
+  "label": "Tidepool Cove",
+  "mode": "light",
+  "seeds": {
+    "background": "#f7f5ee",
+    "foreground": "#1c2630",
+    "primary": "#195c85",
+    "primaryForeground": "#fafdff",
+    "codeForeground": "#874814",
+    "sidebar": "#edeae0",
+    "card": "#fffdf8",
+    "homeGlow": "#5eb8e026",
+    "border": "#54667526",
+    "cardBorder": "#54667536",
+    "sidebarStrong": "#e0dcd0",
+    "cardStrong": "#ffffff",
+    "borderStrong": "#54667554",
+    "cardBorderStrong": "#5466756b",
+    "link": "#145a85",
+    "success": "#1c6e45",
+    "warning": "#8c5308",
+    "error": "#b32b34"
+  },
+  "syntax": {
+    "comment": "#586878",
+    "punctuation": "#465463",
+    "property": "#145a85",
+    "deleted": "#b32b34",
+    "inserted": "#1c6e45",
+    "tag": "#9c3a32",
+    "constant": "#874f0c",
+    "number": "#a34a1a",
+    "string": "#1d6b45",
+    "attrName": "#7d4c14",
+    "builtin": "#613c94",
+    "operator": "#8a2e54",
+    "variable": "#1c2630",
+    "attrValue": "#1d6b45",
+    "keyword": "#942c54",
+    "function": "#145a85",
+    "className": "#874f0c",
+    "regex": "#196678"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/tidepool-cove-day.svg",
+      "rendering": "pixelated",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/tidepool-cove-chat-light.svg",
+      "rendering": "pixelated",
+      "opacity": 0.94
+    }
+  }
+}

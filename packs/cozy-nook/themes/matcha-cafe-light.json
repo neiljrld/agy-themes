@@ -1,0 +1,57 @@
+{
+  "id": "matcha-cafe-light",
+  "label": "Matcha Cat Cafe",
+  "mode": "light",
+  "seeds": {
+    "background": "#faf7ef",
+    "foreground": "#25201a",
+    "primary": "#2d7032",
+    "primaryForeground": "#fffdf8",
+    "codeForeground": "#874f13",
+    "sidebar": "#f0ebdf",
+    "card": "#ffffff",
+    "homeGlow": "#5e9e5624",
+    "border": "#63564524",
+    "cardBorder": "#63564530",
+    "sidebarStrong": "#e6dfd0",
+    "cardStrong": "#ffffff",
+    "borderStrong": "#6356454d",
+    "cardBorderStrong": "#63564561",
+    "link": "#0f6a82",
+    "success": "#267335",
+    "warning": "#91580a",
+    "error": "#b52b34"
+  },
+  "syntax": {
+    "comment": "#665e54",
+    "punctuation": "#524b42",
+    "property": "#0f6a82",
+    "deleted": "#b52b34",
+    "inserted": "#267335",
+    "tag": "#2d7032",
+    "constant": "#91580a",
+    "number": "#a64d1c",
+    "string": "#2a7538",
+    "attrName": "#874f13",
+    "builtin": "#6e3a99",
+    "operator": "#8f3358",
+    "variable": "#25201a",
+    "attrValue": "#2a7538",
+    "keyword": "#a12a5c",
+    "function": "#0f6a82",
+    "className": "#91580a",
+    "regex": "#2d7032"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/matcha-cafe-day.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/matcha-cafe-chat-light.svg",
+      "rendering": "auto",
+      "opacity": 0.94
+    }
+  }
+}

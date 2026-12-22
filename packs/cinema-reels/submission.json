@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "license": "MIT",
+  "tags": [
+    "cinema",
+    "pixel-art",
+    "retro",
+    "noir",
+    "synthwave",
+    "pastel",
+    "dark",
+    "light",
+    "animated-svg",
+    "wallpapers"
+  ],
+  "testedOn": {
+    "desktopAppVersion": "2.42.0",
+    "cliCompatible": true
+  }
+}

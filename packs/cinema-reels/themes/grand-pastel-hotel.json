@@ -1,0 +1,57 @@
+{
+  "id": "grand-pastel-hotel",
+  "label": "Grand Pastel Hotel",
+  "mode": "light",
+  "seeds": {
+    "background": "#fcf4f0",
+    "foreground": "#261d22",
+    "primary": "#1e6b6b",
+    "primaryForeground": "#fffbfa",
+    "codeForeground": "#8a3548",
+    "sidebar": "#f5e7e1",
+    "card": "#fffaf7",
+    "homeGlow": "#eb9d9829",
+    "border": "#7a525626",
+    "cardBorder": "#7a525636",
+    "sidebarStrong": "#ebd7cf",
+    "cardStrong": "#ffffff",
+    "borderStrong": "#7a525654",
+    "cardBorderStrong": "#7a52566b",
+    "link": "#175d73",
+    "success": "#1d6e4e",
+    "warning": "#8c520a",
+    "error": "#ad293f"
+  },
+  "syntax": {
+    "comment": "#6e5c63",
+    "punctuation": "#57474e",
+    "property": "#175d73",
+    "deleted": "#ad293f",
+    "inserted": "#1d6e4e",
+    "tag": "#96344b",
+    "constant": "#874f0e",
+    "number": "#9e4226",
+    "string": "#1d6b4c",
+    "attrName": "#804916",
+    "builtin": "#633c8a",
+    "operator": "#8c2e54",
+    "variable": "#261d22",
+    "attrValue": "#1d6b4c",
+    "keyword": "#962b56",
+    "function": "#175d73",
+    "className": "#874f0e",
+    "regex": "#1e6b6b"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/grand-pastel-hotel-home.svg",
+      "rendering": "pixelated",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/grand-pastel-hotel-chat.svg",
+      "rendering": "pixelated",
+      "opacity": 0.94
+    }
+  }
+}

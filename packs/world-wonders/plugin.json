@@ -1,0 +1,18 @@
+{
+  "name": "world-wonders",
+  "displayName": "World Wonders",
+  "description": "Iconic world landmark theme pack (Parisian Twilight & Santorini Caldera) with paired Dark & Light modes, animated beacon lights, spinning Aegean windmill sails, and calm architectural side-gutter Chat scenes.",
+  "version": "1.0.0",
+  "author": {
+    "name": "neiljrld",
+    "url": "https://github.com/neiljrld"
+  },
+  "homepage": "https://github.com/neiljrld/agy-themes",
+  "repository": "https://github.com/neiljrld/agy-themes",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Apply the Parisian Twilight Dark theme from World Wonders",
+    "Switch to the Santorini Caldera Light theme from World Wonders",
+    "Preview World Wonders in Chat view with Strong Contrast"
+  ]
+}

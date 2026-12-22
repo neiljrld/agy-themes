@@ -1,0 +1,18 @@
+{
+  "name": "kyoto-horizons",
+  "displayName": "Kyoto Horizons",
+  "description": "Japanese shrine and seasonal horizon theme pack (Kyoto Torii & Fuji Sakura) with paired Dark & Light modes, animated pagodas, swaying bamboo, drifting blossoms, and calm side-gutter Chat scenes.",
+  "version": "1.0.0",
+  "author": {
+    "name": "neiljrld",
+    "url": "https://github.com/neiljrld"
+  },
+  "homepage": "https://github.com/neiljrld/agy-themes",
+  "repository": "https://github.com/neiljrld/agy-themes",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Apply the Kyoto Torii Dark theme from Kyoto Horizons",
+    "Switch to the Fuji Sakura Light theme from Kyoto Horizons",
+    "Preview Kyoto Horizons with Strong Contrast enabled"
+  ]
+}

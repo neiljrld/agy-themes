@@ -1,0 +1,57 @@
+{
+  "id": "kyoto-torii-dark",
+  "label": "Kyoto Torii",
+  "mode": "dark",
+  "seeds": {
+    "background": "#13111c",
+    "foreground": "#f4ece2",
+    "primary": "#ef6452",
+    "primaryForeground": "#13111c",
+    "codeForeground": "#f6c478",
+    "sidebar": "#0e0c15",
+    "card": "#1d1929",
+    "homeGlow": "#ef645229",
+    "border": "#f0a68626",
+    "cardBorder": "#f0a68633",
+    "sidebarStrong": "#09070e",
+    "cardStrong": "#262036",
+    "borderStrong": "#f0a6864f",
+    "cardBorderStrong": "#f0a68661",
+    "link": "#72d4f0",
+    "success": "#78db8e",
+    "warning": "#f7c15e",
+    "error": "#f57676"
+  },
+  "syntax": {
+    "comment": "#968ca8",
+    "punctuation": "#beb5cc",
+    "property": "#72d4f0",
+    "deleted": "#f57676",
+    "inserted": "#78db8e",
+    "tag": "#ef6452",
+    "constant": "#f7c15e",
+    "number": "#f59e67",
+    "string": "#93de8e",
+    "attrName": "#f6c478",
+    "builtin": "#cf9cf2",
+    "operator": "#f295ab",
+    "variable": "#f4ece2",
+    "attrValue": "#93de8e",
+    "keyword": "#f07d9d",
+    "function": "#72d4f0",
+    "className": "#f6c478",
+    "regex": "#ef6452"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/kyoto-torii-night.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/kyoto-torii-chat-dark.svg",
+      "rendering": "auto",
+      "opacity": 0.94
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "license": "MIT",
+  "tags": [
+    "cozy",
+    "cute",
+    "cats",
+    "lofi",
+    "dark",
+    "light",
+    "animated-svg",
+    "wallpapers",
+    "chat-column"
+  ],
+  "testedOn": {
+    "desktopAppVersion": "2.42.0",
+    "cliCompatible": true
+  }
+}

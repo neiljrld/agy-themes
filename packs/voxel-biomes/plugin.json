@@ -1,0 +1,18 @@
+{
+  "name": "voxel-biomes",
+  "displayName": "Voxel Biomes",
+  "description": "Minecraft-inspired 2.5D voxel shader theme pack (Overworld Sunset, Cherry Grove, Crimson Nether, Starlit End) with paired Dark & Light modes, animated biome wildlife, Home panoramas, and distraction-free side-gutter Chat scenes.",
+  "version": "1.0.0",
+  "author": {
+    "name": "neiljrld",
+    "url": "https://github.com/neiljrld"
+  },
+  "homepage": "https://github.com/neiljrld/agy-voxel-biomes",
+  "repository": "https://github.com/neiljrld/agy-voxel-biomes",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Apply the Overworld Sunset Dark theme from Voxel Biomes",
+    "Switch to the Cherry Grove Light theme from Voxel Biomes",
+    "Customize my Voxel Biomes theme colors or contrast"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "living-wilds",
+  "displayName": "Living Wilds",
+  "description": "16-bit retro arcade botanical and coastal sanctuary theme pack (Bioluminescent Canopy & Tidepool Cove) with Bayer-dithered waterfalls, glowing fungi, coastal lighthouse beams, and WCAG AA palettes.",
+  "version": "1.0.0",
+  "author": {
+    "name": "neiljrld",
+    "url": "https://github.com/neiljrld"
+  },
+  "homepage": "https://github.com/neiljrld/agy-themes",
+  "repository": "https://github.com/neiljrld/agy-themes",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Apply the Bioluminescent Canopy Dark 16-bit pixel theme from Living Wilds",
+    "Switch to Tidepool Cove Light from Living Wilds",
+    "Preview Living Wilds retro pixel rainforest and coastal scenes"
+  ]
+}

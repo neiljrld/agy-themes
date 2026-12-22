@@ -1,0 +1,57 @@
+{
+  "id": "carina-nebula-dark",
+  "label": "Carina Nebula",
+  "mode": "dark",
+  "seeds": {
+    "background": "#121018",
+    "foreground": "#f2ede6",
+    "primary": "#f09b67",
+    "primaryForeground": "#1a0e06",
+    "codeForeground": "#f5c78a",
+    "sidebar": "#0d0b12",
+    "card": "#1c1824",
+    "homeGlow": "#f09b672b",
+    "border": "#d6b49e26",
+    "cardBorder": "#d6b49e36",
+    "sidebarStrong": "#09070d",
+    "cardStrong": "#262030",
+    "borderStrong": "#d6b49e59",
+    "cardBorderStrong": "#d6b49e73",
+    "link": "#85d2e8",
+    "success": "#7bd9a2",
+    "warning": "#f7c873",
+    "error": "#f5848c"
+  },
+  "syntax": {
+    "comment": "#9c92a6",
+    "punctuation": "#b5abc0",
+    "property": "#85d2e8",
+    "deleted": "#f5848c",
+    "inserted": "#7bd9a2",
+    "tag": "#f29e78",
+    "constant": "#f7cf83",
+    "number": "#f5b07a",
+    "string": "#94e0b4",
+    "attrName": "#fad88e",
+    "builtin": "#c7b0f5",
+    "operator": "#f291ab",
+    "variable": "#f2ede6",
+    "attrValue": "#94e0b4",
+    "keyword": "#f28ea8",
+    "function": "#87cef0",
+    "className": "#f7cf83",
+    "regex": "#80e0d0"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/carina-nebula-night.webp",
+      "rendering": "pixelated",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/carina-nebula-chat-dark.svg",
+      "rendering": "pixelated",
+      "opacity": 0.94
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "voxel-sunset",
+  "label": "Overworld Sunset",
+  "mode": "dark",
+  "seeds": {
+    "background": "#14121d",
+    "foreground": "#f2ece4",
+    "primary": "#f59e3d",
+    "primaryForeground": "#14121d",
+    "codeForeground": "#f7c96e",
+    "sidebar": "#100e17",
+    "card": "#1d1a29",
+    "homeGlow": "#f59e3d28",
+    "border": "#f5b87324",
+    "cardBorder": "#f5b87330",
+    "sidebarStrong": "#0b0910",
+    "cardStrong": "#242033",
+    "borderStrong": "#f5b8734d",
+    "cardBorderStrong": "#f5b87359",
+    "link": "#67d4f1",
+    "success": "#6ee07b",
+    "warning": "#f7b955",
+    "error": "#f27474"
+  },
+  "syntax": {
+    "comment": "#8e86a8",
+    "punctuation": "#b8b0c9",
+    "property": "#7cd4f5",
+    "deleted": "#f27474",
+    "inserted": "#6ee07b",
+    "tag": "#f59e3d",
+    "constant": "#f7b955",
+    "number": "#f7a063",
+    "string": "#8ce08a",
+    "attrName": "#f7c96e",
+    "builtin": "#c792ea",
+    "operator": "#e89bb5",
+    "variable": "#f2ece4",
+    "attrValue": "#8ce08a",
+    "keyword": "#e882b4",
+    "function": "#67d4f1",
+    "className": "#f7c96e",
+    "regex": "#f59e3d"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/minecraft-sunset.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/sunset-chat-dark.svg",
+      "rendering": "auto",
+      "opacity": 0.95
+    },
+    "chatColumn": {
+      "src": "assets/chat-column-frame.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}
