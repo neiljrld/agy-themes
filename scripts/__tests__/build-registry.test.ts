@@ -471,4 +471,60 @@ describe('scripts/build-registry.ts', () => {
     expect(exitCode).toBe(1);
     expect(stderr.join('')).toContain('Unknown option');
   });
+
+  it('populates deterministic UTC updatedAt from git history inside git repositories', () => {
+    const root = createTempDir('agy-build-git-dates-');
+    const packsDir = join(root, 'packs');
+    const outDir = join(root, 'public');
+
+    execFileSync('git', ['init'], { cwd: root, stdio: 'ignore' });
+    execFileSync('git', ['config', 'user.email', 'qa@example.com'], {
+      cwd: root,
+      stdio: 'ignore',
+    });
+    execFileSync('git', ['config', 'user.name', 'AgyThemes QA'], {
+      cwd: root,
+      stdio: 'ignore',
+    });
+
+    writeFileTree(
+      join(packsDir, 'older-pack'),
+      makeStarterPack({ pluginName: 'older-pack', displayName: 'Older Pack' }),
+    );
+    execFileSync('git', ['add', '.'], { cwd: root, stdio: 'ignore' });
+    execFileSync('git', ['commit', '-m', 'add older'], {
+      cwd: root,
+      stdio: 'ignore',
+      env: {
+        ...process.env,
+        GIT_AUTHOR_DATE: '2026-12-01T10:00:00Z',
+        GIT_COMMITTER_DATE: '2026-12-01T10:00:00Z',
+      },
+    });
+
+    writeFileTree(
+      join(packsDir, 'newer-pack'),
+      makeStarterPack({ pluginName: 'newer-pack', displayName: 'Newer Pack' }),
+    );
+    execFileSync('git', ['add', '.'], { cwd: root, stdio: 'ignore' });
+    execFileSync('git', ['commit', '-m', 'add newer'], {
+      cwd: root,
+      stdio: 'ignore',
+      env: {
+        ...process.env,
+        GIT_AUTHOR_DATE: '2026-12-20T15:30:00+08:00',
+        GIT_COMMITTER_DATE: '2026-12-20T15:30:00+08:00',
+      },
+    });
+
+    const res = buildRegistry({ packsDir, outDir });
+    expect(res.ok).toBe(true);
+    const bySlug = new Map(res.index?.packs.map((p) => [p.slug, p]));
+    expect(bySlug.get('older-pack')?.updatedAt).toBe(
+      '2026-12-01T10:00:00.000Z',
+    );
+    expect(bySlug.get('newer-pack')?.updatedAt).toBe(
+      '2026-12-20T07:30:00.000Z',
+    );
+  });
 });

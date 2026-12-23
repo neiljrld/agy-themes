@@ -202,6 +202,7 @@ describe('GitHub Actions CI/CD Security Guard (.github/workflows/)', () => {
 
     expect(yaml).toMatch(/\bpull_request:\s*\r?\n\s+types:\s*\[labeled\]/);
     expect(yaml).toMatch(/\bworkflow_dispatch:/);
+    expect(yaml).toContain('fetch-depth: 0');
     expect(yaml).toContain("github.event.label.name == 'safe-to-preview'");
     expect(yaml).toContain("github.actor == 'neiljrld'");
     expect(yaml).toContain('ref: main');
@@ -218,6 +219,7 @@ describe('GitHub Actions CI/CD Security Guard (.github/workflows/)', () => {
 
     expect(yaml).toMatch(/\bpush:\s*\r?\n\s+branches:\s*\[main\]/);
     expect(yaml).toMatch(/cancel-in-progress:\s*false/);
+    expect(yaml).toContain('fetch-depth: 0');
     expect(yaml).toContain('--project-name=agy-themes --branch=main');
     expect(yaml).toContain('cmp -s public/_headers dist/_headers');
     expect(yaml).toContain('npm audit --omit=dev');

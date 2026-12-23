@@ -73,6 +73,7 @@ export interface RegistryPack {
   readonly totalBytes: number;
   readonly zipBytes: number;
   readonly zipSha256: string;
+  readonly updatedAt?: string;
   readonly catalogBaseUrl: string;
   readonly downloadUrl: string;
   readonly themes: readonly RegistryTheme[];

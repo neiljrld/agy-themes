@@ -1,11 +1,15 @@
+import type { RegistryPack } from '../../core/registry';
+
 export type ModeFilter = 'all' | 'dark' | 'light';
-export type SortOption = 'featured' | 'most-presets' | 'az' | 'smallest';
+export type SortOption =
+  'featured' | 'recent' | 'most-presets' | 'az' | 'smallest';
 
 export const SORT_OPTIONS: ReadonlyArray<{
   readonly value: SortOption;
   readonly label: string;
 }> = [
   { value: 'featured', label: 'Featured' },
+  { value: 'recent', label: 'Recent' },
   { value: 'most-presets', label: 'Most variants' },
   { value: 'az', label: 'A–Z' },
   { value: 'smallest', label: 'Smallest .zip' },
@@ -55,10 +59,55 @@ function parsePage(raw: string | null): number {
 }
 
 function parseSort(raw: string | null): SortOption {
-  if (raw === 'most-presets' || raw === 'az' || raw === 'smallest') {
+  if (
+    raw === 'recent' ||
+    raw === 'most-presets' ||
+    raw === 'az' ||
+    raw === 'smallest'
+  ) {
     return raw;
   }
   return 'featured';
+}
+
+function parseTimestampMs(iso: string | undefined): number {
+  if (!iso) return 0;
+  const ms = Date.parse(iso);
+  return Number.isFinite(ms) ? ms : 0;
+}
+
+export function sortGalleryPacks(
+  packs: readonly RegistryPack[],
+  sort: SortOption,
+): RegistryPack[] {
+  if (sort === 'recent') {
+    return [...packs].sort(
+      (a, b) =>
+        parseTimestampMs(b.updatedAt) - parseTimestampMs(a.updatedAt) ||
+        a.displayName.localeCompare(b.displayName),
+    );
+  }
+  if (sort === 'most-presets') {
+    return [...packs].sort(
+      (a, b) =>
+        b.themes.length - a.themes.length ||
+        a.displayName.localeCompare(b.displayName),
+    );
+  }
+  if (sort === 'az') {
+    return [...packs].sort((a, b) =>
+      a.displayName.localeCompare(b.displayName),
+    );
+  }
+  if (sort === 'smallest') {
+    return [...packs].sort((a, b) => a.zipBytes - b.zipBytes);
+  }
+  // Featured default: lead with voxel-biomes (Overworld Sunset)
+  return [...packs].sort((a, b) => {
+    if (a.slug === 'voxel-biomes') return -1;
+    if (b.slug === 'voxel-biomes') return 1;
+    return 0;
+  });
 }
 
 export function parseGalleryQuery(rawSearch: string): GalleryQueryState {
