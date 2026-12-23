@@ -25,7 +25,7 @@ export function SiteHeader({
   };
 
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-canvas/95">
+    <header className="sticky top-0 z-30 border-b border-line bg-canvas">
       <div className="mx-auto grid h-16 max-w-6xl grid-cols-[1fr_auto] items-center gap-3 px-4 sm:px-6 md:grid-cols-[1fr_auto_1fr]">
         {/* Brand Identity (Left) */}
         <div className="flex items-center justify-self-start">
@@ -34,11 +34,8 @@ export function SiteHeader({
             onClick={(e) => handleLink(e, '/')}
             className="inline-flex min-h-11 shrink-0 items-center gap-2.5 rounded-lg pr-1 text-sm font-semibold tracking-tight text-ink transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
-            <AgyLogo className="h-7 w-7 shrink-0" />
-            <span
-              className="text-[19px] font-semibold tracking-tight text-ink"
-              style={{ fontFamily: 'var(--font-display)' }}
-            >
+            <AgyLogo className="h-8 w-8 shrink-0" />
+            <span className="text-[18px] font-semibold tracking-[-0.02em] text-ink">
               AgyThemes
             </span>
           </a>

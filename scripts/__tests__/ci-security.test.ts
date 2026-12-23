@@ -181,6 +181,10 @@ describe('GitHub Actions CI/CD Security Guard (.github/workflows/)', () => {
     expect(yaml).not.toContain('CLOUDFLARE_ACCOUNT_ID');
     expect(yaml).toContain('--no-renames');
     expect(yaml).toContain('120000');
+    expect(yaml).toContain('160000');
+    expect(yaml).toContain('100644');
+    expect(yaml).toContain('MAX_CHANGED_FILES');
+    expect(yaml).toContain('MAX_BLOB_BYTES');
     expect(yaml).toContain('code-pr');
     expect(yaml).toContain('npm run --silent validate:packs -- --markdown');
     expect(yaml).toContain('npm run lint');

@@ -5,6 +5,10 @@
 <h1 align="center">AgyThemes</h1>
 
 <p align="center">
+  <strong>Live Gallery: <a href="https://agy-themes.pages.dev">https://agy-themes.pages.dev</a></strong>
+</p>
+
+<p align="center">
   A <strong>$0/month</strong>, open-source community gallery, true-to-app live previewer, and zero-upload validator for <strong>official, declarative Google Antigravity UI Theme Plugins</strong>.
 </p>
 
@@ -12,7 +16,7 @@
   <strong>8 Starter Packs</strong> · <strong>36 Curated Themes</strong> · <strong>Zero Scripts</strong> · <strong>MIT Licensed</strong> · <strong>Node.js &gt;= 22</strong>
 </p>
 
-![AgyThemes Gallery — Dark Espresso Studio](docs/screenshots/gallery-dark.png)
+![AgyThemes Gallery — Smoked Obsidian](docs/screenshots/gallery-dark.png)
 
 ## Why AgyThemes?
 
@@ -27,9 +31,9 @@
 
 ## Gallery & Preview Showcase
 
-| Warm Linen Paper (Light Mode)                                               | Live Home Preview (5-Stop Fade)                                            |
-| --------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| ![AgyThemes Gallery — Warm Linen Light](docs/screenshots/gallery-light.png) | ![Live Home Preview — Overworld Sunset](docs/screenshots/preview-home.png) |
+| Warm Apricot Linen (Light Mode)                                               | Live Home Preview (5-Stop Fade)                                            |
+| ----------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| ![AgyThemes Gallery — Warm Apricot Light](docs/screenshots/gallery-light.png) | ![Live Home Preview — Overworld Sunset](docs/screenshots/preview-home.png) |
 
 | Live 3-Pane Chat Preview (Sidebar + Gutter + Artifact)                     | `/inspect` Submission Rules & FAQ                            |
 | -------------------------------------------------------------------------- | ------------------------------------------------------------ |
@@ -93,6 +97,7 @@ Full schema, size caps, and reserved-label rules live in [`docs/SUBMISSION_SPEC.
 npm install
 npm run dev              # Vite dev server
 npm run validate:packs   # Run pure-TS validator across packs/*
+npm run intake:zip       # Safely inspect & unpack a No-Git .zip in memory
 npm run build:registry   # Compile public/registry.json, catalog/, downloads/
 npm run lint             # Biome lint & checks
 npm run format:check     # Biome formatting check
@@ -109,6 +114,7 @@ npm run build            # Production SPA build -> dist/
 - **XML-Parsed SVG Audit:** Rejects DTD internal subsets (`<!ENTITY`), `<script>`, `on*=` handlers, `<foreignObject>`, namespace-prefixed bypasses, `javascript:`, and external URIs.
 - **Secure Image Rendering:** Every `.svg` renders exclusively via `<img src="data:image/svg+xml,...">` — never `dangerouslySetInnerHTML`, `<object>`, or `<iframe>`.
 - **Hardened Static Hosting:** Strict `script-src 'self'` SPA CSP, `default-src 'none'; sandbox` on `/catalog/*` and `/downloads/*`, `Content-Disposition: attachment` on `/downloads/*`, and zero `pull_request_target` workflows.
+- **Hardened Submission Pipeline:** Pre-`npm ci` PR Scope Gate rejects non-`100644` blobs (`120000` symlinks, `160000` submodules, `100755` executables), `> 512` files, and `> 20 MiB` blobs; diagnostic PR comments escape Markdown links/mentions; No-Git `.zip` submissions run in memory via `scripts/intake-zip.ts` before touching disk.
 
 ---
 

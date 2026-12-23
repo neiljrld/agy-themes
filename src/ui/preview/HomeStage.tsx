@@ -177,8 +177,8 @@ export function HomeStage({
                 ? {
                     backgroundColor:
                       mode === 'dark'
-                        ? 'rgba(15, 17, 23, 0.56)'
-                        : 'rgba(255, 255, 255, 0.72)',
+                        ? 'rgba(18, 16, 15, 0.62)'
+                        : 'rgba(251, 246, 238, 0.84)',
                     borderColor: palette.cardBorder,
                     color: palette.foreground,
                   }

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { RegistryIndex, RegistryPack } from '../../core/registry';
 import { CompatibilityBanner } from '../components/CompatibilityBanner';
 import { DropdownSelect } from '../components/DropdownSelect';
+import { FeaturedDeck } from '../components/FeaturedDeck';
 import { PackCard } from '../components/PackCard';
 import { Pagination, paginateItems } from '../components/Pagination';
 import {
@@ -13,6 +14,13 @@ import {
   type SortOption,
   serializeGalleryQuery,
 } from '../lib/gallery-query';
+
+const FEATURED_SLUGS = [
+  'voxel-biomes',
+  'cosmic-observatory',
+  'kyoto-horizons',
+  'cinema-reels',
+] as const;
 
 interface GalleryPageProps {
   readonly registry: RegistryIndex | null;
@@ -95,6 +103,17 @@ export function GalleryPage({
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
+
+  const featuredPacks = useMemo(() => {
+    if (!registry) return [];
+    const bySlug = new Map(registry.packs.map((p) => [p.slug, p]));
+    const ordered: RegistryPack[] = [];
+    for (const slug of FEATURED_SLUGS) {
+      const found = bySlug.get(slug);
+      if (found) ordered.push(found);
+    }
+    return ordered.length > 0 ? ordered : registry.packs.slice(0, 4);
+  }, [registry]);
 
   const allTags = useMemo(() => {
     if (!registry) return [];
@@ -263,99 +282,107 @@ export function GalleryPage({
 
   return (
     <div className="pb-20">
-      {/* Cozy Editorial Hero */}
+      {/* Clean Antigravity Split Hero: Left = Bold Commanding Display Title; Right = Flush Stacked Deck */}
       <section className="relative overflow-hidden border-b border-line">
         <div
           aria-hidden="true"
           className="agy-ambient-bg pointer-events-none absolute inset-0"
         />
 
-        <div className="relative mx-auto max-w-6xl px-4 pt-9 pb-7 text-center sm:px-6 sm:pt-12 sm:pb-9">
-          {/* Commanding Display Title */}
-          <h1
-            className="agy-enter mx-auto max-w-3xl text-4xl font-semibold tracking-tight text-balance text-ink sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]"
-            style={{ fontFamily: 'var(--font-display)' }}
-          >
-            Antigravity Theme Gallery
-          </h1>
-
-          {/* Concise Community Value Proposition */}
-          <p className="agy-enter-delay-1 mx-auto mt-3 max-w-xl text-sm leading-relaxed text-pretty text-ink-muted sm:text-[15px]">
-            Open-source community themes for Google Antigravity — statically
-            checked for safe SVGs and zero scripts before you install.
-          </p>
-
-          {/* Prominent Spotlight Search Bar */}
-          <div className="agy-enter-delay-2 mx-auto mt-6 max-w-2xl">
-            <label className="group relative flex items-center">
-              <span className="sr-only">
-                Search theme packs, presets, or tags
+        <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-4 pt-10 pb-10 sm:px-6 sm:pt-12 sm:pb-12 lg:grid-cols-12 lg:gap-6">
+          {/* Left: Dominant Large Display Title + Compact Description */}
+          <div className="space-y-4 text-center lg:col-span-7 lg:text-left">
+            <h1 className="agy-enter text-[2.65rem] font-semibold leading-[1.06] tracking-[-0.045em] text-ink sm:text-6xl lg:text-[4.75rem] xl:text-[5.35rem]">
+              <strong className="agy-hero-accent block font-extrabold">
+                Antigravity
+              </strong>
+              <span className="block text-ink sm:whitespace-nowrap">
+                Theme Gallery
               </span>
-              <svg
-                className="pointer-events-none absolute left-4 h-4.5 w-4.5 text-ink-muted transition-colors group-focus-within:text-ink"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                aria-hidden="true"
-              >
-                <circle cx="11" cy="11" r="7.5" />
-                <path strokeLinecap="round" d="m20 20-3.8-3.8" />
-              </svg>
-              <input
-                ref={searchInputRef}
-                type="search"
-                value={search}
-                onChange={(e) =>
-                  updateFilter(() => ({ search: e.target.value }))
-                }
-                onKeyDown={(e) => {
-                  if (e.key === 'Escape') {
-                    if (search.length > 0) {
-                      updateFilter(() => ({ search: '' }));
-                    } else {
-                      e.currentTarget.blur();
-                    }
-                  }
-                }}
-                placeholder="Search packs, presets, or licenses..."
-                className={`h-13 w-full rounded-2xl border border-line-strong/70 bg-surface pl-11 text-sm text-ink shadow-[var(--shadow-card)] transition-colors placeholder:text-ink-muted hover:border-line-strong focus:border-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/30 sm:pl-12 ${
-                  search.length > 0 ? 'pr-20' : 'pr-4 sm:pr-12'
-                }`}
-              />
-              {search.length > 0 ? (
-                <button
-                  type="button"
-                  onClick={() => updateFilter(() => ({ search: '' }))}
-                  aria-label="Clear search"
-                  className="absolute right-3 inline-flex h-8 items-center rounded-lg border border-line bg-surface-raised px-2.5 font-mono text-[11px] font-medium text-ink-muted transition-colors hover:border-line-strong hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand"
-                >
-                  Clear
-                </button>
-              ) : (
-                <kbd
-                  title="Press / to search"
-                  className="pointer-events-none absolute right-3.5 hidden rounded-md border border-line bg-surface-raised px-2 py-0.5 font-mono text-[11px] text-ink-muted sm:inline-block"
-                >
-                  /
-                </kbd>
-              )}
-            </label>
+            </h1>
+
+            <p className="agy-enter-delay-1 mx-auto max-w-md text-[13.5px] leading-relaxed text-pretty text-ink-muted sm:text-sm lg:mx-0">
+              Open-source community themes and living wallpapers — statically
+              audited for safe SVGs and zero scripts before you install.
+            </p>
+
+            <div className="agy-enter-delay-2 flex justify-center pt-0.5 lg:justify-start">
+              <CompatibilityBanner inline />
+            </div>
           </div>
 
-          {/* Inline Compatibility Strip (Replaces noisy stacked top bar) */}
-          <div className="mt-5 flex justify-center">
-            <CompatibilityBanner inline />
+          {/* Right: Interactive Fanned Stacked Deck (Aligned Flush Right) */}
+          <div className="agy-enter-delay-1 px-3 sm:px-0 lg:col-span-5">
+            <FeaturedDeck
+              packs={featuredPacks}
+              onOpenPack={(slug) => onNavigate(`/pack/${slug}`)}
+              onOpenInstall={onOpenInstall}
+            />
           </div>
         </div>
       </section>
 
-      {/* Clean Architectural Filter Bar + Paginated Gallery Grid */}
+      {/* Centralized Search + Filter Toolbar + Paginated Gallery Grid */}
       <section
         ref={gallerySectionRef}
         aria-label="Browse theme packs"
-        className="mx-auto max-w-6xl scroll-mt-20 px-4 pt-8 sm:px-6"
+        className="mx-auto max-w-6xl scroll-mt-20 px-4 pt-7 sm:px-6"
       >
+        {/* Centralized Spotlight Search Bar directly above Filters */}
+        <div className="mx-auto mb-6 max-w-2xl">
+          <label className="group relative flex items-center">
+            <span className="sr-only">
+              Search theme packs, presets, or tags
+            </span>
+            <svg
+              className="pointer-events-none absolute left-4 h-4 w-4 text-ink-muted transition-colors group-focus-within:text-ink"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7.5" />
+              <path strokeLinecap="round" d="m20 20-3.8-3.8" />
+            </svg>
+            <input
+              ref={searchInputRef}
+              type="search"
+              value={search}
+              onChange={(e) => updateFilter(() => ({ search: e.target.value }))}
+              onKeyDown={(e) => {
+                if (e.key === 'Escape') {
+                  if (search.length > 0) {
+                    updateFilter(() => ({ search: '' }));
+                  } else {
+                    e.currentTarget.blur();
+                  }
+                }
+              }}
+              placeholder="Search packs, presets, or licenses..."
+              className={`h-11 w-full rounded-full border border-line-strong/80 bg-surface pl-11 text-sm text-ink shadow-[var(--shadow-control)] transition-colors placeholder:text-ink-muted hover:border-line-strong focus:border-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/30 ${
+                search.length > 0 ? 'pr-20' : 'pr-4 sm:pr-12'
+              }`}
+            />
+            {search.length > 0 ? (
+              <button
+                type="button"
+                onClick={() => updateFilter(() => ({ search: '' }))}
+                aria-label="Clear search"
+                className="absolute right-2.5 inline-flex h-7 items-center rounded-full border border-line bg-surface-raised px-2.5 font-mono text-[11px] font-medium text-ink-muted transition-colors hover:border-line-strong hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand"
+              >
+                Clear
+              </button>
+            ) : (
+              <kbd
+                title="Press / to search"
+                className="pointer-events-none absolute right-3.5 hidden rounded border border-line bg-surface-raised px-1.5 py-0.5 font-mono text-[10.5px] text-ink-muted sm:inline-block"
+              >
+                /
+              </kbd>
+            )}
+          </label>
+        </div>
         {/* Open Hairline Filter Toolbar (zero outer box clutter) */}
         <div className="mb-7 flex flex-col gap-3 border-b border-line pb-3.5 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5">

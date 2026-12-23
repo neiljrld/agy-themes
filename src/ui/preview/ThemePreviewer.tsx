@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { encodeSvgBytesForPreview } from '../lib/wallpaper-loader';
 import { ChatStage } from './ChatStage';
 import { HomeStage } from './HomeStage';
@@ -115,11 +115,44 @@ export function ThemePreviewer({
       window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
   const [viewportPercent, setViewportPercent] = useState(100);
+  const tabRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
+  const railRef = useRef<HTMLFieldSetElement>(null);
+  const [indicatorStyle, setIndicatorStyle] = useState<{
+    readonly left: number;
+    readonly top: number;
+    readonly width: number;
+    readonly height: number;
+    readonly ready: boolean;
+  }>({ left: 0, top: 0, width: 0, height: 0, ready: false });
 
   const activeTheme = useMemo(
     () => themes.find((t) => t.id === activeThemeId) ?? themes[0],
     [themes, activeThemeId],
   );
+
+  const measureIndicator = useCallback(() => {
+    const activeId = activeTheme?.id;
+    const railEl = railRef.current;
+    if (!activeId || !railEl) return;
+    const btn = tabRefs.current.get(activeId);
+    if (!btn) return;
+    setIndicatorStyle({
+      left: btn.offsetLeft,
+      top: btn.offsetTop,
+      width: btn.offsetWidth,
+      height: btn.offsetHeight,
+      ready: true,
+    });
+  }, [activeTheme?.id]);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(measureIndicator);
+    window.addEventListener('resize', measureIndicator);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('resize', measureIndicator);
+    };
+  }, [measureIndicator]);
 
   const pairedCounterpart = useMemo(() => {
     if (!activeTheme) return null;
@@ -156,62 +189,87 @@ export function ThemePreviewer({
 
   return (
     <div className="agy-enter space-y-3">
-      {/* Theme Variants Selector Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3.5">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="mr-1 font-mono text-[11px] font-semibold tracking-[0.12em] text-ink uppercase">
-            Variants
-            <span className="ml-1.5 text-brand">{themes.length}</span>
-          </span>
-          <fieldset className="m-0 flex flex-wrap items-center gap-1.5 border-0 p-0">
-            <legend className="sr-only">Theme variants in pack</legend>
-            {themes.map((theme) => {
-              const selected = theme.id === activeTheme.id;
-              return (
-                <button
-                  key={theme.id}
-                  type="button"
-                  onClick={() => onSelectTheme(theme.id)}
-                  aria-pressed={selected}
-                  className={`inline-flex min-h-11 items-center gap-2 rounded-lg border px-3 text-xs font-medium whitespace-nowrap transition-all duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:h-9 sm:min-h-0 ${
-                    selected
-                      ? 'scale-[1.03] border-brand/70 bg-accent font-semibold text-accent-ink shadow-sm ring-1 ring-brand/40'
-                      : 'border-line bg-surface text-ink-muted hover:-translate-y-[1px] hover:border-line-strong hover:text-ink'
-                  }`}
-                >
-                  <span
-                    aria-hidden="true"
-                    className={`h-3 w-3 shrink-0 rounded-full border border-line transition-transform duration-200 ${
-                      selected ? 'scale-110' : ''
-                    }`}
-                    style={{
-                      backgroundColor: theme.seeds.background ?? '#111',
-                      boxShadow: `inset 0 0 0 2.5px ${theme.seeds.primary ?? '#888'}`,
-                    }}
-                  />
-                  <span>{theme.label}</span>
-                  <span className="text-[10px] tracking-wide uppercase opacity-65">
-                    {theme.mode}
-                  </span>
-                </button>
-              );
-            })}
-          </fieldset>
+      {/* Variants Rail + Inline Preview Context */}
+      <div className="space-y-2.5 border-b border-line pb-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <div className="flex flex-wrap items-baseline gap-2">
+            <span className="font-mono text-[11px] font-semibold tracking-[0.08em] text-ink uppercase">
+              Preview
+            </span>
+            <span className="text-xs text-ink-muted">
+              {activeTheme.label} ({activeTheme.mode}) · {themes.length}{' '}
+              {themes.length === 1 ? 'variant' : 'variants'}
+            </span>
+          </div>
+
+          {/* Paired Dark/Light Switcher */}
+          {pairedCounterpart && (
+            <button
+              type="button"
+              onClick={() => onSelectTheme(pairedCounterpart.id)}
+              className="agy-press inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-line bg-surface px-3 text-xs font-medium whitespace-nowrap text-ink hover:border-line-strong hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:h-9 sm:min-h-0"
+            >
+              <span aria-hidden="true">
+                {pairedCounterpart.mode === 'light' ? '☀' : '☾'}
+              </span>
+              <span>Switch to {pairedCounterpart.mode}</span>
+            </button>
+          )}
         </div>
 
-        {/* Paired Dark/Light Switcher */}
-        {pairedCounterpart && (
-          <button
-            type="button"
-            onClick={() => onSelectTheme(pairedCounterpart.id)}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-line bg-surface px-3 text-xs font-medium whitespace-nowrap text-ink transition-all duration-150 hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:h-9 sm:min-h-0"
-          >
-            <span aria-hidden="true">
-              {pairedCounterpart.mode === 'light' ? '☀' : '☾'}
-            </span>
-            <span>Switch to {pairedCounterpart.mode}</span>
-          </button>
-        )}
+        {/* Smooth Sliding Segmented Variants Rail (wraps cleanly with zero horizontal scrollbar) */}
+        <fieldset
+          ref={railRef}
+          className="relative m-0 flex flex-wrap items-center gap-1 rounded-xl border border-line bg-surface p-1 shadow-[var(--shadow-control)]"
+        >
+          <legend className="sr-only">Theme variants in pack</legend>
+          {indicatorStyle.ready && (
+            <span
+              aria-hidden="true"
+              className="agy-variant-indicator pointer-events-none absolute top-0 left-0 rounded-lg border border-brand/60 bg-surface-raised shadow-xs"
+              style={{
+                width: `${indicatorStyle.width}px`,
+                height: `${indicatorStyle.height}px`,
+                transform: `translate3d(${indicatorStyle.left}px, ${indicatorStyle.top}px, 0)`,
+              }}
+            />
+          )}
+          {themes.map((theme) => {
+            const selected = theme.id === activeTheme.id;
+            return (
+              <button
+                key={theme.id}
+                ref={(el) => {
+                  if (el) {
+                    tabRefs.current.set(theme.id, el);
+                  } else {
+                    tabRefs.current.delete(theme.id);
+                  }
+                }}
+                type="button"
+                onClick={() => onSelectTheme(theme.id)}
+                aria-pressed={selected}
+                className={`relative z-10 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-3 text-xs whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand sm:h-9 sm:min-h-0 ${
+                  selected
+                    ? 'font-semibold text-ink'
+                    : 'font-medium text-ink-muted hover:text-ink'
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  className="h-3.5 w-3.5 shrink-0 rounded-[4px] border border-line-strong/70"
+                  style={{
+                    background: `linear-gradient(135deg, ${theme.seeds.background ?? '#111'} 50%, ${theme.seeds.primary ?? '#5fa2ff'} 50%)`,
+                  }}
+                />
+                <span>{theme.label}</span>
+                <span className="font-mono text-[10px] tracking-wide uppercase opacity-65">
+                  {theme.mode}
+                </span>
+              </button>
+            );
+          })}
+        </fieldset>
       </div>
 
       {/* Previewer Controls Bar (uniform h-9 alignment) */}
@@ -318,7 +376,8 @@ export function ThemePreviewer({
       {/* Live Antigravity Stage */}
       <div className="flex justify-center rounded-2xl border border-line bg-surface-raised/40 p-2 sm:p-4">
         <div
-          className="w-full transition-[max-width] duration-200 ease-out"
+          key={`${activeTheme.id}-${viewMode}`}
+          className="agy-stage-in w-full transition-[max-width] duration-200 ease-out"
           style={{ maxWidth: `${viewportPercent}%` }}
         >
           {viewMode === 'home' ? (

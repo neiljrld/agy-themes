@@ -394,6 +394,8 @@ function formatBytesKiB(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(2)} MiB`;
 }
 
+const MAX_MARKDOWN_COMMENT_CHARS = 48_000;
+
 function escapeHtml(value: string): string {
   return value
     .replaceAll('&', '&amp;')
@@ -405,11 +407,20 @@ function escapeMarkdownCell(value: string): string {
   return escapeHtml(value)
     .replaceAll('\\', '\\\\')
     .replaceAll('|', '\\|')
+    .replaceAll('[', '\\[')
+    .replaceAll(']', '\\]')
+    .replaceAll('(', '\\(')
+    .replaceAll(')', '\\)')
+    .replaceAll('!', '\\!')
+    .replaceAll('@', '&#64;')
     .replace(/\r?\n/g, ' ');
 }
 
 function escapeInlineCode(value: string): string {
-  return escapeHtml(value).replaceAll('`', "'").replace(/\r?\n/g, ' ');
+  return escapeHtml(value)
+    .replaceAll('`', "'")
+    .replaceAll('@', '&#64;')
+    .replace(/\r?\n/g, ' ');
 }
 
 export function formatValidationText(report: ValidatePacksReport): string {
@@ -447,7 +458,15 @@ export function formatValidationText(report: ValidatePacksReport): string {
     }
   }
 
-  return `${lines.join('\n')}\n`;
+  const output = `${lines.join('\n')}\n`;
+  if (output.length <= MAX_MARKDOWN_COMMENT_CHARS) {
+    return output;
+  }
+
+  const notice =
+    '\n\n> _Diagnostic output truncated to stay within GitHub comment limits. Inspect the full Actions job log for remaining items._\n';
+  const budget = Math.max(0, MAX_MARKDOWN_COMMENT_CHARS - notice.length);
+  return `${output.slice(0, budget)}${notice}`;
 }
 
 export function formatValidationMarkdown(report: ValidatePacksReport): string {
@@ -529,7 +548,15 @@ export function formatValidationMarkdown(report: ValidatePacksReport): string {
     lines.push('</details>');
   }
 
-  return `${lines.join('\n')}\n`;
+  const output = `${lines.join('\n')}\n`;
+  if (output.length <= MAX_MARKDOWN_COMMENT_CHARS) {
+    return output;
+  }
+
+  const notice =
+    '\n\n> _Diagnostic output truncated to stay within GitHub comment limits. Inspect the full Actions job log for remaining items._\n';
+  const budget = Math.max(0, MAX_MARKDOWN_COMMENT_CHARS - notice.length);
+  return `${output.slice(0, budget)}${notice}`;
 }
 
 export function runValidatePacksCli(

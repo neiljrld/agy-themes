@@ -327,18 +327,19 @@ export function InspectPage({ onNavigate }: InspectPageProps) {
         </a>
 
         <div className="max-w-3xl space-y-2">
-          <h1
-            className="text-3xl font-semibold tracking-tight text-balance text-ink sm:text-4xl"
-            style={{ fontFamily: 'var(--font-display)' }}
-          >
+          <h1 className="text-3xl font-bold tracking-[-0.03em] text-balance text-ink sm:text-4xl lg:text-[2.65rem] lg:leading-[1.08]">
             Inspect &amp; Submit a Theme Pack
           </h1>
-          <p className="text-sm leading-relaxed text-pretty text-ink-muted">
+          <p className="text-sm leading-relaxed text-pretty text-ink-muted sm:text-[15px]">
             Check locally, export{' '}
-            <code className="font-mono text-xs text-ink">submission.json</code>,
-            then submit via PR or a no-Git{' '}
-            <code className="font-mono text-xs text-ink">.zip</code>. Everything
-            runs in your browser — files never leave your device.
+            <code className="rounded bg-surface-raised px-1.5 py-0.5 font-mono text-xs text-ink">
+              submission.json
+            </code>
+            , then submit via PR or a no-Git{' '}
+            <code className="rounded bg-surface-raised px-1.5 py-0.5 font-mono text-xs text-ink">
+              .zip
+            </code>
+            . Everything runs in your browser — files never leave your device.
           </p>
         </div>
       </header>
@@ -597,10 +598,7 @@ export function InspectPage({ onNavigate }: InspectPageProps) {
         >
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
             <div>
-              <h2
-                className="text-xl font-semibold tracking-tight text-ink"
-                style={{ fontFamily: 'var(--font-display)' }}
-              >
+              <h2 className="text-xl font-semibold tracking-[-0.02em] text-ink">
                 {blockingCount === 0
                   ? 'All checks passed'
                   : missingSubmissionOnly
@@ -717,11 +715,11 @@ export function InspectPage({ onNavigate }: InspectPageProps) {
         className="agy-enter-delay-2 space-y-5 border-t border-line pt-8"
       >
         <div className="space-y-1.5">
-          <h2
-            className="text-2xl font-semibold tracking-tight text-ink"
-            style={{ fontFamily: 'var(--font-display)' }}
-          >
-            Generate <code className="font-mono text-xl">submission.json</code>
+          <h2 className="text-xl font-semibold tracking-[-0.02em] text-ink sm:text-2xl">
+            Generate{' '}
+            <code className="font-mono text-lg sm:text-xl">
+              submission.json
+            </code>
           </h2>
           <p className="max-w-2xl text-xs leading-relaxed text-ink-muted">
             {inspection && !inspection.canGenerateSubmission
@@ -743,9 +741,9 @@ export function InspectPage({ onNavigate }: InspectPageProps) {
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
             {/* Form Controls */}
-            <div className="space-y-5 rounded-2xl border border-line bg-surface p-5 lg:col-span-7">
+            <div className="flex flex-col justify-between space-y-5 rounded-2xl border border-line bg-surface p-5 sm:p-6 lg:col-span-7">
               <div className="space-y-2">
                 <p className="text-xs font-semibold text-ink">
                   License (SPDX identifier)
@@ -860,7 +858,7 @@ export function InspectPage({ onNavigate }: InspectPageProps) {
             </div>
 
             {/* Live JSON Output + Actions */}
-            <div className="flex flex-col justify-between gap-4 rounded-2xl border border-line bg-surface p-5 lg:col-span-5">
+            <div className="flex flex-col justify-between gap-4 rounded-2xl border border-line bg-surface p-5 sm:p-6 lg:col-span-5">
               <div className="space-y-2">
                 <p className="font-mono text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
                   submission.json preview
@@ -947,8 +945,7 @@ export function InspectPage({ onNavigate }: InspectPageProps) {
         <div className="space-y-1">
           <h2
             id={faqHeadingId}
-            className="text-2xl font-semibold tracking-tight text-ink"
-            style={{ fontFamily: 'var(--font-display)' }}
+            className="text-xl font-semibold tracking-[-0.02em] text-ink sm:text-2xl"
           >
             Submission Rules &amp; FAQ
           </h2>

@@ -47,6 +47,9 @@ export function PackDetailPage({
   >({});
   const [loadingPack, setLoadingPack] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [shaCopied, setShaCopied] = useState<'idle' | 'copied' | 'failed'>(
+    'idle',
+  );
 
   useEffect(() => {
     if (!pack) {
@@ -282,6 +285,17 @@ export function PackDetailPage({
     : undefined;
   const sourceLink = repoUrl ?? homepageUrl;
 
+  const copySha256 = async () => {
+    if (!pack) return;
+    try {
+      await navigator.clipboard.writeText(pack.zipSha256);
+      setShaCopied('copied');
+      window.setTimeout(() => setShaCopied('idle'), 1800);
+    } catch {
+      setShaCopied('failed');
+    }
+  };
+
   return (
     <div className="mx-auto max-w-6xl space-y-6 px-4 pt-6 pb-16 sm:px-6">
       {/* Breadcrumb & Pack Header */}
@@ -296,17 +310,14 @@ export function PackDetailPage({
             <span>All Theme Packs</span>
           </a>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
               {pack.displayName}
             </h1>
             <ContrastBadge passesAA={pack.passesAA} />
-            <span className="rounded-full border border-line bg-surface px-2.5 py-0.5 font-mono text-[11px] text-ink-muted">
-              {pack.license}
-            </span>
             {pack.bundleEligible && (
-              <span className="rounded-full border border-line bg-surface px-2.5 py-0.5 text-[11px] text-ink-muted">
-                Bundle Eligible
+              <span className="text-xs font-medium text-ink-muted">
+                · Bundle Eligible
               </span>
             )}
           </div>
@@ -314,40 +325,6 @@ export function PackDetailPage({
           <p className="max-w-3xl text-sm leading-relaxed text-ink-muted">
             {pack.description}
           </p>
-
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-muted">
-            <span className="font-mono">{pack.slug}</span>
-            {pack.version && <span>v{pack.version}</span>}
-            {authorName && (
-              <span>
-                Created by{' '}
-                {authorUrl?.startsWith('https://') ? (
-                  <a
-                    href={authorUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-medium text-ink underline underline-offset-2 hover:text-brand"
-                  >
-                    {authorName}
-                  </a>
-                ) : (
-                  <strong className="font-medium text-ink">{authorName}</strong>
-                )}
-              </span>
-            )}
-            {sourceLink && (
-              <a
-                href={sourceLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-medium text-ink underline underline-offset-2 hover:text-brand"
-              >
-                <span>{repoUrl ? 'GitHub Repo' : 'Homepage'}</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            )}
-            <span>{pack.themes.length} variants</span>
-          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -419,35 +396,134 @@ export function PackDetailPage({
           <span aria-hidden="true" className="text-line-strong">
             ·
           </span>
-          <span>{pack.license}</span>
-          <span aria-hidden="true" className="text-line-strong">
-            ·
-          </span>
           <span>
             {pack.zipBytes >= 1024 * 1024
               ? `${(pack.zipBytes / (1024 * 1024)).toFixed(1)} MiB`
               : `${Math.max(1, Math.round(pack.zipBytes / 1024))} KiB`}
           </span>
-          {sourceLink && (
-            <>
-              <span aria-hidden="true" className="text-line-strong">
-                ·
-              </span>
+        </div>
+      </aside>
+
+      {/* Quick Start + About & Source (real static metadata — even height cards) */}
+      <section
+        aria-label="Quick start and pack details"
+        className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-12"
+      >
+        <div className="flex h-full flex-col justify-between rounded-xl border border-line bg-surface p-5 md:col-span-7">
+          <div>
+            <h2 className="text-sm font-semibold text-ink">
+              Quick Start (3 steps)
+            </h2>
+            <ol className="mt-3 space-y-2 text-xs leading-relaxed text-ink-muted list-decimal list-inside">
+              <li>
+                <strong className="font-medium text-ink">Get the pack:</strong>{' '}
+                Click{' '}
+                <button
+                  type="button"
+                  onClick={() => onOpenInstall(pack)}
+                  className="font-medium text-brand underline underline-offset-2 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                >
+                  Install Pack (.zip)
+                </button>{' '}
+                for either manual download or the 1-line terminal command.
+              </li>
+              <li>
+                <strong className="font-medium text-ink">Activate:</strong> Open
+                Antigravity Desktop →{' '}
+                <span className="text-ink">
+                  Customizations / Plugins → Themes → {pack.displayName} → Apply
+                </span>
+                .
+              </li>
+              <li>
+                <strong className="font-medium text-ink">
+                  Revert anytime:
+                </strong>{' '}
+                Settings → Appearance → Preset → Default.
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div className="flex h-full flex-col justify-between gap-3 rounded-xl border border-line bg-surface p-5 md:col-span-5">
+          <div className="space-y-1.5 text-xs text-ink-muted">
+            <h2 className="text-sm font-semibold text-ink">
+              About &amp; Source
+            </h2>
+            <p>
+              Creator:{' '}
+              {authorName ? (
+                authorUrl?.startsWith('https://') ? (
+                  <a
+                    href={authorUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-ink underline underline-offset-2 hover:text-brand"
+                  >
+                    {authorName}
+                  </a>
+                ) : (
+                  <strong className="font-medium text-ink">{authorName}</strong>
+                )
+              ) : (
+                <span className="text-ink">Community contributor</span>
+              )}
+              {pack.version ? (
+                <span className="ml-2 font-mono text-[11px]">
+                  v{pack.version}
+                </span>
+              ) : null}
+            </p>
+            <p>
+              Variants:{' '}
+              <strong className="font-medium text-ink">
+                {pack.themes.length}
+              </strong>{' '}
+              · License:{' '}
+              <span className="font-mono text-ink">{pack.license}</span>
+              {pack.testedOn?.desktopAppVersion ? (
+                <>
+                  {' '}
+                  · Tested:{' '}
+                  <span className="font-mono text-ink">
+                    {pack.testedOn.desktopAppVersion}
+                  </span>
+                </>
+              ) : null}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {sourceLink && (
               <a
                 href={sourceLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-sans text-xs font-medium text-ink underline underline-offset-2 hover:text-brand"
+                className="agy-press inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-line bg-canvas px-3 text-xs font-medium text-ink hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               >
-                Source ↗
+                <span>{repoUrl ? 'View Source' : 'Homepage'}</span>
+                <span aria-hidden="true">↗</span>
               </a>
-            </>
-          )}
+            )}
+            <button
+              type="button"
+              onClick={copySha256}
+              className="agy-press inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-canvas px-3 font-mono text-[11px] font-medium text-ink-muted hover:border-line-strong hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            >
+              {shaCopied === 'copied'
+                ? '✓ SHA-256 copied'
+                : shaCopied === 'failed'
+                  ? 'Copy failed'
+                  : 'Copy SHA-256'}
+            </button>
+          </div>
         </div>
-      </aside>
+      </section>
 
-      {/* Contrast & Token Inspector */}
-      {activeTheme && <ContrastInspector theme={activeTheme} />}
+      {/* Visible Theme Seeds & Prism Syntax Swatches + Compact Clickable Contrast Report */}
+      {activeTheme && (
+        <ContrastInspector theme={activeTheme} collapsibleReport />
+      )}
     </div>
   );
 }
