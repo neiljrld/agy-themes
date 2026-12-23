@@ -13,6 +13,7 @@ import {
   SORT_OPTIONS,
   type SortOption,
   serializeGalleryQuery,
+  sortGalleryPacks,
 } from '../lib/gallery-query';
 
 const FEATURED_SLUGS = [
@@ -165,27 +166,7 @@ export function GalleryPage({
       return true;
     });
 
-    if (sort === 'most-presets') {
-      return [...matched].sort(
-        (a, b) =>
-          b.themes.length - a.themes.length ||
-          a.displayName.localeCompare(b.displayName),
-      );
-    }
-    if (sort === 'az') {
-      return [...matched].sort((a, b) =>
-        a.displayName.localeCompare(b.displayName),
-      );
-    }
-    if (sort === 'smallest') {
-      return [...matched].sort((a, b) => a.zipBytes - b.zipBytes);
-    }
-    // Featured default: lead with voxel-biomes (Overworld Sunset)
-    return [...matched].sort((a, b) => {
-      if (a.slug === 'voxel-biomes') return -1;
-      if (b.slug === 'voxel-biomes') return 1;
-      return 0;
-    });
+    return sortGalleryPacks(matched, sort);
   }, [
     registry,
     search,
@@ -249,6 +230,15 @@ export function GalleryPage({
   );
 
   const featureToggles = [
+    {
+      key: 'recent',
+      label: 'Recent',
+      active: sort === 'recent',
+      onToggle: () =>
+        updateFilter((prev) => ({
+          sort: prev.sort === 'recent' ? 'featured' : 'recent',
+        })),
+    },
     {
       key: 'wallpapers',
       label: 'Wallpapers',

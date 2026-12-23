@@ -9,6 +9,7 @@
  *   - `<outDir>/downloads/<slug>.zip` (flat root; `submission.json` stripped)
  */
 
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -67,6 +68,28 @@ function sha256Hex(bytes: Uint8Array): string {
   return createHash('sha256').update(bytes).digest('hex');
 }
 
+function resolvePackUpdatedAtUtc(
+  packsDir: string,
+  slug: string,
+): string | undefined {
+  try {
+    const raw = execFileSync(
+      'git',
+      ['-C', packsDir, 'log', '-1', '--format=%cI', '--', slug],
+      {
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      },
+    ).trim();
+    if (!raw) return undefined;
+    const ms = Date.parse(raw);
+    if (!Number.isFinite(ms)) return undefined;
+    return new Date(ms).toISOString();
+  } catch {
+    return undefined;
+  }
+}
+
 function toCatalogUrl(slug: string, relPath: string): string {
   const encodedPath = relPath
     .split('/')
@@ -94,6 +117,7 @@ function buildWallpaperSlot(
 
 function preparePackArtifact(
   loaded: LoadedPackValidation,
+  updatedAt?: string,
 ):
   | { readonly ok: true; readonly artifact: PreparedPackArtifact }
   | { readonly ok: false; readonly error: string } {
@@ -228,6 +252,7 @@ function preparePackArtifact(
     totalBytes: summary.totalBytes,
     zipBytes: zipBytes.byteLength,
     zipSha256: sha256Hex(zipBytes),
+    ...(updatedAt !== undefined ? { updatedAt } : {}),
     catalogBaseUrl: `/catalog/${slug}`,
     downloadUrl: `/downloads/${slug}.zip`,
     themes: registryThemes,
@@ -265,8 +290,11 @@ export function buildRegistry(
   const prepared: PreparedPackArtifact[] = [];
   const buildErrors: string[] = [];
 
+  const resolvedPacksDir = resolve(options.packsDir);
+
   for (const loaded of sortedPacks) {
-    const prep = preparePackArtifact(loaded);
+    const updatedAt = resolvePackUpdatedAtUtc(resolvedPacksDir, loaded.slug);
+    const prep = preparePackArtifact(loaded, updatedAt);
     if (!prep.ok) {
       buildErrors.push(prep.error);
     } else {

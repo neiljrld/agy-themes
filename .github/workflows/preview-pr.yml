@@ -84,6 +84,7 @@ jobs:
         if: github.event_name == 'pull_request'
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Checkout trusted main for fork PR packs overlay
@@ -91,6 +92,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: main
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Overlay verified packs/ files from PR onto trusted main
