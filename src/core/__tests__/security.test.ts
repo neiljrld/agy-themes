@@ -62,6 +62,26 @@ describe('Adversarial Security Fuzz Suite — SVG XSS & Parser Differentials', (
       '<svg xmlns="http://www.w3.org/2000/svg"><use href="&#106;&#97;vascript:alert(1)"/></svg>',
     ],
     [
+      'xml-stylesheet processing instruction',
+      '<?xml-stylesheet type="text/xsl" href="https://evil.example/xss.xsl"?><svg xmlns="http://www.w3.org/2000/svg"/>',
+    ],
+    [
+      'SMIL set attributeName targeting xlink:href',
+      '<svg xmlns="http://www.w3.org/2000/svg"><a href="#ok"><set attributeName="xlink:href" to="https://evil.example"/></a></svg>',
+    ],
+    [
+      'CDATA-split CSS @import inside <style>',
+      '<svg xmlns="http://www.w3.org/2000/svg"><style><![CDATA[@imp]]>ort url("https://evil.example/x.css");</style><rect width="10" height="10"/></svg>',
+    ],
+    [
+      'namespace-prefixed event handler svg:onload',
+      '<svg xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg" svg:onload="alert(1)"/>',
+    ],
+    [
+      'whitespace-obfuscated javascript: href',
+      '<svg xmlns="http://www.w3.org/2000/svg"><use href="  java&#x09;script:alert(1)"/></svg>',
+    ],
+    [
       'HTML disguised as .svg',
       '<!DOCTYPE html><html><body><script>alert(1)</script></body></html>',
     ],
@@ -106,6 +126,9 @@ describe('Adversarial Security Fuzz Suite — Zip Slip, Executable Smuggling & S
     ['absolute unix path', '/etc/passwd'],
     ['windows drive path', 'C:\\Windows\\win.ini'],
     ['backslash separator', 'assets\\bg.svg'],
+    ['percent-encoded parent traversal', 'assets/%2e%2e/secret.svg'],
+    ['percent-encoded backslash', 'assets/foo%5cbar.svg'],
+    ['Unicode BiDi override character', 'assets/\u202esvg.png'],
     ['NUL byte injection', 'assets/bg.svg\0.png'],
     ['Windows reserved name', 'assets/CON.png'],
     ['hidden dotfile', 'assets/.env.svg'],
@@ -165,6 +188,20 @@ describe('Adversarial Security Fuzz Suite — Zip Slip, Executable Smuggling & S
     expect(badWebp.errors.some((e) => e.path === 'assets/broken.webp')).toBe(
       true,
     );
+
+    // Malformed VP8X chunk declaring size 4 instead of required 10
+    const badVp8x = new Uint8Array([
+      0x52, 0x49, 0x46, 0x46, 0x10, 0x00, 0x00, 0x00, 0x57, 0x45, 0x42, 0x50,
+      0x56, 0x50, 0x38, 0x58, 0x04, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00,
+    ]);
+    const badVp8xRes = validatePack(
+      'fuzz-target',
+      makeBasePack({ 'assets/bad-vp8x.webp': badVp8x }),
+    );
+    expect(badVp8xRes.ok).toBe(false);
+    expect(
+      badVp8xRes.errors.some((e) => e.path === 'assets/bad-vp8x.webp'),
+    ).toBe(true);
   });
 
   it('treats prompt-injection strings in JSONC/SVG comments strictly as inert data', () => {

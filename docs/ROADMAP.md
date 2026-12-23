@@ -77,9 +77,9 @@
 **Goal:** Final adversarial security review, GitHub repository hardening, and live `$0` Cloudflare Pages launch.
 
 - [ ] Human security diff review by `@neiljrld` on `src/core/svg-audit.ts`, `src/core/paths.ts`, `src/core/magic-bytes.ts`, `public/_headers`, and `.github/workflows/*`
-- [ ] Verify deployed Cloudflare Pages `_headers` CSP (`default-src 'self'` on SPA, `default-src 'none'; sandbox` on `/catalog/*` and `/downloads/*`, `Content-Disposition: attachment` on `/downloads/*`)
-- [ ] Configure GitHub Repo Settings: Branch Protection on `main`, require `CODEOWNERS` review (`@neiljrld`), enable **First-time contributor CI approval pause**, create `safe-to-preview`, `code-pr`, and `theme-submission-zip` labels, configure `CLOUDFLARE_API_TOKEN` & `CLOUDFLARE_ACCOUNT_ID` repo secrets
-- [ ] Pin all GitHub Actions in `.github/workflows/*.yml` to full 40-char commit SHAs and add `.github/dependabot.yml` (`package-ecosystem: "github-actions"`, weekly interval) to prevent SHA rot
+- [x] Verify deployed Cloudflare Pages `_headers` CSP (`default-src 'self'` on SPA, `default-src 'none'; sandbox` on `/catalog/*` and `/downloads/*`, `Content-Disposition: attachment` on `/downloads/*`)
+- [x] Configure GitHub Repo Settings: Branch Protection on `main`, require `CODEOWNERS` review (`@neiljrld`), enable **First-time contributor CI approval pause**, create `safe-to-preview`, `code-pr`, and `theme-submission-zip` labels, configure `CLOUDFLARE_API_TOKEN` & `CLOUDFLARE_ACCOUNT_ID` repo secrets
+- [x] Pin all GitHub Actions in `.github/workflows/*.yml` to full 40-char commit SHAs and add `.github/dependabot.yml` (`package-ecosystem: "github-actions"`, weekly interval) to prevent SHA rot
 - [ ] Smoke-test live production URL (`agy-themes.pages.dev`): live preview, animated SVG/WebP, `/inspect` drag-and-drop & `submission.json` download, `.zip` download + real install into Antigravity Desktop App
 - [ ] **Definition of Done:** Public launch live at `$0`/month; zero high/critical security issues; clean end-to-end download-to-Antigravity install verified.
 
