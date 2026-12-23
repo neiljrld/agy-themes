@@ -62,7 +62,7 @@ export function App() {
   useEffect(() => {
     if (typeof document === 'undefined') return;
     if (route.kind === 'gallery') {
-      document.title = 'AgyThemes — Unofficial Antigravity Theme Gallery';
+      document.title = 'AgyThemes';
     } else if (route.kind === 'inspect') {
       document.title = 'Inspect & Submit — AgyThemes';
     } else if (route.kind === 'pack') {
