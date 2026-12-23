@@ -710,4 +710,48 @@ describe('scripts/validate-packs.ts', () => {
     expect(report.packs[0]?.validation.errors).toHaveLength(0);
     expect(report.packs[0]?.validation.warnings).toHaveLength(0);
   });
+
+  it('escapes Markdown links/images/mentions and caps diagnostic PR comments under GitHub limits', () => {
+    const md = formatValidationMarkdown({
+      ok: false,
+      packsDir: '/tmp/packs',
+      packsDirExists: true,
+      packs: [
+        {
+          slug: 'evil-@everyone-[click](https://evil.example)',
+          files: {},
+          ok: false,
+          ioErrors: Array.from({ length: 450 }, (_, idx) => ({
+            code: 'DISALLOWED_PATH',
+            path: `assets/p-${idx}.png`,
+            message: `Injected ![beacon](https://evil.example/pixel-${idx}.png) @here ${'x'.repeat(120)}`,
+          })),
+          validation: {
+            ok: false,
+            slug: 'evil',
+            errors: [],
+            warnings: [],
+            summary: {
+              slug: 'evil',
+              totalBytes: 0,
+              fileCount: 0,
+              hasReadme: false,
+              hasWallpapers: false,
+              hasAnimatedAssets: false,
+              assets: {},
+              themes: [],
+            },
+          },
+        },
+      ],
+      globalErrors: [],
+      totalErrors: 450,
+      totalWarnings: 0,
+    });
+
+    expect(md.length).toBeLessThanOrEqual(48_000);
+    expect(md).not.toContain('![beacon](');
+    expect(md).not.toContain('@everyone');
+    expect(md).not.toContain('@here');
+  });
 });

@@ -16,7 +16,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "validate:packs": "tsx scripts/validate-packs.ts",
-    "build:registry": "tsx scripts/build-registry.ts"
+    "build:registry": "tsx scripts/build-registry.ts",
+    "intake:zip": "tsx scripts/intake-zip.ts"
   },
   "dependencies": {
     "fflate": "^0.8.2",

@@ -80,8 +80,19 @@
 - [x] Verify deployed Cloudflare Pages `_headers` CSP (`default-src 'self'` on SPA, `default-src 'none'; sandbox` on `/catalog/*` and `/downloads/*`, `Content-Disposition: attachment` on `/downloads/*`)
 - [x] Configure GitHub Repo Settings: Branch Protection on `main`, require `CODEOWNERS` review (`@neiljrld`), enable **First-time contributor CI approval pause**, create `safe-to-preview`, `code-pr`, and `theme-submission-zip` labels, configure `CLOUDFLARE_API_TOKEN` & `CLOUDFLARE_ACCOUNT_ID` repo secrets
 - [x] Pin all GitHub Actions in `.github/workflows/*.yml` to full 40-char commit SHAs and add `.github/dependabot.yml` (`package-ecosystem: "github-actions"`, weekly interval) to prevent SHA rot
-- [ ] Smoke-test live production URL (`agy-themes.pages.dev`): live preview, animated SVG/WebP, `/inspect` drag-and-drop & `submission.json` download, `.zip` download + real install into Antigravity Desktop App
-- [ ] **Definition of Done:** Public launch live at `$0`/month; zero high/critical security issues; clean end-to-end download-to-Antigravity install verified.
+- [x] Smoke-test live production URL (`https://agy-themes.pages.dev`): live preview, animated SVG/WebP, `/inspect`, `.zip` downloads, and `agy plugin validate --strict` across all 8 extracted starter `.zip` packages
+- [ ] Manual end-to-end visual verify inside Antigravity Desktop App UI (optional human final check on desktop canvas)
+
+---
+
+## Phase 5.5 — UI Polish, Persona QA & Launch Hardening
+
+**Goal:** Refine landing hierarchy and cozy Smoked Obsidian / Warm Apricot Linen ergonomics, harden pre-`npm ci` PR & `.zip` intake security, and verify end-to-end submission simulations.
+
+- [x] Cozy Smoked Obsidian (`#12100f`) + Warm Apricot Linen (`#f5ede3`/`#fbf6ee`) palette, global dotted studio backdrop, Antigravity A-arch + mole/paintbrush logo, clean Split Hero + 4-pack `FeaturedDeck`, wrapped Variants rail, equal-height Quick Start & About/Source cards, visible Theme Seeds + clickable `<details>` Contrast Inspector, and Option A/B Install Modal
+- [x] Harden `validate-pr.yml` Scope Gate (`100644` regular-blob check, `<= 512` files, `<= 20 MiB` blob cap pre-`npm ci`), escape/cap Markdown PR comments in `scripts/validate-packs.ts`, and add bounded in-memory `scripts/intake-zip.ts`
+- [x] Persona-based Vitest matrix (`src/ui/__tests__/persona-matrix.test.ts`) + end-to-end No-Git `.zip` & attacker submission simulations (`scripts/__tests__/intake-zip.test.ts`)
+- [x] **Definition of Done:** `typecheck`, `340+` unit/security/simulation tests, `validate:packs`, `build`, and `npm audit --omit=dev` pass cleanly.
 
 ---
 

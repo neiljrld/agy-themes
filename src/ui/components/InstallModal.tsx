@@ -13,6 +13,8 @@ interface InstallModalProps {
 export function InstallModal({ pack, onClose }: InstallModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
+  const psTabRef = useRef<HTMLButtonElement>(null);
+  const posixTabRef = useRef<HTMLButtonElement>(null);
   const [osTab, setOsTab] = useState<'powershell' | 'posix'>('powershell');
   const [staticMode, setStaticMode] = useState(false);
   const [buildingStatic, setBuildingStatic] = useState(false);
@@ -163,24 +165,24 @@ export function InstallModal({ pack, onClose }: InstallModalProps) {
         }
         onClose();
       }}
-      className="m-auto w-[min(92vw,34rem)] max-h-[90vh] overflow-y-auto rounded-2xl border border-line bg-surface p-0 text-ink shadow-2xl"
+      className="m-auto w-[min(94vw,36rem)] max-h-[90vh] overflow-y-auto rounded-2xl border border-line-strong/80 bg-surface p-0 text-ink shadow-2xl"
     >
       {pack && commands && (
         <div className="space-y-4 p-5 sm:p-6">
           {/* Header */}
-          <div className="flex items-start justify-between gap-4">
+          <div className="flex items-start justify-between gap-4 border-b border-line pb-3.5">
             <div className="min-w-0">
               <h1
                 id={titleId}
-                className="truncate text-2xl font-semibold tracking-tight text-ink"
-                style={{ fontFamily: 'var(--font-display)' }}
+                className="truncate text-xl font-semibold tracking-tight text-ink sm:text-2xl"
               >
-                {pack.displayName}
+                Install {pack.displayName}
               </h1>
               <p className="mt-0.5 text-xs text-ink-muted">
-                {pack.themes.length}{' '}
+                Choose <strong className="font-medium text-ink">either</strong>{' '}
+                Option A or Option B below — {pack.themes.length}{' '}
                 {pack.themes.length === 1 ? 'variant' : 'variants'} ·{' '}
-                {pack.license} · Desktop App &amp; CLI
+                {pack.license}
               </p>
             </div>
 
@@ -188,20 +190,22 @@ export function InstallModal({ pack, onClose }: InstallModalProps) {
               <button
                 type="submit"
                 aria-label="Close install dialog"
-                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-line bg-surface-raised text-sm text-ink-muted transition-colors hover:border-line-strong hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:h-9 sm:w-9 sm:min-h-0 sm:min-w-0"
+                className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-lg border border-line bg-surface-raised text-sm text-ink-muted transition-colors hover:border-line-strong hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:h-9 sm:w-9 sm:min-h-0 sm:min-w-0"
               >
                 ✕
               </button>
             </form>
           </div>
 
-          {/* Primary Download Card */}
+          {/* Option A: Manual .zip Download + Post-Download Steps */}
           <div className="space-y-3 rounded-xl border border-line bg-canvas p-4">
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-sm font-semibold text-ink">Download Pack</p>
-                <p className="text-xs text-ink-muted">
-                  Verified · Zero scripts
+                <p className="font-mono text-[10.5px] font-semibold tracking-wider text-brand uppercase">
+                  Option A · Manual
+                </p>
+                <p className="text-sm font-semibold text-ink">
+                  Download .zip file
                 </p>
               </div>
 
@@ -210,7 +214,7 @@ export function InstallModal({ pack, onClose }: InstallModalProps) {
                   type="button"
                   disabled={buildingStatic}
                   onClick={handleStaticZipDownload}
-                  className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg bg-accent px-4 text-xs font-semibold whitespace-nowrap text-accent-ink transition-opacity hover:opacity-90 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:h-10 sm:min-h-0"
+                  className="agy-press inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-accent px-4 text-xs font-semibold whitespace-nowrap text-accent-ink hover:opacity-90 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:h-10 sm:min-h-0"
                 >
                   {buildingStatic ? 'Building...' : 'Static .zip'}
                 </button>
@@ -218,15 +222,30 @@ export function InstallModal({ pack, onClose }: InstallModalProps) {
                 <a
                   href={pack.downloadUrl}
                   download={`${pack.slug}.zip`}
-                  className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg bg-accent px-4 text-xs font-semibold whitespace-nowrap text-accent-ink transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:h-10 sm:min-h-0"
+                  className="agy-press inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg bg-accent px-4 text-xs font-semibold whitespace-nowrap text-accent-ink hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:h-10 sm:min-h-0"
                 >
                   Download .zip
                 </a>
               )}
             </div>
 
+            <ol className="space-y-1 border-t border-line pt-2.5 text-xs leading-relaxed text-ink-muted list-decimal list-inside">
+              <li>
+                Unzip the folder into{' '}
+                <code className="rounded bg-surface-raised px-1 py-0.5 font-mono text-[11px] text-ink">
+                  ~/.gemini/config/plugins/{pack.slug}
+                </code>
+              </li>
+              <li>
+                Open Antigravity Desktop →{' '}
+                <strong className="font-medium text-ink">
+                  Customizations / Plugins → Themes → {pack.displayName} → Apply
+                </strong>
+              </li>
+            </ol>
+
             {hasAnimatedSvgs && (
-              <label className="flex cursor-pointer items-center gap-2.5 border-t border-line pt-3 text-xs text-ink-muted">
+              <label className="flex cursor-pointer items-center gap-2.5 border-t border-line pt-2.5 text-xs text-ink-muted">
                 <input
                   type="checkbox"
                   checked={staticMode}
@@ -239,7 +258,7 @@ export function InstallModal({ pack, onClose }: InstallModalProps) {
                 />
                 <span>
                   <strong className="font-medium text-ink">Static mode</strong>{' '}
-                  — pause SVG animations locally before downloading
+                  — pause SVG animations locally before saving
                 </span>
               </label>
             )}
@@ -259,14 +278,19 @@ export function InstallModal({ pack, onClose }: InstallModalProps) {
             )}
           </div>
 
-          {/* Quoted Shell Command */}
-          <div className="space-y-2">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-semibold text-ink">
-                {staticMode && hasAnimatedSvgs
-                  ? 'Or install original animated pack'
-                  : 'Or install via terminal'}
-              </span>
+          {/* Option B: 1-Line Terminal Install + What Happens After */}
+          <div className="space-y-2.5 rounded-xl border border-line bg-canvas p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p className="font-mono text-[10.5px] font-semibold tracking-wider text-brand uppercase">
+                  Option B · Fastest
+                </p>
+                <p className="text-sm font-semibold text-ink">
+                  {staticMode && hasAnimatedSvgs
+                    ? 'Install original animated pack via terminal'
+                    : 'Install via terminal (1 command)'}
+                </p>
+              </div>
 
               <div
                 role="tablist"
@@ -274,19 +298,25 @@ export function InstallModal({ pack, onClose }: InstallModalProps) {
                 onKeyDown={(e) => {
                   if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
                     e.preventDefault();
-                    setOsTab((prev) =>
-                      prev === 'powershell' ? 'posix' : 'powershell',
-                    );
+                    const next =
+                      osTab === 'powershell' ? 'posix' : 'powershell';
+                    setOsTab(next);
+                    if (next === 'powershell') {
+                      psTabRef.current?.focus();
+                    } else {
+                      posixTabRef.current?.focus();
+                    }
                   }
                 }}
-                className="inline-flex min-h-11 items-center rounded-lg border border-line bg-canvas p-0.5 sm:h-8 sm:min-h-0"
+                className="inline-flex min-h-11 items-center rounded-lg border border-line bg-surface p-0.5 sm:h-8 sm:min-h-0"
               >
                 <button
+                  ref={psTabRef}
                   type="button"
                   role="tab"
                   aria-selected={osTab === 'powershell'}
                   onClick={() => setOsTab('powershell')}
-                  className={`inline-flex min-h-11 items-center rounded-md px-2.5 text-[11px] font-medium whitespace-nowrap transition-colors sm:h-full sm:min-h-0 ${
+                  className={`inline-flex min-h-11 cursor-pointer items-center rounded-md px-2.5 text-[11px] font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand sm:h-full sm:min-h-0 ${
                     osTab === 'powershell'
                       ? 'bg-accent text-accent-ink'
                       : 'text-ink-muted hover:text-ink'
@@ -295,11 +325,12 @@ export function InstallModal({ pack, onClose }: InstallModalProps) {
                   PowerShell
                 </button>
                 <button
+                  ref={posixTabRef}
                   type="button"
                   role="tab"
                   aria-selected={osTab === 'posix'}
                   onClick={() => setOsTab('posix')}
-                  className={`inline-flex min-h-11 items-center rounded-md px-2.5 text-[11px] font-medium whitespace-nowrap transition-colors sm:h-full sm:min-h-0 ${
+                  className={`inline-flex min-h-11 cursor-pointer items-center rounded-md px-2.5 text-[11px] font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand sm:h-full sm:min-h-0 ${
                     osTab === 'posix'
                       ? 'bg-accent text-accent-ink'
                       : 'text-ink-muted hover:text-ink'
@@ -310,7 +341,7 @@ export function InstallModal({ pack, onClose }: InstallModalProps) {
               </div>
             </div>
 
-            <div className="rounded-xl border border-line bg-canvas p-3">
+            <div className="rounded-lg border border-line bg-surface p-3">
               <pre className="overflow-x-auto font-mono text-[11px] leading-relaxed text-ink">
                 <code>{activeCommand}</code>
               </pre>
@@ -321,7 +352,7 @@ export function InstallModal({ pack, onClose }: InstallModalProps) {
                 <button
                   type="button"
                   onClick={() => copyText(osTab, activeCommand)}
-                  className="inline-flex min-h-11 shrink-0 items-center rounded-md border border-line bg-surface px-3 text-[11px] font-medium whitespace-nowrap text-ink transition-colors hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand sm:h-8 sm:min-h-0"
+                  className="agy-press inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-md border border-line bg-canvas px-3 text-[11px] font-medium whitespace-nowrap text-ink hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand sm:h-8 sm:min-h-0"
                 >
                   {copiedKey === osTab
                     ? '✓ Copied'
@@ -331,21 +362,25 @@ export function InstallModal({ pack, onClose }: InstallModalProps) {
                 </button>
               </div>
             </div>
-          </div>
 
-          {/* Concise Apply, Revert & Platform Compatibility */}
-          <div className="flex flex-col gap-1.5 border-t border-line pt-3 text-xs text-ink-muted">
-            <p>
-              <strong className="font-medium text-ink">Apply:</strong>{' '}
-              Customizations / Plugins → Themes →{' '}
-              <span className="text-ink">{pack.displayName}</span>
-            </p>
-            <p>
-              <strong className="font-medium text-ink">Revert:</strong> Settings
-              → Appearance → Preset → Default
+            <p className="text-xs leading-relaxed text-ink-muted">
+              <strong className="font-medium text-ink">
+                What happens after:
+              </strong>{' '}
+              Downloads the verified archive, extracts it straight into your
+              plugins folder, and deletes the temporary zip. Open{' '}
+              <em>Themes</em> in Antigravity Desktop to apply.
             </p>
           </div>
 
+          {/* Revert Instruction */}
+          <p className="text-xs text-ink-muted">
+            <strong className="font-medium text-ink">Revert anytime:</strong>{' '}
+            Settings → Appearance → Preset → Default (or disable in
+            Customizations / Plugins).
+          </p>
+
+          {/* Minimal Compatibility Line (zero boxy pill clutter) */}
           <CompatibilityBanner compact />
         </div>
       )}

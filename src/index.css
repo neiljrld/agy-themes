@@ -2,31 +2,37 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Cozy Espresso Studio (Dark Default — warm charcoal + terracotta-amber identity) */
-  --color-canvas: #121110;
-  --color-surface: #1a1816;
+  /* Cozy Smoked Obsidian (Dark Default — warm charcoal + soft terracotta-amber + subtle Antigravity aurora) */
+  --color-canvas: #12100f;
+  --color-surface: #1a1715;
   --color-surface-raised: #24201c;
-  --color-ink: #f3eee6;
-  --color-ink-muted: #a89f93;
+  --color-ink: #f4efe8;
+  --color-ink-muted: #aba195;
   --color-line: #2e2924;
   --color-line-strong: #463f38;
-  --color-accent: #f3eee6;
-  --color-accent-ink: #121110;
-  --color-brand: #e3a272;
+  --color-accent: #f4efe8;
+  --color-accent-ink: #12100f;
+  --color-brand: #e3a272; /* ~7.6:1 on #12100f — WCAG AA pass */
   --color-brand-soft: rgba(227, 162, 114, 0.14);
 
-  /* Typography — cozy local editorial serif + humanist sans (100% CSP font-src 'self') */
+  /* Verified Google Antigravity splash tokens (for brand mark & subtle ambient washes) */
+  --color-agy-blue: #3186ff;
+  --color-agy-green: #00b95c;
+  --color-agy-yellow: #ffe432;
+  --color-agy-red: #fc413d;
+
+  /* Typography — unified clean geometric sans across headings & UI (100% CSP font-src 'self') */
   --font-display:
-    "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, Cambria,
-    "Times New Roman", serif;
+    "Segoe UI Variable Display", "Segoe UI Variable Text", "Aptos", "Inter",
+    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-sans:
     "Segoe UI Variable Text", "Aptos", "Inter", system-ui, -apple-system,
     BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   /* Warm soft surface elevation tokens */
   --shadow-card:
-    0 1px 2px rgba(0, 0, 0, 0.28), 0 12px 30px -16px rgba(0, 0, 0, 0.55);
-  --shadow-control: 0 1px 2px rgba(0, 0, 0, 0.22);
+    0 1px 2px rgba(0, 0, 0, 0.34), 0 14px 34px -18px rgba(0, 0, 0, 0.62);
+  --shadow-control: 0 1px 2px rgba(0, 0, 0, 0.24);
 }
 
 :root.dark {
@@ -34,22 +40,22 @@
 }
 
 :root:not(.dark) {
-  /* Warm Linen Paper (Cozy Daylight) */
+  /* Warm Apricot Linen (Cozy Daylight — soft brownish light orange tint, zero stark pure white) */
   color-scheme: light;
-  --color-canvas: #f8f5ef;
-  --color-surface: #fffdf9;
-  --color-surface-raised: #f0ebe2;
-  --color-ink: #1f1c18;
-  --color-ink-muted: #655d53;
-  --color-line: #e4ddd2;
-  --color-line-strong: #c8beb0;
-  --color-accent: #1f1c18;
-  --color-accent-ink: #fffdf9;
-  --color-brand: #9a4f22; /* 5.6:1 on #fffdf9 — WCAG AA pass */
-  --color-brand-soft: rgba(154, 79, 34, 0.1);
+  --color-canvas: #f5ede3;
+  --color-surface: #fbf6ee;
+  --color-surface-raised: #efe4d5;
+  --color-ink: #221c16;
+  --color-ink-muted: #675a4e;
+  --color-line: #dfd2c1;
+  --color-line-strong: #c7b6a1;
+  --color-accent: #221c16;
+  --color-accent-ink: #fbf6ee;
+  --color-brand: #a85224; /* ~5.2:1 on #fbf6ee — WCAG AA pass */
+  --color-brand-soft: rgba(168, 82, 36, 0.12);
   --shadow-card:
-    0 1px 2px rgba(31, 28, 24, 0.04), 0 10px 26px -14px rgba(31, 28, 24, 0.1);
-  --shadow-control: 0 1px 2px rgba(31, 28, 24, 0.05);
+    0 1px 2px rgba(34, 28, 22, 0.05), 0 14px 30px -18px rgba(34, 28, 22, 0.14);
+  --shadow-control: 0 1px 2px rgba(34, 28, 22, 0.06);
 }
 
 html {
@@ -59,66 +65,107 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Soft cozy ambient watercolor backdrop wash + delicate dot grain */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Dynamic Hero ambient aurora (warm studio peach + subtle Antigravity blue/emerald lift) */
 .agy-ambient-bg {
   background-image:
     radial-gradient(
-      ellipse 70% 48% at 50% -10%,
-      color-mix(in oklab, var(--color-brand) 18%, transparent),
+      ellipse 56% 72% at 22% 10%,
+      rgba(227, 162, 114, 0.2),
       transparent 72%
     ),
     radial-gradient(
-      circle at 18% 28%,
-      rgba(156, 208, 195, 0.11),
-      transparent 48%
+      ellipse 50% 66% at 76% 18%,
+      rgba(49, 134, 255, 0.14),
+      transparent 72%
     ),
     radial-gradient(
-      circle at 82% 24%,
-      rgba(238, 142, 158, 0.1),
-      transparent 46%
-    ),
-    radial-gradient(
-      circle at 1px 1px,
-      color-mix(in oklab, var(--color-ink) 8%, transparent) 1px,
-      transparent 0
+      ellipse 40% 54% at 50% 85%,
+      rgba(0, 185, 92, 0.08),
+      transparent 70%
     );
-  background-size:
-    100% 100%,
-    100% 100%,
-    100% 100%,
-    28px 28px;
   mask-image: linear-gradient(
     to bottom,
-    rgba(0, 0, 0, 0.95) 0%,
-    rgba(0, 0, 0, 0.5) 60%,
+    rgba(0, 0, 0, 0.96) 0%,
+    rgba(0, 0, 0, 0.6) 72%,
     transparent 100%
   );
   -webkit-mask-image: linear-gradient(
     to bottom,
-    rgba(0, 0, 0, 0.95) 0%,
-    rgba(0, 0, 0, 0.5) 60%,
+    rgba(0, 0, 0, 0.96) 0%,
+    rgba(0, 0, 0, 0.6) 72%,
     transparent 100%
   );
-  animation: agy-ambient-drift 14s ease-in-out infinite alternate;
 }
 
-/* Subtle global cozy warmth wash behind body content */
+:root:not(.dark) .agy-ambient-bg {
+  background-image:
+    radial-gradient(
+      ellipse 58% 72% at 20% 10%,
+      rgba(217, 129, 74, 0.18),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 52% 66% at 78% 18%,
+      rgba(49, 134, 255, 0.11),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 42% 54% at 52% 88%,
+      rgba(227, 162, 114, 0.14),
+      transparent 70%
+    );
+}
+
+/* Editorial Hero headline highlight — generous line box + bottom padding so g/y descenders never clip */
+.agy-hero-accent {
+  line-height: 1.18;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+  background: linear-gradient(125deg, #fff9f2 15%, #f2b788 60%, #e3a272 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:root:not(.dark) .agy-hero-accent {
+  background: linear-gradient(125deg, #221c16 15%, #9c481c 65%, #c26530 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Global dotted studio canvas shared across Gallery, Pack Detail, and /inspect */
 .agy-page-backdrop {
-  background-image: radial-gradient(
-    circle at 85% 18%,
-    color-mix(in oklab, var(--color-brand) 6%, transparent),
-    transparent 42%
-  );
+  background-image:
+    radial-gradient(
+      circle at 86% 8%,
+      color-mix(in oklab, var(--color-brand) 7%, transparent),
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 1px 1px,
+      color-mix(in oklab, var(--color-ink) 7%, transparent) 1px,
+      transparent 0
+    );
+  background-size:
+    100% 100%,
+    26px 26px;
 }
 
 /* Smooth GPU-only animations (transform & opacity exclusively — zero layout thrash) */
 @keyframes agy-ambient-drift {
   from {
-    transform: translate3d(-1.5%, -0.5%, 0) scale(1);
-    opacity: 0.92;
+    transform: translate3d(-2%, -1%, 0) scale(1);
+    opacity: 0.9;
   }
   to {
-    transform: translate3d(1.5%, 1.2%, 0) scale(1.04);
+    transform: translate3d(2%, 1.5%, 0) scale(1.05);
     opacity: 1;
   }
 }
@@ -192,30 +239,65 @@ html {
   }
 }
 
-.agy-enter {
-  animation: agy-fade-up 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+@keyframes agy-stage-in {
+  from {
+    opacity: 0.45;
+    transform: translate3d(0, 5px, 0) scale(0.994);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
 }
 
-.agy-enter-delay-1 {
-  animation: agy-fade-up 400ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
-}
-
-.agy-enter-delay-2 {
-  animation: agy-fade-up 440ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
-}
-
-.agy-card-enter {
-  animation: agy-card-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.agy-pop-in {
-  transform-origin: top center;
-  animation: agy-pop-in 190ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.agy-underline-in {
-  transform-origin: center;
-  animation: agy-underline-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+/* Default to static state and opt in to motion (Modern Web Guidance) */
+@media (prefers-reduced-motion: no-preference) {
+  .agy-ambient-bg {
+    animation: agy-ambient-drift 13s ease-in-out infinite alternate;
+  }
+  .agy-enter {
+    animation: agy-fade-up 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .agy-enter-delay-1 {
+    animation: agy-fade-up 400ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
+  }
+  .agy-enter-delay-2 {
+    animation: agy-fade-up 440ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+  }
+  .agy-card-enter {
+    animation: agy-card-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .agy-pop-in {
+    transform-origin: top center;
+    animation: agy-pop-in 190ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .agy-underline-in {
+    transform-origin: center;
+    animation: agy-underline-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .agy-logo-float {
+    transform-origin: center;
+    animation: agy-logo-bob 4.2s ease-in-out infinite;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .agy-stage-in {
+    animation: agy-stage-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .agy-variant-indicator {
+    transition:
+      transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      width 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      height 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .agy-deck-card {
+    transition:
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 360ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 220ms ease;
+  }
+  .agy-press:active {
+    transform: scale(0.97);
+  }
 }
 
 .agy-press {
@@ -227,34 +309,26 @@ html {
     color 150ms ease;
 }
 
-.agy-press:active {
-  transform: scale(0.97);
-}
-
-.agy-logo-float {
-  transform-origin: center;
-  animation: agy-logo-bob 4.2s ease-in-out infinite;
-  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
 .pack-card-perf {
   contain: layout paint;
 }
 
 @media (hover: hover) {
-  a:hover .agy-logo-float {
-    animation: agy-logo-wiggle 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
+  @media (prefers-reduced-motion: no-preference) {
+    a:hover .agy-logo-float {
+      animation: agy-logo-wiggle 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
 
-  .card-hover-lift {
-    transition:
-      border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
+    .card-hover-lift {
+      transition:
+        border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-  .card-hover-lift:hover {
-    transform: translate3d(0, -4px, 0);
-    border-color: var(--color-line-strong);
+    .card-hover-lift:hover {
+      transform: translate3d(0, -4px, 0);
+      border-color: var(--color-line-strong);
+    }
   }
 }
 
@@ -284,11 +358,23 @@ input[type="search"]::-webkit-search-decoration {
 /* Native <dialog> modal scroll containment & smooth top-layer animation (Modern Web Guidance) */
 dialog:modal {
   overscroll-behavior: contain;
-  transition:
-    opacity 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    overlay 200ms allow-discrete,
-    display 200ms allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog:modal {
+    transition:
+      opacity 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      overlay 200ms allow-discrete,
+      display 200ms allow-discrete;
+  }
+
+  dialog::backdrop {
+    transition:
+      opacity 180ms ease,
+      overlay 180ms allow-discrete,
+      display 180ms allow-discrete;
+  }
 }
 
 dialog[open] {
@@ -306,14 +392,10 @@ dialog[open] {
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background-color: rgba(12, 10, 9, 0.72);
-  transition:
-    opacity 180ms ease,
-    overlay 180ms allow-discrete,
-    display 180ms allow-discrete;
+  background-color: rgba(12, 10, 9, 0.76);
 }
 
-/* Crisp editorial FAQ disclosure animation (Modern Web Guidance) */
+/* Crisp editorial disclosure / FAQ accordion animation (Modern Web Guidance) */
 .agy-faq-item > summary {
   list-style: none;
 }
@@ -323,12 +405,17 @@ dialog::backdrop {
 }
 
 .agy-faq-chevron {
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
   transform: rotate(-90deg);
 }
 
 .agy-faq-item[open] > summary .agy-faq-chevron {
   transform: rotate(0deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .agy-faq-chevron {
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }
 
 .agy-faq-item::details-content {
@@ -355,39 +442,14 @@ dialog::backdrop {
   image-rendering: pixelated;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .agy-logo-float,
-  .agy-faq-chevron,
-  .agy-press,
-  .card-hover-lift,
-  dialog:modal,
-  dialog::backdrop {
-    transition: none;
-  }
-  .card-hover-lift:hover,
-  .agy-press:active {
-    transform: none;
-  }
-  .agy-ambient-bg,
-  .agy-logo-float,
-  .agy-enter,
-  .agy-enter-delay-1,
-  .agy-enter-delay-2,
-  .agy-card-enter,
-  .agy-pop-in,
-  .agy-underline-in,
-  a:hover .agy-logo-float {
-    animation: none;
-  }
-}
-
 @media (forced-colors: active) {
   .agy-ambient-bg,
   .agy-page-backdrop {
     background-image: none;
+  }
+  .agy-hero-accent {
+    background: none;
+    color: CanvasText;
   }
   .card-hover-lift {
     border: 1px solid CanvasText;

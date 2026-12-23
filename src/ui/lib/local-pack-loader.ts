@@ -22,6 +22,11 @@ export const MAX_DOC_FILE_BYTES = 256 * 1024;
 export const MAX_PASTE_BYTES = SIZE_LIMITS.MAX_THEME_JSON_BYTES;
 
 const SKIPPED_DIR_NAMES = new Set(['.git', 'node_modules']);
+const OS_METADATA_FILENAMES = new Set([
+  '.ds_store',
+  'thumbs.db',
+  'desktop.ini',
+]);
 const PACK_ROOT_DIRS = new Set(['themes', 'assets']);
 
 const textEncoder = new TextEncoder();
@@ -294,6 +299,15 @@ function findSkippedDir(relPath: string): string | null {
   return null;
 }
 
+function findOsMetadataFile(relPath: string): string | null {
+  const segments = relPath.split('/');
+  const baseName = segments[segments.length - 1] ?? '';
+  if (OS_METADATA_FILENAMES.has(baseName.toLowerCase())) {
+    return baseName;
+  }
+  return null;
+}
+
 function hasRawPathHazard(rawPath: string): boolean {
   return (
     rawPath.includes('\\') ||
@@ -400,6 +414,16 @@ export async function inspectDroppedEntries(
           message: `Skipped "${skippedDir}/" directory without reading it. Remove "${skippedDir}/" before submitting your pack.`,
         });
       }
+      continue;
+    }
+
+    const osJunkName = findOsMetadataFile(relPath);
+    if (osJunkName) {
+      preErrors.push({
+        code: 'OS_METADATA_FILE',
+        path: relPath,
+        message: `Skipped OS metadata file "${relPath}" without reading it. Remove "${osJunkName}" before submitting your pack.`,
+      });
       continue;
     }
 
@@ -554,6 +578,7 @@ export function selectFileListEntries(
 ): DroppedFileEntry[] {
   const selected: DroppedFileEntry[] = [];
   const seenSkippedDirs = new Set<string>();
+  const seenOsMetadata = new Set<string>();
   let nonSkippedCount = 0;
 
   for (const entry of files) {
@@ -562,6 +587,16 @@ export function selectFileListEntries(
       const key = skippedDir.toLowerCase();
       if (!seenSkippedDirs.has(key)) {
         seenSkippedDirs.add(key);
+        selected.push(entry);
+      }
+      continue;
+    }
+
+    const osJunk = findOsMetadataFile(entry.relativePath);
+    if (osJunk) {
+      const key = osJunk.toLowerCase();
+      if (!seenOsMetadata.has(key)) {
+        seenOsMetadata.add(key);
         selected.push(entry);
       }
       continue;

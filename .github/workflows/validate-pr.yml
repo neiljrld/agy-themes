@@ -66,9 +66,20 @@ jobs:
           }
 
           const outsidePacks = [];
-          const symlinks = [];
+          const unsafeModes = [];
           const badPackPaths = [];
+          const oversizedBlobs = [];
           const changedFiles = [];
+          const MAX_CHANGED_FILES = 512;
+          const MAX_BLOB_BYTES = 20 * 1024 * 1024;
+
+          const fileCount = tokens.length / 2;
+          if (fileCount > MAX_CHANGED_FILES) {
+            console.error(
+              `PR Scope Gate FAILED: too many changed files (${fileCount} > ${MAX_CHANGED_FILES}).`,
+            );
+            process.exit(1);
+          }
 
           for (let i = 0; i < tokens.length; i += 2) {
             const meta = tokens[i];
@@ -76,11 +87,18 @@ jobs:
             const parts = meta.replace(/^:/, '').split(/\s+/);
             const oldMode = parts[0] ?? '';
             const newMode = parts[1] ?? '';
+            const newSha = parts[3] ?? '';
 
             changedFiles.push(filePath);
 
-            if (oldMode === '120000' || newMode === '120000') {
-              symlinks.push(filePath);
+            if (
+              oldMode === '120000' ||
+              newMode === '120000' ||
+              oldMode === '160000' ||
+              newMode === '160000' ||
+              (newMode !== '100644' && newMode !== '000000')
+            ) {
+              unsafeModes.push(`${filePath} (${oldMode} -> ${newMode})`);
             }
 
             if (!filePath.startsWith('packs/')) {
@@ -97,18 +115,39 @@ jobs:
               );
             if (invalidSegment) {
               badPackPaths.push(filePath);
+              continue;
+            }
+
+            if (newMode === '100644' && /^[0-9a-f]{40}$/i.test(newSha)) {
+              const sizeStr = execFileSync(
+                'git',
+                ['cat-file', '-s', newSha],
+                { encoding: 'utf8' },
+              ).trim();
+              const blobSize = Number.parseInt(sizeStr, 10);
+              if (!Number.isFinite(blobSize) || blobSize > MAX_BLOB_BYTES) {
+                oversizedBlobs.push(`${filePath} (${sizeStr} bytes)`);
+              }
             }
           }
 
-          if (symlinks.length > 0) {
-            console.error('PR Scope Gate FAILED: symbolic links are forbidden:');
-            for (const p of symlinks) console.error(`  - ${p}`);
+          if (unsafeModes.length > 0) {
+            console.error(
+              'PR Scope Gate FAILED: only regular 100644 files (or deletions) are permitted — symlinks (120000), submodules (160000), and executables (100755) are forbidden:',
+            );
+            for (const p of unsafeModes) console.error(`  - ${p}`);
             process.exit(1);
           }
 
           if (badPackPaths.length > 0) {
             console.error('PR Scope Gate FAILED: invalid path or dotfile inside packs/:');
             for (const p of badPackPaths) console.error(`  - ${p}`);
+            process.exit(1);
+          }
+
+          if (oversizedBlobs.length > 0) {
+            console.error('PR Scope Gate FAILED: file exceeds 20 MiB single-pack budget before npm ci:');
+            for (const p of oversizedBlobs) console.error(`  - ${p}`);
             process.exit(1);
           }
 
