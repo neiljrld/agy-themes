@@ -74,16 +74,16 @@ Full schema, size caps, and reserved-label rules live in [`docs/SUBMISSION_SPEC.
 
 ## Starter Catalog (`packs/` — 8 Packs · 36 Themes)
 
-| Pack                 | Themes | Highlights                                                                       | License   |
-| -------------------- | ------ | -------------------------------------------------------------------------------- | --------- |
-| `voxel-biomes`       | 8      | Paired Dark/Light voxel landscapes, animated SVG wildlife & `chatColumn` gutters | `MIT`     |
-| `kyoto-horizons`     | 4      | Paired Kyoto twilight & daylight architectural scenes                            | `MIT`     |
-| `world-wonders`      | 4      | Paired iconic landmark silhouettes with warm atmospheric washes                  | `MIT`     |
-| `cozy-nook`          | 4      | Paired warm cafe/study interiors + fairy-light `chatColumn` frame                | `MIT`     |
-| `cinema-reels`       | 4      | 16-bit retro arcade inspired single-mode moods                                   | `MIT`     |
-| `cosmic-observatory` | 4      | Paired observatory themes + lossless animated `.webp` spiral galaxy              | `MIT`     |
-| `living-wilds`       | 4      | Paired 16-bit pixel nature sanctuaries                                           | `MIT`     |
-| `studio-minimal`     | 4      | Clean, distraction-free minimalist paired studio themes                          | `CC0-1.0` |
+| Pack                 | Themes | Highlights                                                                                                                        | License   |
+| -------------------- | ------ | --------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| `voxel-biomes`       | 8      | Cherry Grove, Starlit End, Crimson Nether & Overworld Sunset — Dark/Light pairs with animated SVG wildlife & `chatColumn` gutters | `MIT`     |
+| `kyoto-horizons`     | 4      | Fuji Sakura & Kyoto Torii — Dark/Light pairs                                                                                      | `MIT`     |
+| `world-wonders`      | 4      | Parisian Twilight & Santorini Caldera — Dark/Light pairs                                                                          | `MIT`     |
+| `cozy-nook`          | 4      | Matcha Cat Cafe & Rainy Study Nook — Dark/Light pairs + fairy-light `chatColumn`                                                  | `MIT`     |
+| `cinema-reels`       | 4      | 16-bit retro moods: Midnight Synthwave & Neon Rain Noir (dark), Golden Dune Horizon & Grand Pastel Hotel (light)                  | `MIT`     |
+| `cosmic-observatory` | 4      | Brass Observatory & Carina Nebula — Dark/Light pairs + animated `.webp` galaxy                                                    | `MIT`     |
+| `living-wilds`       | 4      | Bioluminescent Canopy & Tidepool Cove — Dark/Light pairs                                                                          | `MIT`     |
+| `studio-minimal`     | 4      | Alpine Slate & Editorial Ink — minimalist Dark/Light pairs                                                                        | `CC0-1.0` |
 
 ---
 
