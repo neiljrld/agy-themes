@@ -133,6 +133,29 @@ describe('GitHub Actions CI/CD Security Guard (.github/workflows/)', () => {
         /node-version:\s*['"]22['"]/,
       );
 
+      // Every non-local uses: must be pinned to a verified 40-char lowercase hex commit SHA with a version comment
+      const usesLines = yaml
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(
+          (line) => line.startsWith('uses:') || line.startsWith('- uses:'),
+        );
+      expect(
+        usesLines.length,
+        `${name} should contain uses: steps`,
+      ).toBeGreaterThan(0);
+      for (const usesLine of usesLines) {
+        const refMatch = /uses:\s*([^\s#]+)/.exec(usesLine);
+        const ref = refMatch?.[1] ?? '';
+        if (ref.startsWith('./')) continue;
+        expect(
+          usesLine,
+          `${name} must pin "${ref}" to a full 40-char hex SHA with a # vX.Y.Z comment`,
+        ).toMatch(
+          /uses:\s+[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)*@[0-9a-f]{40}\s+#\s*v\d+\.\d+\.\d+/,
+        );
+      }
+
       // Every actions/checkout step must set persist-credentials: false
       const checkoutCount = (yaml.match(/uses:\s*actions\/checkout@/g) ?? [])
         .length;
@@ -235,7 +258,10 @@ describe('Cloudflare Pages public/_headers & CODEOWNERS Security Guard', () => {
         sandboxIdx,
         `${route} must set sandbox CSP after detaching parent CSP`,
       ).toBeGreaterThan(detachIdx);
-      expect(headers).toContain('X-Content-Type-Options: nosniff');
+      expect(
+        headers,
+        `${route} must inherit X-Content-Type-Options: nosniff from /* without duplicating it`,
+      ).not.toContain('X-Content-Type-Options: nosniff');
     }
 
     const downloadHeaders = routes.get('/downloads/*') ?? [];
@@ -254,5 +280,13 @@ describe('Cloudflare Pages public/_headers & CODEOWNERS Security Guard', () => {
     expect(existsSync(CODEOWNERS_PATH)).toBe(true);
     const content = readFileSync(CODEOWNERS_PATH, 'utf8');
     expect(content).toMatch(/^\*\s+@neiljrld\s*$/m);
+  });
+
+  it('configures weekly GitHub Actions Dependabot updates', () => {
+    const dependabotPath = join(ROOT_DIR, '.github', 'dependabot.yml');
+    expect(existsSync(dependabotPath)).toBe(true);
+    const content = readFileSync(dependabotPath, 'utf8');
+    expect(content).toContain('package-ecosystem: "github-actions"');
+    expect(content).toContain('interval: "weekly"');
   });
 });
